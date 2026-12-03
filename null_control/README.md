@@ -10,8 +10,8 @@ no cleavage occurred.
 ## Run
 
 ```bash
-# bbmerge.sh must be on PATH (the conda environment from conda-requirements.txt provides it)
-python benchmark/null_control/run_null_control.py [--fastq-dir data/fastq] [--reps 500]
+# bbmerge.sh must be on PATH (the conda environment from environment.yml provides it)
+python null_control/run_null_control.py [--fastq-dir data/fastq] [--reps 500]
 ```
 
 About 12 minutes (counting the controls takes about 1.5 minutes; each simulated scenario about 3 minutes).

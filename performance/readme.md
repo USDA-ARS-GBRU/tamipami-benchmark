@@ -7,7 +7,10 @@ whether the working tree was dirty, the hardware, and Chrome/BBMap/Python versio
 checked out into a temporary `git worktree` and imported through `PYTHONPATH`, so nothing is installed
 and your checkout is untouched.
 
-Run everything with the conda environment from `conda-requirements.txt` (it provides `bbmerge.sh`) plus
+The tamipami checkout being benchmarked is `../../tamipami` (next to this repository) unless `TAMIPAMI_REPO` is set;
+it needs its git history and release tags.
+
+Run everything with the conda environment from `environment.yml` (it provides `bbmerge.sh`) plus
 `psutil`, `pandas`, `matplotlib` and, for the web app benchmark, `selenium` and Chrome.
 For publishable numbers, commit first: working-tree results are labeled `-dirty` and are only
 reproducible if the exact diff is kept.
@@ -19,7 +22,7 @@ python run_benchmark.py --num_runs 5                      # latest tag + working
 python run_benchmark.py --ref v0.4.1 -n 5    # any tags, branches or commits multiple tags accepted
 ```
 
-Runs `process` then `predict` for every row of `../../data/metadata/experiments.csv` (FASTQ in `../../data/fastq`)
+Runs `process` then `predict` for every row of `../data/metadata/experiments.csv` (FASTQ in `../data/fastq`)
 and reports wall time, peak memory and average CPU of the whole process tree (including the `bbmerge.sh`
 Java child). `predict` uses a fixed z-score cutoff of 2 for every k-mer length stored in the HDF5 file, so
 the workload is identical across releases. CPU is total CPU time over wall time (100% = one core busy).

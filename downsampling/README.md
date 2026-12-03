@@ -24,7 +24,7 @@ No HT-PAMDA data is involved.
 ## Run
 
 ```bash
-python benchmark/downsampling/run_downsampling.py [--reps 50] [--jobs 4]
+python downsampling/run_downsampling.py [--reps 50] [--jobs 4]
 ```
 
 Counting the FASTQ takes a few minutes (each pair is merged once). The downsampling itself is fast. Seeds are fixed.

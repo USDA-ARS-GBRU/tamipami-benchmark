@@ -51,7 +51,7 @@ package installed.
 
 ```bash
 # 1. Example k-mer table (results/example_kmers.h5)
-mkdir -p /tmp/tp_example && unzip -o ../../tamipami/assets/Example.zip -d /tmp/tp_example
+mkdir -p /tmp/tp_example && unzip -o "$TAMIPAMI_REPO"/tamipami/assets/Example.zip -d /tmp/tp_example
 tamipami process -c /tmp/tp_example/example_cont1.fastq.gz -c2 /tmp/tp_example/example_cont2.fastq.gz \
     -e /tmp/tp_example/example_exp1.fastq.gz -e2 /tmp/tp_example/example_exp2.fastq.gz \
     --library RTW554 --length 5 --outfile results/example_kmers.h5
@@ -74,7 +74,7 @@ python run_oracle_benchmark.py --random 4 --per-fraction 5 --out results/oracle_
 python run_selection_sweep.py --hdf results/example_kmers.h5 --label "v0.4.0 (current)" \
     --out results/selection_current.jsonl
 git worktree add /tmp/tp_101284e 101284e
-cp ../../tamipami/_version.py /tmp/tp_101284e/tamipami/   # generated file, not in git
+cp "$TAMIPAMI_REPO"/tamipami/_version.py /tmp/tp_101284e/tamipami/   # generated file, not in git
 python run_selection_sweep.py --hdf results/example_kmers.h5 --pythonpath /tmp/tp_101284e \
     --label "101284e (before audit)" --out results/selection_101284e.jsonl
 git worktree remove /tmp/tp_101284e
