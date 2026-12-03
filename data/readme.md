@@ -1,38 +1,48 @@
-# Data for Tamipami paper
+# Data
 
-Data for this paper are available under NCBI Bioproject [PRJNA1298332 : Tamipami: Software for determining the PAM and TAM sites of new CRISPR/Cas and TnpB nucleases ](https://www.ncbi.nlm.nih.gov/bioproject/1298332)
+Everything the benchmarks read is either in this repository (small files) or fetched by a script (FASTQs).
+Nothing under `data/fastq/` is committed.
 
-## Download from NCBI
+## TAMIPAMI paper FASTQs (BioProject PRJNA1298332)
 
-To download using [SRA toolkit](https://github.com/ncbi/sra-tools/wiki/02.-Installing-SRA-Toolkit):
+[PRJNA1298332](https://www.ncbi.nlm.nih.gov/bioproject/1298332): paired-end sequencing of the control (uncut) and
+experimental (cut) plasmid libraries for SpyCas9, AsCas12a, LbCas12a, BrCas12b, Cas12i1 and AmaTnpB, runs
+SRR34761000 to SRR34761011 (about 1.5 GB).
 
-```{bash}
-mkdir -p fastq
-
-for i in $(seq 34761000 34761011); do
-  SRR="SRR$i"
-  fasterq-dump $SRR --split-files --outdir fastq
-  gzip fastq/${SRR}_1.fastq
-  gzip fastq/${SRR}_2.fastq
-done
+```bash
+conda activate tamipami-benchmark
+python data/download_fastq.py            # lists the 24 files and the runs they come from
+python data/download_fastq.py --run      # downloads with the SRA Toolkit and writes data/fastq/<name>.fastq.gz
 ```
 
-To use wget on, for example, SRR34761000:
-```
-wget -O SRR34761000.fastq.gz https://trace.ncbi.nlm.nih.gov/Traces/sra-reads-be/fastq\?acc\=SRR34761000
-```
+[`metadata/experiments.csv`](metadata/experiments.csv) is the key. Each row is one experiment: the enzyme, its control
+library (`RTW554` or `RTW574`), the PAM/TAM, and for each of `cont1`, `cont2`, `exp1`, `exp2` the local file name the
+scripts use and, in the matching `*_sra` column, the SRA file it was downloaded as. `download_fastq.py` applies exactly
+this mapping, so the file names in `data/fastq/` match what the scripts expect.
 
-## Example FASTQs
+Notes that affect results:
 
-Example data from a Cas9 experiment data can be downloaded from within the Tamipami web application. They are also available in the repository under `tamipami/tamipami/assets/Example.zip`
+- **Control library RTW554_2** (`LibraryRTW554_*_002`, `SRR34761010`) was partly digested and is not used as a control.
+  SpCas9 experiment 2 uses RTW554 control 1 (see `experiments.csv`).
+- The four `sample1k_*` FASTQs (1,000 read pairs each) are a small example that lives in the
+  [tamipami](https://github.com/USDA-ARS-GBRU/tamipami) repository, not here.
+
+## Other datasets
+
+| Dataset | Where | How to get it |
+|---|---|---|
+| Zhang-lab TnpB TAM screen (79 runs) | [`zhang_tnpb/`](../zhang_tnpb/readme.md) | `bash zhang_tnpb/download.sh` (PRJNA937454) |
+| HT-PAMDA example data (WT SpCas9, SpG, SpRY) | [`htpamda/`](../htpamda/readme.md) | counts are committed; raw FASTQs from the HT-PAMDA fork at a pinned commit |
 
 ## Metadata files
 
-- [`Model.organism.animal.1.0.xlsx`](metadata/Model.organism.animal.1.0.xlsx) the NCBI Biosample metadata file
-- [`SRA-metadata-15476171-processed-ok.xlsx`](metadata/SRA-metadata-15476171-processed-ok.xlsx) The SRA metadata file with an the NCBI identifiers
-- [`SRA_metadata.xlsx`](metadata/SRA_metadata.xlsx) SRA metadatafile uploaded to NCBI for SRA deposition
-- [`experiments.xlsx`](metadata/experiments.xlsx) A file describing which Sample files ere paired as paired and experimental input files for each experiment. This lists both the original sample names and the names of sequence files after re-downloading the data from SRA
+- [`metadata/experiments.csv`](metadata/experiments.csv), [`.xlsx`](metadata/experiments.xlsx): experiment table described above.
+- [`metadata/Model.organism.animal.1.0.xlsx`](metadata/Model.organism.animal.1.0.xlsx): the NCBI BioSample metadata file.
+- [`metadata/SRA_metadata.xlsx`](metadata/SRA_metadata.xlsx): SRA metadata uploaded for the deposition.
+- [`metadata/SRA-metadata-15476171-processed-ok.xlsx`](metadata/SRA-metadata-15476171-processed-ok.xlsx): the same, with the NCBI identifiers.
+- [`metadata/experiment_test.csv`](metadata/experiment_test.csv): a one-experiment table for testing the scripts.
 
 ## Simulation
 
-- `sim_data.py` - a script to generate synthetic count data conforming to a negative binomial distribution. Used for initial development.
+[`../simulation/sim_data.py`](../simulation/sim_data.py) generates synthetic count data from a negative binomial
+distribution. It was used for early development.

@@ -20,8 +20,8 @@ the significant (BH) and automatically selected k-mers, and recovery of the publ
 is no sampling noise: every difference comes from the corrected bases.
 
 Usage (bbmerge.sh on PATH, e.g. the conda environment from conda-requirements.txt):
-    python benchmark/merging/run_merging_benchmark.py [--fastq-dir data/fastq] [--jobs 4]
-Counts are cached in results/library_counts.json. Outputs in benchmark/merging/results/:
+    python merging/run_merging_benchmark.py [--fastq-dir data/fastq] [--jobs 4]
+Counts are cached in results/library_counts.json. Outputs in merging/results/:
 library_stats.csv, merge_comparison.csv, SUMMARY.md, merging.png
 """
 import argparse
@@ -36,17 +36,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+REPO = Path(__file__).resolve().parents[1]  # this repository
 
 OUT = Path(__file__).resolve().parent / "results"
 KS = (3, 4, 5)
 VARIANTS = ("raw R1", "corrected R1")
 REF = "raw R1"
-# RTW554 control 2 (partly digested) is not used, so SpCas9 experiment 2 is left out (see benchmark/null_control/README.md)
+# RTW554 control 2 (partly digested) must not be used as a control (see null_control/README.md). SpCas9 experiment 2 now
+# uses RTW554 control 1, so nothing is skipped; this set is a guard in case the metadata is edited to use control 2 again.
 EXCLUDED_CONTROLS = {"LibraryRTW554_R1_002.fastq.gz"}
 DISPLAY_NAMES = {"SpyCas9": "SpCas9"}
-TRUTH_MOTIFS = {"AsCas12a": ["TTTV", "GTTV", "GCTV"]}  # as in benchmark/downsampling
+TRUTH_MOTIFS = {"AsCas12a": ["TTTV", "GTTV", "GCTV"]}  # as in downsampling
 IUPAC = {"A": "A", "C": "C", "G": "G", "T": "T", "N": "[ACGT]", "V": "[ACG]"}
 RC = str.maketrans("ACGTN", "TGCAN")
 

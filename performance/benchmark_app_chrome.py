@@ -21,6 +21,7 @@ from pathlib import Path
 
 import psutil
 from selenium import webdriver
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
@@ -121,12 +122,27 @@ def run_once(driver, url, server_pid, exp):
         uploaders[idx].send_keys(str(Path(exp[key]).resolve()))
         time.sleep(1)
 
-    wait.until(EC.element_to_be_clickable((By.XPATH, "//div[contains(@data-baseweb, 'select')]"))).click()
-    time.sleep(0.5)
-    wait.until(EC.element_to_be_clickable(
-        (By.XPATH, f"//*[@role='option'][.//*[normalize-space(text())='{exp['library']}'] "
-                   f"or normalize-space(text())='{exp['library']}']"))).click()
-    time.sleep(0.5)
+    try:
+        # Target the library selectbox by its widget key (Streamlit adds an st-key-<key> class), not the first select on the page.
+        box = wait.until(EC.presence_of_element_located(
+            (By.XPATH, "//*[contains(@class, 'st-key-library')]//div[@data-baseweb='select']")))
+        driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", box)
+        time.sleep(0.5)
+        try:
+            wait.until(EC.element_to_be_clickable(box)).click()
+        except TimeoutException:
+            driver.execute_script("arguments[0].click();", box)  # e.g. overlapped by a sticky header
+        time.sleep(0.5)
+        wait.until(EC.element_to_be_clickable(
+            (By.XPATH, f"//*[@role='option'][.//*[normalize-space(text())='{exp['library']}'] "
+                       f"or normalize-space(text())='{exp['library']}']"))).click()
+        time.sleep(0.5)
+    except TimeoutException:
+        # Leave evidence of what the page looked like; a bare TimeoutException says nothing.
+        shot = Path(__file__).resolve().parent / "results" / "app_failure.png"
+        driver.save_screenshot(str(shot))
+        raise RuntimeError(f"Could not select library {exp['library']}; screenshot saved to {shot}. "
+                           f"Page text: {driver.find_element(By.TAG_NAME, 'body').text[:500]!r}")
     submit = wait.until(EC.element_to_be_clickable(
         (By.XPATH, "//button[@data-testid='stBaseButton-secondaryFormSubmit']")))
 
@@ -168,6 +184,8 @@ def main():
         with bc.resolve_target(ref) as target:
             opts = Options()
             opts.add_argument("--headless=new" if args.headless else "--start-maximized")
+            if args.headless:
+                opts.add_argument("--window-size=1600,1400")  # headless defaults to 800x600, which collapses the layout
             driver = webdriver.Chrome(options=opts)
             rows = []
             server = None

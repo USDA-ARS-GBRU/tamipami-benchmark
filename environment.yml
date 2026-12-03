@@ -1,0 +1,34 @@
+# Environment for the TAMIPAMI benchmarks (everything except htpamda/normalization_comparison and
+# htpamda/tamipami_comparison/02_*, which run the original HT-PAMDA code in its own environment; see htpamda/readme.md).
+#
+#   conda env create -f environment.yml
+#   conda activate tamipami-benchmark
+#
+# TAMIPAMI itself is installed from the release under test (see readme.md, "Installing TAMIPAMI").
+name: tamipami-benchmark
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.13
+  - bbmap=39.52          # bbmerge.sh, called by TAMIPAMI and by the merging benchmarks
+  - sra-tools            # prefetch / fasterq-dump, for data/download_fastq.py and zhang_tnpb/download.sh
+  - altair=5.5.0
+  - pyyaml=6.0.2
+  - biopython=1.88
+  - scipy=1.16.1
+  - scikit-bio=0.7.0
+  - scikit-learn=1.9.0
+  - pandas
+  - matplotlib
+  - seaborn
+  - openpyxl
+  - pytest=9.2.0
+  - pip
+  - pip:
+      - streamlit==1.67.0
+      - ortools==9.15.6755
+      - ckmeans==0.2.10
+      - logomaker==0.8.7
+      - selenium            # performance/benchmark_app_chrome.py only

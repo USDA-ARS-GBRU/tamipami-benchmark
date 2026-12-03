@@ -22,8 +22,8 @@ Depths are set as target experimental reads per k-mer (reads / 4^k, k = motif le
 an experiment's own full depth are skipped, and the unthinned run is always kept as the reference.
 
 Usage (bbmerge.sh on PATH, e.g. the conda environment from conda-requirements.txt):
-    python benchmark/downsampling/run_downsampling.py [--fastq-dir data/fastq] [--reps 50] [--jobs 4]
-Outputs in benchmark/downsampling/results/: counts_5mer.json (cache), downsampling_runs.csv, downsampling_summary.csv,
+    python downsampling/run_downsampling.py [--fastq-dir data/fastq] [--reps 50] [--jobs 4]
+Outputs in downsampling/results/: counts_5mer.json (cache), downsampling_runs.csv, downsampling_summary.csv,
 downsampling.png (if matplotlib is present), SUMMARY.md. Seeds are fixed, so reruns are identical.
 """
 import argparse
@@ -38,13 +38,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+REPO = Path(__file__).resolve().parents[1]  # this repository
 
 OUT = Path(__file__).resolve().parent / "results"
 SEED = 20260119
-# RTW554 control 2 (LibraryRTW554_*_002) is not used: it is partly digested (see benchmark/null_control/README.md), so the SpCas9
-# experiment paired with it (experiment 2) is left out.
+# RTW554 control 2 (LibraryRTW554_*_002) is partly digested (see null_control/README.md) and must not be used as a control.
+# SpCas9 experiment 2 now uses RTW554 control 1 (see data/metadata/experiments.csv), so no experiment is skipped; EXCLUDED_CONTROLS
+# is kept as a guard in case the metadata is edited to use control 2 again.
 # Truth sets that extend the published motif. AsCas12a also cleaves GTTV and, less well, GCTV (Acidaminococcus sp. Cas12a
 # non-canonical PAMs, FEMS Microbiol Lett 2019;366(8):fnz085, doi 10.1093/femsle/fnz085). This source was found after the first
 # results, so the published TTTV label is still scored (the *_canon columns) as the primary, pre-specified truth.

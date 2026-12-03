@@ -15,11 +15,11 @@ reproducible if the exact diff is kept.
 ## Command line benchmarking
 
 ```bash
-python run_benchmark.py --num_runs 10                      # latest tag + working tree
-python run_benchmark.py --ref v0.3.4 --ref v0.3.3 -n 10    # any tags, branches or commits
+python run_benchmark.py --num_runs 5                      # latest tag + working tree
+python run_benchmark.py --ref v0.4.1 -n 5    # any tags, branches or commits multiple tags accepted
 ```
 
-Runs `process` then `predict` for every row of `../data/metadata/experiments.csv` (FASTQ in `../data/fastq`)
+Runs `process` then `predict` for every row of `../../data/metadata/experiments.csv` (FASTQ in `../../data/fastq`)
 and reports wall time, peak memory and average CPU of the whole process tree (including the `bbmerge.sh`
 Java child). `predict` uses a fixed z-score cutoff of 2 for every k-mer length stored in the HDF5 file, so
 the workload is identical across releases. CPU is total CPU time over wall time (100% = one core busy).

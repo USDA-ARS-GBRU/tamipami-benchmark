@@ -11,7 +11,7 @@ comparisons.
 
 Inputs
   --fastq-dir  demultiplexed single-end reads (65 nt, forward read only), from
-               HT-PAMDA/fastqs/example_demux_out: expRW086_control_1.fastq.gz and
+               htpamda/data/example_demux_out: expRW086_control_1.fastq.gz and
                expRW086_<enzyme>_pool_{10,11,12}_1.fastq.gz
   --rates      HT-PAMDA PAMDA_3_rates.csv (default: data/htpamda_rates_corrected.csv,
                from the HT-PAMDA `analysis-branch`, corrected normalization)
@@ -36,7 +36,7 @@ from tamipami.fastq import process
 from tamipami.pam import pamSeqExp
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_FASTQ_DIR = Path.home() / "Documents/repos/HT-PAMDA/fastqs/example_demux_out"
+DEFAULT_FASTQ_DIR = HERE.parents[1] / "data" / "example_demux_out"
 
 PAMLEN = 4
 ORIENTATION = "3prime"

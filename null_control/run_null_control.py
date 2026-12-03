@@ -16,8 +16,8 @@ z-score and, for transparency, how many k-mers TAMIPAMI's AUTOMATIC cutoff would
 into two groups by construction and is not a significance test; the BH call is.
 
 Usage (bbmerge.sh must be on PATH, e.g. the conda environment from conda-requirements.txt):
-    python benchmark/null_control/run_null_control.py [--fastq-dir data/fastq] [--reps 500]
-Outputs: benchmark/null_control/results/*.csv, lab_control_5mer.json (cached 5-mer counts of the controls)
+    python null_control/run_null_control.py [--fastq-dir data/fastq] [--reps 500]
+Outputs: null_control/results/*.csv, lab_control_5mer.json (cached 5-mer counts of the controls)
 """
 import argparse
 import itertools
@@ -29,8 +29,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+REPO = Path(__file__).resolve().parents[1]  # this repository
 from tamipami.config import config  # noqa: E402
 from tamipami.fastq import process  # noqa: E402
 from tamipami.pam import pamSeqExp  # noqa: E402

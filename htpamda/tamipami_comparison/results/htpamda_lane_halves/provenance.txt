@@ -1,0 +1,2 @@
+HT-PAMDA code: master @ f215a53
+validation: driver on all 4 lanes reproduces published original rates exactly: True

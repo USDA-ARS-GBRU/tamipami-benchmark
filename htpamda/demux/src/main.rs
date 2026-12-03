@@ -44,6 +44,11 @@ struct Cli {
     /// Reverse-complement the 4-mer slice from R1 (P7) before matching
     #[arg(long = "rc-p7", action = ArgAction::SetTrue)]
     rc_p7: bool,
+
+    /// Keep lanes separate: write one output file per sample, pool and lane
+    /// (e.g. expRW086_SpG_pool_10_L001_1.fastq.gz) instead of pooling the four lanes
+    #[arg(long = "per-lane", action = ArgAction::SetTrue)]
+    per_lane: bool,
 }
 
 /// Sample metadata: names and exact barcode pairs
@@ -132,6 +137,7 @@ fn main() -> Result<()> {
                     cli.diagnose,
                     cli.rc_p5,
                     cli.rc_p7,
+                    cli.per_lane,
                 )
             })
             .collect()
@@ -157,7 +163,7 @@ fn discover_inputs(input_dir: &Path) -> Result<Vec<PoolInput>> {
     // Example filenames:
     // expRW086_pool_03_S3_L001_1.fastq.gz
     // expRW086_pool_10_S10_L004_2.fastq.gz
-    let re = Regex::new(r"^expRW086_pool_(\d{2})_S\d+_L00([1-4])_(1|2)\.fastq\.gz$")?;
+    let re = Regex::new(r"^expRW086_pool_(\d{2})_S\d+_L00([1-4])_(?:R)?(1|2)(?:_001)?\.fastq\.gz$")?;
 
     // pool_id -> lane_idx -> {r1,r2,lane_label}
     let mut map: HashMap<String, HashMap<String, (Option<PathBuf>, Option<PathBuf>, String)>> = HashMap::new();
@@ -228,6 +234,7 @@ fn process_pool(
     do_diag: bool,
     rc_p5: bool,
     rc_p7: bool,
+    per_lane: bool,
 ) -> PoolStats {
     let mut stats = PoolStats {
         pool: pool.pool_id.clone(),
@@ -238,25 +245,23 @@ fn process_pool(
     let mut freq_r1: HashMap<Vec<u8>, u64> = HashMap::new();
     let mut freq_r2: HashMap<Vec<u8>, u64> = HashMap::new();
 
-    // Prepare output writers
-    let mut writers: HashMap<String, FastqWriter<GzEncoder<BufWriter<File>>>> = HashMap::new();
+    // Prepare output writers (pooled across lanes unless --per-lane)
     let is_control_pool = pool.pool_id == "03";
-
-    if is_control_pool {
-        let out_path = out_dir.join("expRW086_control_1.fastq.gz");
-        let w = make_writer(&out_path);
-        writers.insert(control.name.to_string(), w);
+    let mut writers = if per_lane {
+        HashMap::new() // created per lane below
     } else {
-        for s in experimental {
-            let fname = format!("expRW086_{}_pool_{}_1.fastq.gz", s.name, pool.pool_id);
-            let out_path = out_dir.join(fname);
-            let w = make_writer(&out_path);
-            writers.insert(s.name.to_string(), w);
-        }
-    }
+        make_writers(out_dir, &pool.pool_id, is_control_pool, control, experimental, "")
+    };
 
     // Process each lane pair
     for lane in &pool.lanes {
+        if per_lane {
+            // Dropping the previous lane's writers finishes and closes those files
+            writers = make_writers(
+                out_dir, &pool.pool_id, is_control_pool, control, experimental,
+                &format!("_{}", lane.lane),
+            );
+        }
         let mut r1 = make_reader(&lane.r1);
         let mut r2 = make_reader(&lane.r2);
 
@@ -370,6 +375,28 @@ fn process_pool(
     }
 
     stats
+}
+
+/// Open one gzip FASTQ writer per sample for a pool. `lane_suffix` is "" or "_L001" etc.
+fn make_writers(
+    out_dir: &Path,
+    pool_id: &str,
+    is_control_pool: bool,
+    control: &SampleDef,
+    experimental: &[SampleDef],
+    lane_suffix: &str,
+) -> HashMap<String, FastqWriter<GzEncoder<BufWriter<File>>>> {
+    let mut writers = HashMap::new();
+    if is_control_pool {
+        let out_path = out_dir.join(format!("expRW086_control{}_1.fastq.gz", lane_suffix));
+        writers.insert(control.name.to_string(), make_writer(&out_path));
+    } else {
+        for s in experimental {
+            let fname = format!("expRW086_{}_pool_{}{}_1.fastq.gz", s.name, pool_id, lane_suffix);
+            writers.insert(s.name.to_string(), make_writer(&out_dir.join(fname)));
+        }
+    }
+    writers
 }
 
 /// Build a rust-bio FASTQ Reader from gzipped file

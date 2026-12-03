@@ -9,7 +9,7 @@ and z > 0 (absent when there are no BH hits). Where the null is truly null, the 
 still falls inside the noise: the automatic cutoff always splits the z-scores and is not a significance test.
 
 Outputs: results/null_zscore_histograms.png, results/null_zscore_histogram_summary.csv
-Usage: python benchmark/null_control/plot_histograms.py
+Usage: python null_control/plot_histograms.py
 """
 import itertools
 import json
@@ -22,8 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+REPO = Path(__file__).resolve().parents[1]  # this repository
 from tamipami.pam import pamSeqExp  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"

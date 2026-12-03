@@ -1,0 +1,66 @@
+# tamipami-benchmark
+
+Benchmarks, validation analyses and data for [TAMIPAMI](https://github.com/USDA-ARS-GBRU/tamipami), the software that
+identifies PAM/TAM recognition sequences of Cas/TnpB nucleases from paired-end sequencing of an uncut control and a cut
+experimental plasmid library. The software lives in its own repository; this one holds everything used to evaluate it.
+
+The git history of the benchmark code from the tamipami repository and of the `analysis-branch` of the
+[HT-PAMDA fork](https://github.com/USDA-ARS-GBRU/HT-PAMDA) is preserved.
+
+## What is here
+
+| Folder | Question it answers | Needs |
+|---|---|---|
+| [`performance/`](performance/readme.md) | How long does TAMIPAMI take, and how much memory does it use (CLI and web app), by release? | `data/fastq`, a tamipami checkout with release tags |
+| [`null_control/`](null_control/README.md) | What does TAMIPAMI call when there is no cutting (control vs. control, SpCas9 replicates)? | `data/fastq` |
+| [`downsampling/`](downsampling/README.md) | How does the result depend on sequencing depth? | `data/fastq` |
+| [`merging/`](merging/readme.md) | What does BBMerge's error correction change? | `data/fastq`, `bbmerge.sh` |
+| [`degenerate_solver/`](degenerate_solver/README.md), [`degenerate_multi/`](degenerate_multi/README.md) | Is the degenerate (IUPAC) sequence solver exact, and how fast is it? | nothing external |
+| [`zhang_tnpb/`](zhang_tnpb/readme.md) | Does TAMIPAMI recover the TAMs of 28 published TnpB/IS200/IS605 systems, and what does it call for 36 with no signal? | download of 79 published runs |
+| [`ablation_null_se/`](ablation_null_se/readme.md) | What do the Hauck-Donner fix and the selection rule change? | the Zhang and HT-PAMDA counts (committed) |
+| [`htpamda/`](htpamda/readme.md) | Do the PAMs TAMIPAMI selects agree with those HT-PAMDA calls cleaved (WT SpCas9, SpG, SpRY)? | counts (committed); raw FASTQs only to rebuild them |
+| [`data/`](data/readme.md) | Metadata, and how to download the exact FASTQs | SRA Toolkit |
+| [`simulation/`](simulation/readme.md) | Synthetic count data used in early development | nothing |
+
+Each folder has its own readme with the commands, inputs and outputs. Results are written to the folder's `results/`.
+
+## Installing TAMIPAMI
+
+The benchmarks run the version of TAMIPAMI under test, which is not bundled here. The version used for each result is
+recorded with the result (for example in `performance/results/*.meta.json`).
+
+```bash
+conda env create -f environment.yml
+conda activate tamipami-benchmark
+pip install git+https://github.com/USDA-ARS-GBRU/tamipami.git@v0.5.0     # the release under test
+```
+
+To benchmark a local checkout (a branch, a release tag in a worktree, or `performance/` across tags), clone tamipami next
+to this repository, or point `TAMIPAMI_REPO` at it:
+
+```bash
+git clone https://github.com/USDA-ARS-GBRU/tamipami.git ../tamipami
+export TAMIPAMI_REPO=$PWD/../tamipami
+```
+
+`performance/` and `ablation_null_se/` need the git history of that checkout (release tags, and the code before a change).
+The other scripts import the installed package.
+
+## Getting the data
+
+See [`data/readme.md`](data/readme.md). In short:
+
+```bash
+python data/download_fastq.py --run         # the TAMIPAMI paper FASTQs (PRJNA1298332) into data/fastq
+bash zhang_tnpb/download.sh                 # the Zhang TnpB screen (PRJNA937454) into zhang_tnpb/tnpb_tam
+```
+
+and, for HT-PAMDA, a clone of the HT-PAMDA fork at the commits given in [`htpamda/readme.md`](htpamda/readme.md).
+FASTQs are not committed. The Zhang results and the HT-PAMDA counts are, so the comparisons in `ablation_null_se/` and
+most of `htpamda/` can be rerun without any download.
+
+## Conventions
+
+- Scripts are run from the repository root (`python <folder>/<script>.py`) unless a folder readme says otherwise.
+- Everything with a random element (Dirichlet sampling, bootstraps, downsampling) is seeded.
+- American English throughout.

@@ -3,7 +3,7 @@
 Does merging help or hurt PAM/TAM detection, and which BBMerge settings are best?
 
 Each strategy turns a read-pair library into PAM/TAM k-mer counts; TAMIPAMI is then run on the control and experimental counts and
-scored against the published motif (benchmark/merging/README: the same truth sets as benchmark/downsampling). Strategies:
+scored against the published motif (merging/README: the same truth sets as downsampling). Strategies:
 
   R1 raw / R2 raw     the forward (or reverse) read of every pair, no merging, no correction
   BBMerge variants    pairs merged with the settings listed in PARAM_SETS (edit this dictionary to try your own); the merged read is counted
@@ -14,14 +14,14 @@ scored against the published motif (benchmark/merging/README: the same truth set
 
 Scores per experiment and strategy (at the motif's own k): AUC of the z-scores for motif k-mers against the others (cutoff-free), the
 number of BH-significant k-mers and the recall of the motif by them. Strategies keep different numbers of reads, so each is scored
-(1) at its own depth, (2) thinned (binomial, as in benchmark/downsampling) to the same number of counted reads per library, the
+(1) at its own depth, (2) thinned (binomial, as in downsampling) to the same number of counted reads per library, the
 smallest across strategies, and (3) thinned to a fixed low depth (--low-reads-per-kmer), where differences are largest. Thinned scores
 are the mean and standard deviation over --reps replicates.
 
 Choosing settings by these scores on the same libraries is optimistic: pick settings on some enzymes and confirm them on the others.
 
 Usage (bbmerge.sh on PATH):
-    python benchmark/merging/run_merge_params.py [--fastq-dir data/fastq] [--jobs 4] [--reps 10]
+    python merging/run_merge_params.py [--fastq-dir data/fastq] [--jobs 4] [--reps 10]
 Counts are cached in results/param_counts.json. Outputs in results/: param_scores.csv, SUMMARY_params.md, merge_params.png
 """
 import argparse

@@ -26,10 +26,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 BENCH_DIR = Path(__file__).resolve().parent
-REPO = BENCH_DIR.parent
+BENCH_REPO = BENCH_DIR.parent  # this repository
+# The tamipami checkout under test (its tags are benchmarked in worktrees). Set TAMIPAMI_REPO to override.
+REPO = Path(os.environ.get("TAMIPAMI_REPO", BENCH_REPO.parent / "tamipami")).resolve()
 RESULTS_DIR = BENCH_DIR / "results"
-DEFAULT_EXPERIMENTS = REPO / "data" / "metadata" / "experiments.csv"
-DEFAULT_DATA_DIR = REPO / "data" / "fastq"
+DEFAULT_EXPERIMENTS = BENCH_REPO / "data" / "metadata" / "experiments.csv"
+DEFAULT_DATA_DIR = BENCH_REPO / "data" / "fastq"
 WORKTREE = "WORKTREE"
 
 

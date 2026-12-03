@@ -22,7 +22,7 @@ Thinned scores (--reps) use the same matched depth as run_merge_params.py.
 Note on truth: k-mers outside the published motif that are truly weakly recognized count as false positives here, so precision and AUPRC
 have a ceiling below 1 for some enzymes (AsCas12a and LbCas12a especially). Compare strategies to each other, not to 1.
 
-Usage:  python benchmark/merging/run_merge_kmers.py [--reps 10]
+Usage:  python merging/run_merge_kmers.py [--reps 10]
 Outputs in results/: kmer_scores.csv, kmer_deltas.csv (per-k-mer z by strategy), SUMMARY_kmers.md, merge_kmers.png
 """
 import argparse

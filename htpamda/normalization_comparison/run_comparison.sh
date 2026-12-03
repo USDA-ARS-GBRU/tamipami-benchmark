@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate the normalization comparison in figures/normalization_comparison.
+# Regenerate the normalization comparison in htpamda/normalization_comparison/figures.
 #
 # Runs the example pipeline with the original code (branch `master`) and the
 # corrected code (branch `proposed-fixes`), estimates the detection limit by
@@ -10,14 +10,14 @@
 # branches `master` and `proposed-fixes`, and macOS (`sips` is used to
 # rasterize the pipeline's PDF heatmaps).
 #
-# Usage, from anywhere in the repository:
+# Usage:
 #   conda activate htpamdaenv
-#   bash analysis/normalization_comparison/run_comparison.sh [work_dir]
+#   HTPAMDA_REPO=/path/to/HT-PAMDA bash run_comparison.sh [work_dir]
 set -euo pipefail
 
-REPO=$(git rev-parse --show-toplevel)
-HERE="$REPO/analysis/normalization_comparison"
-OUT="$REPO/figures/normalization_comparison"
+REPO=${HTPAMDA_REPO:?set HTPAMDA_REPO to a clone of github.com/USDA-ARS-GBRU/HT-PAMDA with branches master and proposed-fixes}
+HERE=$(cd "$(dirname "$0")" && pwd)
+OUT="$HERE/figures"
 if [ -n "${1:-}" ]; then
     mkdir -p "$1"
     WORK=$(cd "$1" && pwd)

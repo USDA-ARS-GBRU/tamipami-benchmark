@@ -1,0 +1,12 @@
+,original,null_se,null_se+pseudo,null_se+binom,full
+truth_called_primary_k (of 28),27.0,28.0,28.0,28.0,28.0
+ISEfa4_TTTAA_z,2.7294265529387998,67.25404960248784,98.15945813742795,67.25404960248784,98.15945813742795
+calls_in_active_primary_k_median,3.0,4.0,4.0,4.0,4.0
+null_runs_with_call_k4 (of 36),1.0,2.0,2.0,2.0,2.0
+null_calls_k4,1.0,2.0,2.0,2.0,2.0
+null_runs_with_call_k4_depth>=100 (of 35),1.0,2.0,2.0,2.0,2.0
+denovo_runs_with_call_k4 (of 14),10.0,10.0,10.0,10.0,10.0
+null_runs_with_call_k5 (of 36),0.0,12.0,12.0,5.0,5.0
+null_calls_k5,0.0,84.0,80.0,45.0,45.0
+null_runs_with_call_k5_depth>=100 (of 23),0.0,3.0,3.0,2.0,2.0
+denovo_runs_with_call_k5 (of 14),9.0,12.0,12.0,11.0,11.0

@@ -14,7 +14,7 @@ If the experiment/control assignments are not known, all four pairings are shown
 The tested k-mer set is NGG as the 3-mer 'xGG' read in the 3prime orientation (PAM follows the target): the 5-mer's first
 three bases are the PAM-proximal ones, so 5-mers beginning with NGG are the NGG PAM set (as in the paper's SpCas9 logo).
 
-Usage: python benchmark/null_control/spcas9_replicates.py   (bbmerge.sh on PATH)
+Usage: python null_control/spcas9_replicates.py   (bbmerge.sh on PATH)
 Outputs: results/spcas9_replicates.csv, results/spcas9_experiment_5mer.json (cache), results/SPCAS9_REPLICATES.md
 """
 import json
@@ -24,8 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+REPO = Path(__file__).resolve().parents[1]  # this repository
 from tamipami.config import config  # noqa: E402
 from tamipami.fastq import process  # noqa: E402
 from tamipami.pam import pamSeqExp  # noqa: E402

@@ -1,8 +1,10 @@
 # Read-depth downsampling
 
 Responds to Reviewer 1, comment 6 (detection limit). Uses the lab's own experiments (`data/metadata/experiments.csv`, FASTQ in
-`data/fastq`): SpCas9 (NGG, experiment 1; experiment 2 is left out because its control, RTW554 control 2, is partly digested and not used), AsCas12a and LbCas12a (TTTV / TTN), BrCas12b and Cas12i1 (TTN) and AmaTnpB (TTCAC).
+`data/fastq`): SpCas9 (NGG, experiments 1 and 2; both use RTW554 control 1 because RTW554 control 2 is partly digested and is not used as a control), AsCas12a and LbCas12a (TTTV / TTN), BrCas12b and Cas12i1 (TTN) and AmaTnpB (TTCAC).
 No HT-PAMDA data is involved.
+
+> **Note:** results committed before the RTW554 control change cover SpCas9 experiment 1 only. Experiment 2 is included once `run_downsampling.py` is rerun (its counts are not yet in `results/counts_5mer.json`).
 
 ## Design
 

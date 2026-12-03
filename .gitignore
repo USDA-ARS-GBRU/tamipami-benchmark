@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.log
+
+# Large raw data: fetch with data/download_fastq.py, zhang_tnpb/download.sh and see htpamda/readme.md
+data/fastq/
+zhang_tnpb/SRR*/
+zhang_tnpb/tnpb_tam/
+zhang_tnpb/docs/
+htpamda/data/example_demux_by_lane/
+htpamda/demux/target/
