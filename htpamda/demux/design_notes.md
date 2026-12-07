@@ -1,3 +1,6 @@
+> Historical note: the original request from which `ht_demux` (the `fastq_barcode_splitter` crate) was written. It is kept for
+> the barcode and read layout it records. `src/main.rs` is authoritative.
+
 
 # Instructions to write a custom FASTQ parsing script
 
