@@ -11,7 +11,6 @@ Code and data for comparing TAMIPAMI with HT-PAMDA (Walton et al., *Science* 202
 | [`data/`](data/) | `example_demux_out/` (demultiplexed FASTQs, 31 MB), `barcode_csv/`, `Walton_2021_full_runs.csv` (the full SRA runs) |
 | [`normalization_comparison/`](normalization_comparison/) | HT-PAMDA with the original code (`master`) and with the corrected enrichment normalization (`proposed-fixes`); writes `figures/rates_original.csv` and `rates_corrected.csv`, the references for the comparison. See `NORMALIZATION_EFFECTS.md` |
 | [`tamipami_comparison/`](tamipami_comparison/) | TAMIPAMI against HT-PAMDA: precision/recall, strong-PAM recovery on disjoint reads, canonical NGG, depth downsampling. Start with its [`README.md`](tamipami_comparison/README.md); tables are in `results/SUMMARY.md` |
-| [`earlier_comparison/`](earlier_comparison/) | An earlier, simpler comparison from the TAMIPAMI repository, kept for reference. `tamipami_comparison/` supersedes it |
 
 ## Getting the exact inputs
 
