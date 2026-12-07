@@ -2,7 +2,7 @@
 
 This note compares the HT-PAMDA heatmaps produced by the original code (`master`) with those from the corrected code (`proposed-fixes`), and explains the difference.
 
-Of the corrections on `proposed-fixes`, only one changes the output for the bundled example data: the top-N enrichment correction in `rawcount2normcount`, which is now applied (Issue 2 in `REVIEW_FINDINGS.md`). The other corrections affect only configurations the example does not use.
+Of the corrections on `proposed-fixes`, only one changes the output for the bundled example data: the top-N enrichment correction in `rawcount2normcount`, which is now applied (Issue 2 in the fork's [`REVIEW_FINDINGS.md`](https://github.com/USDA-ARS-GBRU/HT-PAMDA/blob/05d953c/REVIEW_FINDINGS.md)). The other corrections affect only configurations the example does not use.
 
 ## Summary
 
@@ -52,26 +52,26 @@ NAG and NGA are well-known weak PAMs for SpCas9. Their consistent appearance sug
 ## Comparison figures
 
 Each figure has four panels:
-- **A.** The published example figure (`figures/github_example_figures`).
+- **A.** The published example figure (`figures/github_example_figures` in the HT-PAMDA fork).
 - **B.** The original code, regenerated. It matches A, which confirms the published figures were made with this code.
-- **C.** The corrected code, with the colour scale used in `code/inputs.py` (−5.0 to −1.5).
+- **C.** The corrected code, with the colour scale used in the fork's `code/inputs.py` (−5.0 to −1.5).
 - **D.** The corrected code, with the colour floor at the detection limit (−3.9 to −1.5). Cells at or below the detection limit are drawn white.
 
 Panel D uses a narrower range than A–C, so the same colour corresponds to a different value. Compare panel D with the others by pattern, not by shade.
 
 ### WT SpCas9
 
-![WT SpCas9](figures/normalization_comparison/comparison_sample_01_WT_SpCas9.png)
+![WT SpCas9](figures/comparison_sample_01_WT_SpCas9.png)
 
 The NGG block is unchanged across all panels. Panel D keeps the NAG row (`xA` rows, `Gx` columns) and the NGA cells, which panels A and B show only partly.
 
 ### SpG
 
-![SpG](figures/normalization_comparison/comparison_sample_02_SpG.png)
+![SpG](figures/comparison_sample_02_SpG.png)
 
 ### SpRY
 
-![SpRY](figures/normalization_comparison/comparison_sample_03_SpRY.png)
+![SpRY](figures/comparison_sample_03_SpRY.png)
 
 SpRY's preference for NRN over NYN PAMs is visible in every panel. With the correction, the weaker PAMs (for example the `AC`, `GC` and `xT` rows) show graded rates instead of the floor value.
 
@@ -91,14 +91,16 @@ SpRY's preference for NRN over NYN PAMs is visible in every panel. With the corr
 
 ## Reproducing this analysis
 
-Requirements: macOS, the `htpamdaenv` conda environment (`environment.yml`), and local branches `master` and `proposed-fixes`. Then run:
+Requirements: macOS, the `htpamdaenv` conda environment (from the HT-PAMDA fork's `environment.yml`), and a clone of the fork with local branches `master` and `proposed-fixes` (see [`../readme.md`](../readme.md)). Then run, from the root of this repository:
 
 ```bash
 conda activate htpamdaenv
-bash analysis/normalization_comparison/run_comparison.sh [work_dir]
+HTPAMDA_REPO=/path/to/HT-PAMDA bash htpamda/normalization_comparison/run_comparison.sh [work_dir]
 ```
 
-The script runs the example pipeline on both branches in temporary git worktrees, runs the null simulation (`simulate_null_background.py`, fixed random seed), re-renders the corrected heatmaps with the colour floor at the detection limit, and writes these files to `figures/normalization_comparison/`:
+The script runs the example pipeline on both branches in temporary git worktrees, runs the null simulation (`simulate_null_background.py`, fixed random seed), re-renders the corrected heatmaps with the colour floor at the detection limit, and writes these files to [`figures/`](figures/):
 - the comparison figures;
 - both rate tables (`rates_original.csv`, `rates_corrected.csv`);
 - the simulation summary (`null_simulation_summary.txt`).
+
+These results do not involve TAMIPAMI, so they do not change with the TAMIPAMI release under test.

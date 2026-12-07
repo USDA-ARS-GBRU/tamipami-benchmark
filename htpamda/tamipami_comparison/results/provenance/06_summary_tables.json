@@ -1,0 +1,13 @@
+{
+  "script": "htpamda/tamipami_comparison/06_summary_tables.py",
+  "arguments": [],
+  "date_utc": "2026-12-03T20:13:21+00:00",
+  "python": "3.13.18",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "tamipami": {
+    "source": "installed package",
+    "version": "0.5.0",
+    "commit": "080ce74d6724b8079b8190b13e44d0a070567032",
+    "dirty": false
+  }
+}

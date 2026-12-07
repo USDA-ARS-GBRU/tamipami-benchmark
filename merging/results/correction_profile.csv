@@ -105,106 +105,206 @@ diversity_bits,kind,enzyme,library,file,orientation,spacer_length,position_from_
 0.016022605417815514,fixed,AmaTnpB,experiment,AmaTnpB_R1_001.fastq.gz,5prime,23,35,118262,43,0.0003635994655933436
 0.0072019234897944566,fixed,AmaTnpB,experiment,AmaTnpB_R1_001.fastq.gz,5prime,23,36,118262,11,9.301381677969254e-05
 0.016645947174448297,fixed,AmaTnpB,experiment,AmaTnpB_R1_001.fastq.gz,5prime,23,37,118261,2,1.6911746053221264e-05
-0.08193027164920214,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-15,543906,134,0.0002463661000246366
-0.07126943512806573,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-14,543913,45,8.273381956305513e-05
-0.04535760564762802,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-13,543920,46,8.457126047948228e-05
-0.07410309263030193,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-12,543926,91,0.0001673021697804481
-0.04123445403314434,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-11,543933,63,0.00011582308850538578
-0.06469874043569138,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-10,543943,51,9.375982409921628e-05
-0.044867181609245785,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-9,543945,68,0.00012501263914550185
-0.07172817276947754,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-8,543946,283,0.0005202722329054723
-0.04575869613528619,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-7,543947,592,0.0010883413273719681
-0.082757992898936,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-6,543951,41,7.537443630032852e-05
-0.09525248164186137,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-5,543953,114,0.0002095769303597921
-0.0364730105339513,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-4,543955,87,0.00015993970089437544
-0.045349338305476966,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-3,543955,91,0.0001672932503607835
-0.06854192074263547,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-2,543955,73,0.00013420227776194722
-0.0468881392856568,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-1,543959,21,3.860585080860874e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,0,543959,15,2.7575607720434813e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,1,543959,29,5.331284159284064e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,2,543959,44,8.088844931327544e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,3,543959,41,7.537332776918848e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,4,543959,248,0.00045591671431118887
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,5,543959,9,1.6545364632260887e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,6,543959,58,0.00010662568318568128
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,7,543959,28,5.147446774481165e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,8,543959,56,0.0001029489354896233
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,9,543959,16,2.94139815684638e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,10,543959,7,1.2868616936202912e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,11,543959,27,4.963609389678266e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,12,543959,21,3.860585080860874e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,13,543959,73,0.0001342012909061161
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,14,543959,153,0.00028127119874843507
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,15,543959,112,0.0002058978709792466
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,16,543959,11,2.022211232831886e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,17,543959,34,6.250471083298557e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,18,543959,41,7.537332776918848e-05
--0.0,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,19,543959,29,5.331284159284064e-05
-1.995436579546281,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,20,543959,1779,0.0032704670756435687
-1.9966502310908747,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,21,543959,1748,0.0032134774863546703
-1.9965170780074963,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,22,543956,1456,0.002676687084984815
-1.9971994410161678,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,23,543956,4036,0.007419717771290325
-1.9963253770104652,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,24,543956,3894,0.007158667245144828
-1.9962715493971281,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,25,543956,4301,0.007906889527829458
-1.9957291263203147,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,26,543956,4161,0.00764951576965784
-1.9946441001551918,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,27,543956,4077,0.0074950915147548695
-0.08903927259989722,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,28,543954,55,0.00010111149104519867
-0.0904809105059066,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,29,543954,76,0.0001397176967170018
-1.9907468766701992,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,30,543954,4576,0.00841247605496053
-1.9914175960343234,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,31,543954,4670,0.008585284785110506
-1.9907320576723349,random,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,32,543954,4466,0.008210253072870132
-0.09848935861994591,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,33,543953,15,2.757591188944633e-05
-0.10712668481360028,fixed,SpCas9,control,LibraryRTW554_R1_001.fastq.gz,3prime,20,34,543953,39,7.169737091256046e-05
-0.0925749419294894,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-15,454862,136,0.0002989917821229296
-0.08055702351547114,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-14,454865,23,5.056445318940785e-05
-0.050467509622945564,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-13,454867,36,7.914401352483254e-05
-0.08432035052204474,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-12,454870,89,0.00019566029854683757
-0.04705185822002307,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-11,454872,55,0.00012091313600309538
-0.0720677549949412,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-10,454875,45,9.89282769991756e-05
-0.04900349433743134,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-9,454883,46,0.00010112490464581002
-0.0805713920105786,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-8,454884,266,0.0005847644674246621
-0.050294408837359215,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-7,454887,490,0.0010771905989839234
-0.09294747442371443,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-6,454889,41,9.013187832636094e-05
-0.10522189659324244,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-5,454891,117,0.00025720447315950417
-0.03886709988835675,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-4,454892,78,0.00017146927182715897
-0.05263401819499022,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-3,454893,66,0.0001450890649009767
-0.07582808931503185,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-2,454893,47,0.00010332100076281675
-0.053814682763445185,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-1,454893,33,7.254453245048835e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,0,454893,14,3.0776468312328395e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,1,454893,19,4.176806413815996e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,2,454893,33,7.254453245048835e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,3,454893,32,7.034621328532204e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,4,454893,260,0.0005715629829432416
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,5,454893,9,1.9784872486496823e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,6,454893,40,8.793276660665256e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,7,454893,27,5.9354617459490474e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,8,454893,58,0.0001275025115796462
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,9,454893,15,3.2974787477494705e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,10,454893,8,1.758655332133051e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,11,454893,26,5.715629829432416e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,12,454893,15,3.2974787477494705e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,13,454893,60,0.00013189914990997882
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,14,454893,129,0.0002835831723064545
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,15,454893,113,0.0002484100656637935
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,16,454893,9,1.9784872486496823e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,17,454893,25,5.495797912915785e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,18,454893,25,5.495797912915785e-05
--0.0,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,19,454893,35,7.694117078082098e-05
-1.9952220732630395,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,20,454893,1320,0.0029017812980195344
-1.9834369723248202,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,21,454893,1372,0.0030160938946081827
-1.9817458011793163,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,22,454893,1158,0.0025456535932625915
-1.9969948165160196,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,23,454893,3003,0.006601552452994441
-1.9962333227875595,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,24,454891,2994,0.006581796518286798
-1.996114145642378,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,25,454891,3239,0.0071203870817404605
-1.995679764765177,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,26,454891,3014,0.006625763094895261
-1.994997863055562,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,27,454891,2967,0.006522441639865375
-0.08950499882403387,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,28,454887,43,9.452897093124227e-05
-0.09075141841463275,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,29,454887,73,0.00016047941576699269
-1.9900235209355144,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,30,454887,3286,0.007223772057675862
-1.9917800572177813,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,31,454887,3287,0.007225970405837054
-1.9910662659814617,random,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,32,454887,3243,0.00712924308674462
-0.09890222309585507,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,33,454886,14,3.07769419151172e-05
-0.10666533694681603,fixed,SpCas9,experiment,SpyCas9_R1_001.fastq.gz,3prime,20,34,454886,27,5.935553083629745e-05
+0.08193027164920214,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-15,543906,134,0.0002463661000246366
+0.07126943512806573,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-14,543913,45,8.273381956305513e-05
+0.04535760564762802,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-13,543920,46,8.457126047948228e-05
+0.07410309263030193,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-12,543926,91,0.0001673021697804481
+0.04123445403314434,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-11,543933,63,0.00011582308850538578
+0.06469874043569138,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-10,543943,51,9.375982409921628e-05
+0.044867181609245785,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-9,543945,68,0.00012501263914550185
+0.07172817276947754,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-8,543946,283,0.0005202722329054723
+0.04575869613528619,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-7,543947,592,0.0010883413273719681
+0.082757992898936,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-6,543951,41,7.537443630032852e-05
+0.09525248164186137,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-5,543953,114,0.0002095769303597921
+0.0364730105339513,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-4,543955,87,0.00015993970089437544
+0.045349338305476966,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-3,543955,91,0.0001672932503607835
+0.06854192074263547,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-2,543955,73,0.00013420227776194722
+0.0468881392856568,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-1,543959,21,3.860585080860874e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,0,543959,15,2.7575607720434813e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,1,543959,29,5.331284159284064e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,2,543959,44,8.088844931327544e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,3,543959,41,7.537332776918848e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,4,543959,248,0.00045591671431118887
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,5,543959,9,1.6545364632260887e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,6,543959,58,0.00010662568318568128
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,7,543959,28,5.147446774481165e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,8,543959,56,0.0001029489354896233
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,9,543959,16,2.94139815684638e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,10,543959,7,1.2868616936202912e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,11,543959,27,4.963609389678266e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,12,543959,21,3.860585080860874e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,13,543959,73,0.0001342012909061161
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,14,543959,153,0.00028127119874843507
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,15,543959,112,0.0002058978709792466
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,16,543959,11,2.022211232831886e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,17,543959,34,6.250471083298557e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,18,543959,41,7.537332776918848e-05
+-0.0,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,19,543959,29,5.331284159284064e-05
+1.995436579546281,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,20,543959,1779,0.0032704670756435687
+1.9966502310908747,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,21,543959,1748,0.0032134774863546703
+1.9965170780074963,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,22,543956,1456,0.002676687084984815
+1.9971994410161678,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,23,543956,4036,0.007419717771290325
+1.9963253770104652,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,24,543956,3894,0.007158667245144828
+1.9962715493971281,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,25,543956,4301,0.007906889527829458
+1.9957291263203147,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,26,543956,4161,0.00764951576965784
+1.9946441001551918,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,27,543956,4077,0.0074950915147548695
+0.08903927259989722,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,28,543954,55,0.00010111149104519867
+0.0904809105059066,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,29,543954,76,0.0001397176967170018
+1.9907468766701992,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,30,543954,4576,0.00841247605496053
+1.9914175960343234,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,31,543954,4670,0.008585284785110506
+1.9907320576723349,random,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,32,543954,4466,0.008210253072870132
+0.09848935861994591,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,33,543953,15,2.757591188944633e-05
+0.10712668481360028,fixed,SpCas9 (exp 1),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,34,543953,39,7.169737091256046e-05
+0.0925749419294894,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-15,454862,136,0.0002989917821229296
+0.08055702351547114,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-14,454865,23,5.056445318940785e-05
+0.050467509622945564,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-13,454867,36,7.914401352483254e-05
+0.08432035052204474,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-12,454870,89,0.00019566029854683757
+0.04705185822002307,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-11,454872,55,0.00012091313600309538
+0.0720677549949412,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-10,454875,45,9.89282769991756e-05
+0.04900349433743134,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-9,454883,46,0.00010112490464581002
+0.0805713920105786,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-8,454884,266,0.0005847644674246621
+0.050294408837359215,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-7,454887,490,0.0010771905989839234
+0.09294747442371443,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-6,454889,41,9.013187832636094e-05
+0.10522189659324244,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-5,454891,117,0.00025720447315950417
+0.03886709988835675,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-4,454892,78,0.00017146927182715897
+0.05263401819499022,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-3,454893,66,0.0001450890649009767
+0.07582808931503185,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-2,454893,47,0.00010332100076281675
+0.053814682763445185,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,-1,454893,33,7.254453245048835e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,0,454893,14,3.0776468312328395e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,1,454893,19,4.176806413815996e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,2,454893,33,7.254453245048835e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,3,454893,32,7.034621328532204e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,4,454893,260,0.0005715629829432416
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,5,454893,9,1.9784872486496823e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,6,454893,40,8.793276660665256e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,7,454893,27,5.9354617459490474e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,8,454893,58,0.0001275025115796462
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,9,454893,15,3.2974787477494705e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,10,454893,8,1.758655332133051e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,11,454893,26,5.715629829432416e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,12,454893,15,3.2974787477494705e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,13,454893,60,0.00013189914990997882
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,14,454893,129,0.0002835831723064545
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,15,454893,113,0.0002484100656637935
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,16,454893,9,1.9784872486496823e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,17,454893,25,5.495797912915785e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,18,454893,25,5.495797912915785e-05
+-0.0,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,19,454893,35,7.694117078082098e-05
+1.9952220732630395,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,20,454893,1320,0.0029017812980195344
+1.9834369723248202,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,21,454893,1372,0.0030160938946081827
+1.9817458011793163,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,22,454893,1158,0.0025456535932625915
+1.9969948165160196,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,23,454893,3003,0.006601552452994441
+1.9962333227875595,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,24,454891,2994,0.006581796518286798
+1.996114145642378,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,25,454891,3239,0.0071203870817404605
+1.995679764765177,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,26,454891,3014,0.006625763094895261
+1.994997863055562,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,27,454891,2967,0.006522441639865375
+0.08950499882403387,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,28,454887,43,9.452897093124227e-05
+0.09075141841463275,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,29,454887,73,0.00016047941576699269
+1.9900235209355144,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,30,454887,3286,0.007223772057675862
+1.9917800572177813,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,31,454887,3287,0.007225970405837054
+1.9910662659814617,random,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,32,454887,3243,0.00712924308674462
+0.09890222309585507,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,33,454886,14,3.07769419151172e-05
+0.10666533694681603,fixed,SpCas9 (exp 1),experiment,SpyCas9_R1_001.fastq.gz,3prime,20,34,454886,27,5.935553083629745e-05
+0.08193027164920214,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-15,543906,134,0.0002463661000246366
+0.07126943512806573,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-14,543913,45,8.273381956305513e-05
+0.04535760564762802,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-13,543920,46,8.457126047948228e-05
+0.07410309263030193,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-12,543926,91,0.0001673021697804481
+0.04123445403314434,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-11,543933,63,0.00011582308850538578
+0.06469874043569138,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-10,543943,51,9.375982409921628e-05
+0.044867181609245785,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-9,543945,68,0.00012501263914550185
+0.07172817276947754,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-8,543946,283,0.0005202722329054723
+0.04575869613528619,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-7,543947,592,0.0010883413273719681
+0.082757992898936,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-6,543951,41,7.537443630032852e-05
+0.09525248164186137,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-5,543953,114,0.0002095769303597921
+0.0364730105339513,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-4,543955,87,0.00015993970089437544
+0.045349338305476966,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-3,543955,91,0.0001672932503607835
+0.06854192074263547,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-2,543955,73,0.00013420227776194722
+0.0468881392856568,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,-1,543959,21,3.860585080860874e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,0,543959,15,2.7575607720434813e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,1,543959,29,5.331284159284064e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,2,543959,44,8.088844931327544e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,3,543959,41,7.537332776918848e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,4,543959,248,0.00045591671431118887
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,5,543959,9,1.6545364632260887e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,6,543959,58,0.00010662568318568128
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,7,543959,28,5.147446774481165e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,8,543959,56,0.0001029489354896233
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,9,543959,16,2.94139815684638e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,10,543959,7,1.2868616936202912e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,11,543959,27,4.963609389678266e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,12,543959,21,3.860585080860874e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,13,543959,73,0.0001342012909061161
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,14,543959,153,0.00028127119874843507
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,15,543959,112,0.0002058978709792466
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,16,543959,11,2.022211232831886e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,17,543959,34,6.250471083298557e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,18,543959,41,7.537332776918848e-05
+-0.0,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,19,543959,29,5.331284159284064e-05
+1.995436579546281,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,20,543959,1779,0.0032704670756435687
+1.9966502310908747,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,21,543959,1748,0.0032134774863546703
+1.9965170780074963,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,22,543956,1456,0.002676687084984815
+1.9971994410161678,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,23,543956,4036,0.007419717771290325
+1.9963253770104652,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,24,543956,3894,0.007158667245144828
+1.9962715493971281,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,25,543956,4301,0.007906889527829458
+1.9957291263203147,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,26,543956,4161,0.00764951576965784
+1.9946441001551918,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,27,543956,4077,0.0074950915147548695
+0.08903927259989722,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,28,543954,55,0.00010111149104519867
+0.0904809105059066,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,29,543954,76,0.0001397176967170018
+1.9907468766701992,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,30,543954,4576,0.00841247605496053
+1.9914175960343234,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,31,543954,4670,0.008585284785110506
+1.9907320576723349,random,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,32,543954,4466,0.008210253072870132
+0.09848935861994591,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,33,543953,15,2.757591188944633e-05
+0.10712668481360028,fixed,SpCas9 (exp 2),control,LibraryRTW554_R1_001.fastq.gz,3prime,20,34,543953,39,7.169737091256046e-05
+0.08584414982329565,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-15,740343,139,0.0001877508127989324
+0.08128061684877769,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-14,740343,179,0.000241779823676323
+0.050209883621818586,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-13,740343,128,0.00017289283480764997
+0.07952062990612169,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-12,740343,91,0.00012291599974606366
+0.04637325440322765,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-11,740343,154,0.00020801169187795388
+0.07280807123725747,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-10,740343,46,6.21333625089992e-05
+0.04688319952675836,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-9,740343,104,0.0001404754282812156
+0.07739282753293888,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-8,740343,80,0.00010805802175478123
+0.046896627959361496,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-7,740343,613,0.0008279945916960112
+0.0940452733986038,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-6,740343,273,0.00036874799923819094
+0.10156869717886761,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-5,740343,114,0.00015398268100056325
+0.03715472934303798,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-4,740343,326,0.0004403364386507335
+0.04839530569664599,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-3,740343,110,0.00014857977991282418
+0.07350947782910992,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-2,740343,145,0.00019585516443054098
+0.051204634532087394,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,-1,740343,63,8.509569213189022e-05
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,0,740343,54,7.293916468447733e-05
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,1,740343,19,2.566378016676054e-05
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,2,740343,30,4.052175815804296e-05
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,3,740343,207,0.00027960013129049645
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,4,740343,154,0.00020801169187795388
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,5,740343,224,0.00030256246091338746
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,6,740343,237,0.0003201218894485394
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,7,740343,262,0.0003538900212469085
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,8,740343,55,7.428988995641209e-05
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,9,740343,106,0.00014317687882508512
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,10,740343,107,0.0001445276040970199
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,11,740343,34,4.5924659245782024e-05
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,12,740343,169,0.00022827257095697534
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,13,740343,53,7.158843941254256e-05
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,14,740343,332,0.0004484407902823421
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,15,740343,242,0.0003268755158082132
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,16,740343,31,4.1872483429977725e-05
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,17,740343,91,0.00012291599974606366
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,18,740343,37,4.997683506158632e-05
+-0.0,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,19,740343,30,4.052175815804296e-05
+1.9944706882225032,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,20,740343,1750,0.0023637692258858395
+1.9854746863572172,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,21,740343,1563,0.002111183600034038
+1.9812614941035318,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,22,740343,1777,0.002400238808228078
+1.9965307574991322,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,23,740343,3172,0.004284500562577076
+1.9961054623289747,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,24,740343,4427,0.005979660778855206
+1.9962461117488248,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,25,740343,4007,0.005412356164642605
+1.9961828747599697,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,26,740343,3604,0.004868013880052894
+1.9945598509445366,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,27,740343,3536,0.004776164561561331
+0.10705504141642502,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,28,740343,64,8.644641740382498e-05
+0.09644805153396337,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,29,740343,145,0.00019585516443054098
+1.9913971075235353,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,30,740343,3917,0.005290790890168476
+1.991743306884987,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,31,740343,3461,0.004674860166166223
+1.9910593355134336,random,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,32,740343,2755,0.0037212481241802784
+0.11334753728059886,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,33,740342,41,5.5379810952235586e-05
+0.11594822159430836,fixed,SpCas9 (exp 2),experiment,SpyCas9_R1_002.fastq.gz,3prime,20,34,740342,51,6.888708191619549e-05
 1.9905065914272908,random,AsCas12a,control,LibraryRTW574_R1_002.fastq.gz,5prime,23,-15,591886,4538,0.007667016959346901
 1.9894216689359907,random,AsCas12a,control,LibraryRTW574_R1_002.fastq.gz,5prime,23,-14,591887,5148,0.008697606130899985
 1.9869973129271998,random,AsCas12a,control,LibraryRTW574_R1_002.fastq.gz,5prime,23,-13,591894,4758,0.0080386015063508

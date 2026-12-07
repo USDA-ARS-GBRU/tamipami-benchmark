@@ -1,15 +1,11 @@
 # TAMIPAMI vs HT-PAMDA: agreement on the PAMs that are cleaved
 
-> **Status (3 Dec 2026).** `results/` was regenerated with TAMIPAMI v0.5.0's default selection (BH, minimum depletion 0.10,
-> detection limit 50). The numbers quoted in the text and tables below were produced with v0.4.1 and its automatic
-> z-score cutoff and have not been updated yet; `results/SUMMARY.md` is current. With the new default, TAMIPAMI selects more PAMs
-> at later timepoints (for SpCas9, 34 at 480 s and 53 at 1920 s, against 22 and 33 before), so recall rises and precision against
-> the strong sets falls.
-
+> Results and numbers are for TAMIPAMI v0.5.0 and its default selection.
 
 This folder compares the PAMs that TAMIPAMI selects from one control-vs-experiment sequencing comparison with the PAMs
 that HT-PAMDA (Walton et al., *Science* 2020) calls cleaved from a time course, using the HT-PAMDA example data for WT SpCas9,
-SpG and SpRY. HT-PAMDA is the reference. Everything can be regenerated from the repository's FASTQs. Tables are generated
+SpG and SpRY. HT-PAMDA is the reference. The k-mer counts are committed; rebuilding them or rerunning HT-PAMDA needs the raw
+FASTQs from the HT-PAMDA fork (see [`../readme.md`](../readme.md)). Tables are generated
 by `06_summary_tables.py` into [`results/SUMMARY.md`](results/SUMMARY.md); the numbers below are copied from them.
 
 Four analyses are reported:
@@ -22,21 +18,21 @@ Four analyses are reported:
 ## Summary
 
 We compared the PAMs identified by TAMIPAMI with those called by HT-PAMDA on the published HT-PAMDA example data (WT SpCas9, SpG
-and SpRY; two spacers; single-end 65-nt reads). TAMIPAMI was run on the control library and one timed sample (60, 480 or
-1920 s) using its default automatic z-score cutoff, which is learned from the data (a two-cluster split of the z-scores with the cutoff at the density minimum between the clusters, raised if needed so that at most 50% of k-mers are selected) and is not based on a p-value or false-discovery-rate threshold. HT-PAMDA rate constants were obtained from the
-unmodified HT-PAMDA code on the same reads and all four samples. A PAM was considered cleaved if HT-PAMDA fitted a positive rate in both
-spacers, and strongly cleaved if its half-life was 480 s or less in both spacers. Agreement was quantified as precision, recall and
-ROC-AUC of TAMIPAMI against these sets, with 95% bootstrap confidence intervals over the 256 four-nucleotide PAMs. To avoid
+and SpRY; two spacers; single-end 65-nt reads). TAMIPAMI v0.5.0 was run on the control library and one timed sample (60, 480 or
+1920 s) with its default selection: PAMs depleted by more than 10% at a Benjamini-Hochberg adjusted p-value of 0.05 or less,
+testing PAMs with at least 50 expected reads, and keeping at most 50% of PAMs. HT-PAMDA rate constants were obtained from the
+unmodified HT-PAMDA code on the same reads and all four samples. A PAM was considered cleaved if HT-PAMDA fitted a positive rate in
+both spacers, and strongly cleaved if its half-life was 480 s or less in both spacers. Agreement was quantified as precision, recall
+and ROC-AUC of TAMIPAMI against these sets, with 95% bootstrap confidence intervals over the 256 four-nucleotide PAMs. To avoid
 shared sampling noise, TAMIPAMI on lanes 1 and 3 was also compared with HT-PAMDA on lanes 2 and 4, and the reverse.
 
-Every PAM that TAMIPAMI selected was also called cleaved by HT-PAMDA (precision 1.00 in 8 of 9 enzyme-timepoint
-comparisons and 0.99 in the ninth). TAMIPAMI's z-scores separated strongly cleaved PAMs (half-life 480 s or less) with
-ROC-AUC 0.90-1.00 for every enzyme and timepoint, and its selection at 480 s recovered all of them (recall 1.00 for SpCas9, SpG and SpRY).
-On disjoint reads, ROC-AUC was 0.99-1.00 and recall 0.97-1.00 at 480 s. For SpCas9, the only enzyme with a reference independent of HT-PAMDA,
-TAMIPAMI's 60 s selection was exactly the 16 NGG PAMs. TAMIPAMI selects progressively weaker PAMs at later timepoints, so
-the timepoint sets the stringency: precision against the half-life 480 s or less set falls from 0.73-1.00 at 60 s to 0.21-0.55 at 1920 s,
-while at 480 s the selection closely matches HT-PAMDA's set with half-life up to 1920 s (precision 0.98-1.00, recall 0.76-1.00).
-The sets are defined by HT-PAMDA and are small (5-50 PAMs), so these results measure agreement with HT-PAMDA and not absolute accuracy.
+PAMs that TAMIPAMI selected were nearly always called cleaved by HT-PAMDA (precision 1.00 in 5 of 9 enzyme-timepoint comparisons
+and 0.91-0.98 in the other four). TAMIPAMI's z-scores separated strongly cleaved PAMs (half-life 480 s or less) with ROC-AUC
+0.99-1.00 for every enzyme and timepoint, and its selection at 480 s recovered all of them. On disjoint reads, ROC-AUC was 0.98-1.00
+and recall at 480 s was 1.00. For SpCas9, the only enzyme with a reference independent of HT-PAMDA, TAMIPAMI's 60 s selection was
+exactly the 16 NGG PAMs. TAMIPAMI selects progressively weaker PAMs at later timepoints, so the timepoint sets the stringency:
+precision against the strong set falls from 0.56-1.00 at 60 s to 0.17-0.34 at 1920 s. The sets are defined by HT-PAMDA and are
+small (5-50 PAMs for most thresholds), so these results measure agreement with HT-PAMDA and not absolute accuracy.
 
 ## What is compared
 
@@ -49,15 +45,15 @@ The sets are defined by HT-PAMDA and are small (5-50 PAMs), so these results mea
 Enzymes: WT SpCas9 (`sample_01`), SpG (`sample_02`), SpRY (`sample_03`). 3 enzymes x 3 timepoints = **9 comparisons**, all reported.
 
 **HT-PAMDA reference tables.** `original` is the output of the unmodified HT-PAMDA code (`master`, `f215a53`;
-`figures/normalization_comparison/rates_original.csv`) and is the primary reference. `corrected` is the output of branch
-`proposed-fixes` (`5472048`), which applies the top-N enrichment normalization (`NORMALIZATION_EFFECTS.md`); it is
+`../normalization_comparison/figures/rates_original.csv`) and is the primary reference. `corrected` is the output of branch
+`proposed-fixes` (`5472048`), which applies the top-N enrichment normalization ([`NORMALIZATION_EFFECTS.md`](../normalization_comparison/NORMALIZATION_EFFECTS.md)); it is
 shown as a sensitivity check. The lane-split runs use the unmodified code only.
 
 ## Definitions (constants in `kt_lib.py`)
 
 | Term | Definition |
 |---|---|
-| TAMIPAMI selection | TAMIPAMI's own default: automatic cutoff (`find_breakpoint`, then `limit_cutoff` with `--max_fraction` 0.5, which did not bind), PAMs with z >= cutoff. The cutoff (z = 4.2-9.9) is in `set_recovery.csv` |
+| TAMIPAMI selection | TAMIPAMI's default (`pamSeqExp.selected_mask`): depleted by more than 0.10 at BH q <= 0.05 among PAMs with at least 50 expected reads, at most 50% of PAMs. The weakest selected z (3.5-19.4) is in `set_recovery.csv`; the 50% limit binds for SpRY at 1920 s |
 | Cleaved set | PAMs HT-PAMDA calls cleaved in **both** spacers (original: fitted rate above the floor value; corrected: log10 *k* above -3.89, the 95th percentile of the null simulation in `NORMALIZATION_EFFECTS.md`) |
 | Strong set | PAMs with an HT-PAMDA half-life <= T (k >= ln2/T) in both spacers, T = 1920, 480 and 60 s (the three timepoints) |
 | Precision, recall | Of TAMIPAMI's selected PAMs, the fraction in the HT-PAMDA set; of the HT-PAMDA set, the fraction TAMIPAMI selected |
@@ -74,12 +70,12 @@ Precision / recall of TAMIPAMI's default selection (number selected). Cleaved-se
 
 | Enzyme | 60 s | 480 s | 1920 s |
 |---|---|---|---|
-| SpCas9 | 1.00 / 0.28 (16) | 1.00 / 0.38 (22) | 1.00 / 0.57 (33) |
-| SpG | 1.00 / 0.21 (15) | 1.00 / 0.62 (45) | 1.00 / 0.79 (57) |
-| SpRY | 1.00 / 0.22 (26) | 1.00 / 0.32 (38) | 0.99 / 0.86 (103) |
+| SpCas9 | 1.00 / 0.28 (16) | 0.97 / 0.57 (34) | 0.98 / 0.90 (53) |
+| SpG | 1.00 / 0.44 (32) | 1.00 / 0.82 (59) | 1.00 / 0.99 (71) |
+| SpRY | 1.00 / 0.26 (31) | 0.92 / 0.98 (126) | 0.91 / 0.99 (128) |
 
-Every PAM TAMIPAMI selects is a PAM HT-PAMDA calls cleaved, in 8 of 9 comparisons; in the ninth, 102 of 103. Recall is lower
-at early timepoints because weakly cleaved PAMs are not yet depleted enough to be selected. With corrected rates the precision is 1.00 in all 9.
+Recall is lower at early timepoints because weakly cleaved PAMs are not yet depleted enough to be selected. With corrected rates
+precision is 0.97-1.00 in all 9 comparisons.
 
 ### 2. Strong-PAM recovery on disjoint reads (cross-split, original rates)
 
@@ -89,30 +85,30 @@ Half-life <= 480 s (HT-PAMDA half-vs-half Jaccard: SpCas9 0.89, SpG 0.85, SpRY 0
 
 | Enzyme | 60 s | 480 s | 1920 s |
 |---|---|---|---|
-| SpCas9 | 0.98 / 0.89 / 1.00 | 1.00 / 0.97 / 0.80 | 0.97 / 0.97 / 0.57 |
-| SpG | 0.99 / 0.73 / 0.88 | 0.99 / 1.00 / 0.46 | 0.91 / 1.00 / 0.33 |
-| SpRY | 0.98 / 0.81 / 0.80 | 0.99 / 1.00 / 0.53 | 0.89 / 0.98 / 0.20 |
+| SpCas9 | 0.98 / 0.89 / 1.00 | 1.00 / 1.00 / 0.60 | 1.00 / 1.00 / 0.37 |
+| SpG | 0.99 / 0.81 / 0.71 | 1.00 / 1.00 / 0.35 | 1.00 / 1.00 / 0.26 |
+| SpRY | 0.98 / 0.60 / 0.88 | 1.00 / 1.00 / 0.19 | 1.00 / 1.00 / 0.17 |
 
 Half-life <= 1920 s (HT-PAMDA half-vs-half Jaccard: SpCas9 0.96, SpG 0.93, SpRY 0.82):
 
 | Enzyme | 60 s | 480 s | 1920 s |
 |---|---|---|---|
-| SpCas9 | 0.95 / 0.63 / 1.00 | 1.00 / 0.86 / 1.00 | 1.00 / 0.98 / 0.82 |
-| SpG | 0.98 / 0.36 / 1.00 | 1.00 / 0.88 / 0.92 | 0.99 / 1.00 / 0.77 |
-| SpRY | 0.94 / 0.43 / 0.98 | 0.99 / 0.77 / 0.95 | 0.97 / 0.99 / 0.48 |
+| SpCas9 | 0.95 / 0.63 / 1.00 | 1.00 / 1.00 / 0.85 | 1.00 / 1.00 / 0.52 |
+| SpG | 0.98 / 0.50 / 0.98 | 1.00 / 1.00 / 0.81 | 1.00 / 1.00 / 0.62 |
+| SpRY | 0.95 / 0.30 / 1.00 | 0.99 / 1.00 / 0.44 | 0.99 / 1.00 / 0.39 |
 
 ### 3. Canonical SpCas9 PAM (NGG, 16 PAMs)
 
 | Method | Selected | Recall | Precision |
 |---|---|---|---|
 | TAMIPAMI, 60 s | 16 | 1.00 | 1.00 |
-| TAMIPAMI, 480 s | 22 | 1.00 | 0.73 |
-| TAMIPAMI, 1920 s | 33 | 1.00 | 0.48 |
+| TAMIPAMI, 480 s | 34 | 1.00 | 0.47 |
+| TAMIPAMI, 1920 s | 53 | 1.00 | 0.30 |
 | HT-PAMDA, half-life <= 60 s | 16 | 1.00 | 1.00 |
 | HT-PAMDA, half-life <= 480 s | 18 | 1.00 | 0.89 |
 | HT-PAMDA, half-life <= 1920 s | 25 | 1.00 | 0.64 |
 
-TAMIPAMI's 60 s selection is exactly the 16 NGG PAMs. Both methods recover all NGG PAMs; the later timepoints and longer
+TAMIPAMI's 60 s selection is exactly the 16 NGG PAMs. Every method recovers all NGG PAMs; the later timepoints and longer
 half-lives also include weaker, non-NGG PAMs (for example NAG and NGA, which are counted as misses here).
 SpG and SpRY have no reference independent of HT-PAMDA.
 
@@ -124,15 +120,13 @@ Half-life <= 480 s:
 
 | Enzyme | 60 s | 480 s | 1920 s |
 |---|---|---|---|
-| SpCas9 | 1.00 / 0.89 / 1.00 | 1.00 / 1.00 / 0.82 | 0.97 / 1.00 / 0.55 |
-| SpG | 0.99 / 0.78 / 0.93 | 1.00 / 1.00 / 0.40 | 0.93 / 1.00 / 0.32 |
-| SpRY | 0.99 / 0.86 / 0.73 | 1.00 / 1.00 / 0.58 | 0.90 / 1.00 / 0.21 |
+| SpCas9 | 1.00 / 0.89 / 1.00 | 1.00 / 1.00 / 0.53 | 1.00 / 1.00 / 0.34 |
+| SpG | 0.99 / 1.00 / 0.56 | 1.00 / 1.00 / 0.31 | 1.00 / 1.00 / 0.25 |
+| SpRY | 0.99 / 0.95 / 0.68 | 1.00 / 1.00 / 0.17 | 1.00 / 1.00 / 0.17 |
 
-The ROC-AUC is 0.90-1.00 in all 9 comparisons. A timepoint selects PAMs of a particular strength: TAMIPAMI's selection at timepoint *t*
-matches HT-PAMDA's set with half-life up to roughly 4 x *t* (half-life <= 1920 s at 480 s: precision 1.00 / 0.98 / 1.00 and recall
-0.88 / 1.00 / 0.76 for SpCas9 / SpG / SpRY). The strict set (half-life <= 60 s: SpCas9 16 PAMs, SpG 5, SpRY none) is recalled
-completely at every timepoint, with more other PAMs selected at later timepoints.
-Tables for half-life <= 1920 s and <= 60 s, and for corrected rates, are in `results/SUMMARY.md`;
+The ROC-AUC is 0.99-1.00 in all 9 comparisons, so the ranking is stable across timepoints while the number selected grows. The
+strict set (half-life <= 60 s: SpCas9 16 PAMs, SpG 5, SpRY none) is recalled completely at every timepoint, with more other PAMs
+selected at later timepoints. Tables for half-life <= 1920 s and <= 60 s, and for corrected rates, are in `results/SUMMARY.md`;
 `results/strong_cleavage_curve.png` shows recall and precision across a continuous range of rate thresholds.
 
 ## Reproducing
@@ -204,7 +198,7 @@ so reruns are identical.
 | File | Purpose |
 |---|---|
 | `kt_lib.py` | All constants (design, thresholds, bootstrap settings) and shared helpers |
-| `01_count_kmers.py` | k-mer counts per sample, lane and spacer, from `fastqs/example_demux_by_lane` |
+| `01_count_kmers.py` | k-mer counts per sample, lane and spacer, from `../data/example_demux_by_lane` |
 | `htpamda_lane_driver.py`, `02_run_htpamda_lane_splits.sh` | Unmodified HT-PAMDA on lane subsets, with validation |
 | `03_set_recovery.py` | Selection precision and recovery of the HT-PAMDA cleaved set |
 | `04_strong_cleavage.py` | Half-life sweep, cross-split strong sets, canonical SpCas9 PAM check |

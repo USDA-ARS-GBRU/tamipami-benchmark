@@ -1,48 +1,39 @@
 ABLATION OF THE HAUCK-DONNER FIX
 
 Zhang TnpB screen (BH q <= 0.05)
-                                           original  null_se  null_se+pseudo  null_se+binom   full
-truth_called_primary_k (of 28)                27.00    28.00           28.00          28.00  28.00
-ISEfa4_TTTAA_z                                 2.73    67.25           98.16          67.25  98.16
-calls_in_active_primary_k_median               3.00     4.00            4.00           4.00   4.00
-null_runs_with_call_k4 (of 36)                 1.00     2.00            2.00           2.00   2.00
-null_calls_k4                                  1.00     2.00            2.00           2.00   2.00
-null_runs_with_call_k4_depth>=100 (of 35)      1.00     2.00            2.00           2.00   2.00
-denovo_runs_with_call_k4 (of 14)              10.00    10.00           10.00          10.00  10.00
-null_runs_with_call_k5 (of 36)                 0.00    12.00           12.00           5.00   5.00
-null_calls_k5                                  0.00    84.00           80.00          45.00  45.00
-null_runs_with_call_k5_depth>=100 (of 23)      0.00     3.00            3.00           2.00   2.00
-denovo_runs_with_call_k5 (of 14)               9.00    12.00           12.00          11.00  11.00
+                                           original  null_se
+truth_called_primary_k (of 28)                27.00    28.00
+ISEfa4_TTTAA_z                                 2.73    98.16
+calls_in_active_primary_k_median               3.00     4.00
+null_runs_with_call_k4 (of 36)                 1.00     2.00
+null_calls_k4                                  1.00     2.00
+null_runs_with_call_k4_depth>=100 (of 35)      1.00     2.00
+denovo_runs_with_call_k4 (of 14)              10.00    10.00
+null_runs_with_call_k5 (of 36)                 0.00    12.00
+null_calls_k5                                  0.00    80.00
+null_runs_with_call_k5_depth>=100 (of 23)      0.00     3.00
+denovo_runs_with_call_k5 (of 14)               9.00    12.00
 
 HT-PAMDA example data, 9 comparisons, original rates (cleaved set = both spacers)
-                              original  null_se  null_se+pseudo  null_se+binom     full
-auc_cleaved_mean                 0.946    0.947           0.947          0.947    0.947
-auc_cleaved_min                  0.760    0.760           0.760          0.760    0.760
-auc_strong480_mean               0.975    0.997           0.997          0.997    0.997
-bh_selected_total              751.000  751.000         751.000        537.000  537.000
-bh_precision_pooled              0.798    0.800           0.800          0.989    0.989
-bh_recall_mean                   0.787    0.789           0.789          0.704    0.704
-bh_false_calls (not cleaved)   152.000  150.000         150.000          6.000    6.000
-auto_selected_total            355.000  153.000         153.000        153.000  153.000
-auto_precision_pooled            0.997    1.000           1.000          1.000    1.000
-auto_recall_mean                 0.473    0.221           0.221          0.221    0.221
+                              original  null_se
+auc_cleaved_mean                 0.946    0.947
+auc_cleaved_min                  0.760    0.760
+auc_strong480_mean               0.975    0.997
+bh_selected_total              751.000  751.000
+bh_precision_pooled              0.798    0.800
+bh_recall_mean                   0.787    0.789
+bh_false_calls (not cleaved)   152.000  150.000
+auto_selected_total            355.000  153.000
+auto_precision_pooled            0.997    1.000
+auto_recall_mean                 0.473    0.221
 
 HT-PAMDA null: control lanes vs control lanes (any call is false)
-       variant   test  reads_per_kmer  n_bh  n_auto  max_z  min_z  z_gt4  z_lt_m4
-      original A_vs_B          521.62     0     103   2.54  -1.51      0        0
-      original B_vs_A          527.10     0      46   1.30  -2.20      0        0
-       null_se A_vs_B          521.62     0     103   2.61  -1.48      0        0
-       null_se B_vs_A          527.10     0      46   1.32  -2.18      0        0
-null_se+pseudo A_vs_B          521.62     0     103   2.61  -1.48      0        0
-null_se+pseudo B_vs_A          527.10     0      46   1.32  -2.18      0        0
- null_se+binom A_vs_B          521.62     0     103   2.61  -1.48      0        0
- null_se+binom B_vs_A          527.10     0      46   1.32  -2.18      0        0
-          full A_vs_B          521.62     0     103   2.61  -1.48      0        0
-          full B_vs_A          527.10     0      46   1.32  -2.18      0        0
+ variant   test  reads_per_kmer  n_bh  n_auto  max_z  min_z  z_gt4  z_lt_m4
+original A_vs_B          521.62     0     103   2.54  -1.51      0        0
+original B_vs_A          527.10     0      46   1.30  -2.20      0        0
+ null_se A_vs_B          521.62     0     103   2.61  -1.48      0        0
+ null_se B_vs_A          527.10     0      46   1.32  -2.18      0        0
 
 HT-PAMDA BH calls that HT-PAMDA does not call cleaved (per enzyme/timepoint)
   original: SpCas9 480s GATT|GCAG|TTGG; SpCas9 1920s AGCG|GATG|GATT|GCAG|GGCC|GTGC|TTGG; SpG 60s GATG|GATT; SpG 1920s AAAT|AACA|AACC|AACT|AAGA|ATGC|ATGT|CAAG|CACA|CGGC|GAAA|GAAT|GAGC|GAGT|GATG|GCAG|GCCC|GCCG|GTGA|GTGG|TAAG|TACC|TACG; SpRY 60s GCAA; SpRY 480s AATC|AATT|ACAA|ACAC|ACAT|ACCA|ACCG|ACGT|ACTA|AGTC|ATAA|ATAT|ATCA|ATCG|ATGT|ATTG|CATA|CATT|CGCT|CTAG|CTTG|GCAA|GCCA|GCCT|GCGT|GCTT|GGAC|GGTC|GTAC|GTAT|GTCA|GTCG|GTCT|GTTA|TATT|TGTA|TGTC|TGTT; SpRY 1920s AATC|AATT|ACAA|ACAC|ACAT|ACCA|ACCC|ACCG|ACCT|ACGA|ACGT|ACTA|ACTT|AGTC|ATAA|ATAC|ATAT|ATCA|ATCG|ATGC|ATGT|ATTG|CAGC|CATA|CATC|CATT|CCAG|CCTG|CGAA|CGAC|CGAT|CGCC|CGCT|CGGA|CGTA|CGTT|CTAG|CTCG|CTCT|CTGA|CTGG|CTGT|CTTG|GCAA|GCAC|GCAT|GCCA|GCCC|GCCT|GCGA|GCGT|GCTA|GCTC|GCTT|GGAC|GGGC|GGTC|GTAC|GTAT|GTCA|GTCC|GTCG|GTCT|GTGC|GTTA|TATC|TATT|TCAG|TCTG|TGGC|TGTA|TGTC|TGTT|TTAA|TTAC|TTGA|TTGG|TTGT
   null_se: SpCas9 480s GATT|GCAG|TTGG; SpCas9 1920s AGCG|GATG|GATT|GCAG|GGCC|GTGC|TTGG; SpG 60s GATG|GATT; SpG 1920s AAAT|AACA|AACC|AACT|AAGA|ATGC|ATGT|CAAG|CACA|CGGC|GAAA|GAAT|GAGC|GAGT|GATG|GCAG|GCCC|GCCG|GTGA|GTGG|TAAG|TACC|TACG; SpRY 60s GCAA; SpRY 480s AATC|AATT|ACAA|ACAC|ACAT|ACCA|ACCG|ACGT|ACTA|AGTC|ATAA|ATAT|ATCA|ATCG|ATGT|ATTG|CATA|CATT|CGCT|CTAG|CTTG|GCAA|GCCA|GCCT|GCGT|GCTT|GGAC|GGTC|GTAC|GTAT|GTCA|GTCG|GTCT|GTTA|TATT|TGTA|TGTC|TGTT; SpRY 1920s AATC|AATT|ACAA|ACAC|ACAT|ACCA|ACCC|ACCG|ACCT|ACGA|ACGT|ACTA|ACTT|AGTC|ATAA|ATAC|ATAT|ATCA|ATCG|ATGC|ATGT|ATTG|CAGC|CATA|CATC|CATT|CCAG|CGAA|CGAC|CGAT|CGCC|CGCT|CGGA|CGTA|CGTT|CTAG|CTCT|CTGA|CTGG|CTGT|CTTG|GCAA|GCAC|GCAT|GCCA|GCCC|GCCT|GCGA|GCGT|GCTA|GCTC|GCTT|GGAC|GGGC|GGTC|GTAC|GTAT|GTCA|GTCC|GTCG|GTCT|GTGC|GTTA|TATC|TATT|TCAG|TCTG|TGGC|TGTA|TGTC|TGTT|TTAA|TTAC|TTGA|TTGG|TTGT
-  null_se+pseudo: SpCas9 480s GATT|GCAG|TTGG; SpCas9 1920s AGCG|GATG|GATT|GCAG|GGCC|GTGC|TTGG; SpG 60s GATG|GATT; SpG 1920s AAAT|AACA|AACC|AACT|AAGA|ATGC|ATGT|CAAG|CACA|CGGC|GAAA|GAAT|GAGC|GAGT|GATG|GCAG|GCCC|GCCG|GTGA|GTGG|TAAG|TACC|TACG; SpRY 60s GCAA; SpRY 480s AATC|AATT|ACAA|ACAC|ACAT|ACCA|ACCG|ACGT|ACTA|AGTC|ATAA|ATAT|ATCA|ATCG|ATGT|ATTG|CATA|CATT|CGCT|CTAG|CTTG|GCAA|GCCA|GCCT|GCGT|GCTT|GGAC|GGTC|GTAC|GTAT|GTCA|GTCG|GTCT|GTTA|TATT|TGTA|TGTC|TGTT; SpRY 1920s AATC|AATT|ACAA|ACAC|ACAT|ACCA|ACCC|ACCG|ACCT|ACGA|ACGT|ACTA|ACTT|AGTC|ATAA|ATAC|ATAT|ATCA|ATCG|ATGC|ATGT|ATTG|CAGC|CATA|CATC|CATT|CCAG|CGAA|CGAC|CGAT|CGCC|CGCT|CGGA|CGTA|CGTT|CTAG|CTCT|CTGA|CTGG|CTGT|CTTG|GCAA|GCAC|GCAT|GCCA|GCCC|GCCT|GCGA|GCGT|GCTA|GCTC|GCTT|GGAC|GGGC|GGTC|GTAC|GTAT|GTCA|GTCC|GTCG|GTCT|GTGC|GTTA|TATC|TATT|TCAG|TCTG|TGGC|TGTA|TGTC|TGTT|TTAA|TTAC|TTGA|TTGG|TTGT
-  null_se+binom: SpCas9 480s TTGG; SpCas9 1920s TTGG; SpRY 1920s ACGT|AGTC|ATGT|GGAC
-  full: SpCas9 480s TTGG; SpCas9 1920s TTGG; SpRY 1920s ACGT|AGTC|ATGT|GGAC

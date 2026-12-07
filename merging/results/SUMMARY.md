@@ -10,8 +10,9 @@ Positions are those from 15 bases before the spacer to 15 bases after it (see co
 |---|---|---|---|---|---|---|---|
 | AmaTnpB | control | LibraryRTW574_R1_003.fastq.gz | 40 | 0.017 | 13 | 1.24 | -15,-14,-13,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1 |
 | AmaTnpB | experiment | AmaTnpB_R1_001.fastq.gz | 40 | 0.014 | 13 | 0.87 | -15,-14,-13,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1 |
-| SpCas9 | control | LibraryRTW554_R1_001.fastq.gz | 39 | 0.008 | 11 | 0.75 | 20,21,22,23,24,25,26,27,30,31,32 |
-| SpCas9 | experiment | SpyCas9_R1_001.fastq.gz | 39 | 0.009 | 11 | 0.66 | 20,21,22,23,24,25,26,27,30,31,32 |
+| SpCas9 (exp 1) | control | LibraryRTW554_R1_001.fastq.gz | 39 | 0.008 | 11 | 0.75 | 20,21,22,23,24,25,26,27,30,31,32 |
+| SpCas9 (exp 1) | experiment | SpyCas9_R1_001.fastq.gz | 39 | 0.009 | 11 | 0.66 | 20,21,22,23,24,25,26,27,30,31,32 |
+| SpCas9 (exp 2) | experiment | SpyCas9_R1_002.fastq.gz | 39 | 0.014 | 11 | 0.47 | 20,21,22,23,24,25,26,27,30,31,32 |
 | AsCas12a | control | LibraryRTW574_R1_002.fastq.gz | 40 | 0.009 | 13 | 1.01 | -15,-14,-13,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1 |
 | AsCas12a | experiment | AsCas12a_R1_001.fastq.gz | 40 | 0.008 | 13 | 1.24 | -15,-14,-13,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1 |
 | BrCas12b | experiment | BrCas12b_R1_001.fastq.gz | 40 | 0.009 | 13 | 0.84 | -15,-14,-13,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1 |
@@ -25,8 +26,10 @@ Positions are those from 15 bases before the spacer to 15 bases after it (see co
 |---|---|---|---|---|---|
 | AmaTnpB | control | 96.55% | 1.65% | 0.08% | 6.80% |
 | AmaTnpB | experiment | 96.75% | 1.39% | 0.10% | 5.15% |
-| SpCas9 | control | 92.85% | 0.17% | 0.07% | 2.21% |
-| SpCas9 | experiment | 90.66% | 0.17% | 0.06% | 2.01% |
+| SpCas9 (exp 1) | control | 92.85% | 0.17% | 0.07% | 2.21% |
+| SpCas9 (exp 1) | experiment | 90.66% | 0.17% | 0.06% | 2.01% |
+| SpCas9 (exp 2) | control | 92.85% | 0.17% | 0.07% | 2.21% |
+| SpCas9 (exp 2) | experiment | 93.12% | 0.29% | 0.06% | 1.79% |
 | AsCas12a | control | 97.91% | 0.26% | 0.05% | 4.21% |
 | AsCas12a | experiment | 97.53% | 0.23% | 0.06% | 4.75% |
 | BrCas12b | control | 97.91% | 0.26% | 0.05% | 4.21% |
@@ -38,25 +41,28 @@ Positions are those from 15 bases before the spacer to 15 bases after it (see co
 
 ## Effect on TAMIPAMI results, experimental library, versus raw R1 (reference table)
 
-These compare the analyses of the same reads. A high agreement means correction changes little; it does not say which is more correct. TV = total-variation distance of the PAM composition; |log2 FC| = absolute log2 fold change of k-mer proportions (k-mers with at least 50 raw counts); BH and selected = counts of significant and auto-selected k-mers.
+These compare the analyses of the same reads. A high agreement means correction changes little; it does not say which is more correct. TV = total-variation distance of the PAM composition; |log2 FC| = absolute log2 fold change of k-mer proportions (k-mers with at least 50 raw counts). default = TAMIPAMI's default selection (primary); BH = plain BH q <= 0.05 and auto = automatic cutoff, both for comparison. Each is given as count for raw R1 / variant and the Jaccard overlap.
 
-| Enzyme | k | variant | counted PAMs vs raw | TV | median abs log2 FC | z rho | BH raw / variant | BH Jaccard | selected raw / variant | selected Jaccard |
-|---|---|---|---|---|---|---|---|---|---|---|
-| AmaTnpB | 3 | corrected R1 | 1.0038 | 0.0070 | 0.016 | 0.957 | 0 / 0 | nan | 8 / 7 | 0.88 |
-| AmaTnpB | 4 | corrected R1 | 1.0038 | 0.0084 | 0.022 | 0.964 | 0 / 1 | 0.00 | 103 / 103 | 0.76 |
-| AmaTnpB | 5 | corrected R1 | 1.0038 | 0.0130 | 0.033 | 0.956 | 0 / 0 | nan | 410 / 410 | 0.79 |
-| SpCas9 | 3 | corrected R1 | 0.9958 | 0.0012 | 0.003 | 0.996 | 4 / 4 | 1.00 | 4 / 4 | 1.00 |
-| SpCas9 | 4 | corrected R1 | 0.9958 | 0.0027 | 0.007 | 0.991 | 17 / 17 | 1.00 | 17 / 17 | 1.00 |
-| SpCas9 | 5 | corrected R1 | 0.9958 | 0.0046 | 0.011 | 0.987 | 64 / 64 | 1.00 | 64 / 64 | 1.00 |
-| AsCas12a | 3 | corrected R1 | 0.9884 | 0.0049 | 0.011 | 0.996 | 19 / 19 | 1.00 | 3 / 3 | 1.00 |
-| AsCas12a | 4 | corrected R1 | 0.9884 | 0.0073 | 0.018 | 0.993 | 59 / 69 | 0.86 | 19 / 18 | 0.95 |
-| AsCas12a | 5 | corrected R1 | 0.9884 | 0.0096 | 0.023 | 0.988 | 177 / 168 | 0.94 | 90 / 92 | 0.98 |
-| BrCas12b | 3 | corrected R1 | 0.9942 | 0.0035 | 0.007 | 0.995 | 17 / 15 | 0.88 | 5 / 5 | 1.00 |
-| BrCas12b | 4 | corrected R1 | 0.9942 | 0.0061 | 0.014 | 0.992 | 51 / 56 | 0.91 | 26 / 26 | 1.00 |
-| BrCas12b | 5 | corrected R1 | 0.9942 | 0.0089 | 0.020 | 0.986 | 148 / 151 | 0.97 | 109 / 109 | 1.00 |
-| Cas12i1 | 3 | corrected R1 | 1.0204 | 0.0192 | 0.053 | 0.974 | 29 / 18 | 0.62 | 2 / 3 | 0.67 |
-| Cas12i1 | 4 | corrected R1 | 1.0204 | 0.0202 | 0.053 | 0.960 | 30 / 31 | 0.97 | 12 / 12 | 1.00 |
-| Cas12i1 | 5 | corrected R1 | 1.0204 | 0.0234 | 0.061 | 0.924 | 110 / 111 | 0.96 | 55 / 53 | 0.96 |
-| LbCas12a | 3 | corrected R1 | 0.9882 | 0.0054 | 0.013 | 0.998 | 41 / 37 | 0.90 | 13 / 13 | 1.00 |
-| LbCas12a | 4 | corrected R1 | 0.9882 | 0.0076 | 0.021 | 0.995 | 104 / 101 | 0.97 | 53 / 55 | 0.96 |
-| LbCas12a | 5 | corrected R1 | 0.9882 | 0.0099 | 0.026 | 0.992 | 328 / 346 | 0.95 | 195 / 234 | 0.83 |
+| Enzyme | k | variant | counted PAMs vs raw | TV | median abs log2 FC | z rho | default raw / variant | default Jaccard | BH raw / variant | BH Jaccard | auto raw / variant | auto Jaccard |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AmaTnpB | 3 | corrected R1 | 1.0038 | 0.0070 | 0.016 | 0.957 | 0 / 0 | nan | 0 / 0 | nan | 8 / 7 | 0.88 |
+| AmaTnpB | 4 | corrected R1 | 1.0038 | 0.0084 | 0.022 | 0.964 | 0 / 0 | nan | 1 / 1 | 1.00 | 103 / 103 | 0.76 |
+| AmaTnpB | 5 | corrected R1 | 1.0038 | 0.0130 | 0.033 | 0.956 | 0 / 1 | 0.00 | 1 / 1 | 1.00 | 195 / 198 | 0.71 |
+| SpCas9 (exp 1) | 3 | corrected R1 | 0.9958 | 0.0012 | 0.003 | 0.996 | 4 / 4 | 1.00 | 5 / 4 | 0.80 | 4 / 4 | 1.00 |
+| SpCas9 (exp 1) | 4 | corrected R1 | 0.9958 | 0.0027 | 0.007 | 0.991 | 16 / 16 | 1.00 | 17 / 17 | 1.00 | 16 / 16 | 1.00 |
+| SpCas9 (exp 1) | 5 | corrected R1 | 0.9958 | 0.0046 | 0.011 | 0.987 | 64 / 64 | 1.00 | 64 / 65 | 0.98 | 64 / 64 | 1.00 |
+| SpCas9 (exp 2) | 3 | corrected R1 | 0.9990 | 0.0019 | 0.005 | 0.993 | 6 / 6 | 1.00 | 10 / 8 | 0.80 | 4 / 4 | 1.00 |
+| SpCas9 (exp 2) | 4 | corrected R1 | 0.9990 | 0.0027 | 0.006 | 0.986 | 23 / 24 | 0.96 | 29 / 39 | 0.74 | 16 / 16 | 1.00 |
+| SpCas9 (exp 2) | 5 | corrected R1 | 0.9990 | 0.0046 | 0.011 | 0.986 | 75 / 75 | 1.00 | 93 / 96 | 0.97 | 63 / 63 | 1.00 |
+| AsCas12a | 3 | corrected R1 | 0.9884 | 0.0049 | 0.011 | 0.996 | 13 / 13 | 1.00 | 19 / 19 | 1.00 | 13 / 13 | 1.00 |
+| AsCas12a | 4 | corrected R1 | 0.9884 | 0.0073 | 0.018 | 0.993 | 49 / 50 | 0.98 | 59 / 69 | 0.86 | 17 / 17 | 1.00 |
+| AsCas12a | 5 | corrected R1 | 0.9884 | 0.0096 | 0.023 | 0.988 | 147 / 142 | 0.97 | 177 / 170 | 0.95 | 55 / 55 | 1.00 |
+| BrCas12b | 3 | corrected R1 | 0.9942 | 0.0035 | 0.007 | 0.995 | 13 / 11 | 0.85 | 17 / 15 | 0.88 | 4 / 4 | 1.00 |
+| BrCas12b | 4 | corrected R1 | 0.9942 | 0.0061 | 0.014 | 0.992 | 40 / 40 | 1.00 | 52 / 58 | 0.90 | 20 / 20 | 1.00 |
+| BrCas12b | 5 | corrected R1 | 0.9942 | 0.0089 | 0.020 | 0.986 | 133 / 135 | 0.99 | 150 / 155 | 0.96 | 77 / 79 | 0.97 |
+| Cas12i1 | 3 | corrected R1 | 1.0204 | 0.0192 | 0.053 | 0.974 | 8 / 8 | 1.00 | 29 / 18 | 0.62 | 2 / 13 | 0.15 |
+| Cas12i1 | 4 | corrected R1 | 1.0204 | 0.0202 | 0.053 | 0.960 | 27 / 28 | 0.96 | 30 / 33 | 0.91 | 12 / 6 | 0.50 |
+| Cas12i1 | 5 | corrected R1 | 1.0204 | 0.0234 | 0.061 | 0.924 | 85 / 89 | 0.93 | 110 / 113 | 0.96 | 35 / 34 | 0.97 |
+| LbCas12a | 3 | corrected R1 | 0.9882 | 0.0054 | 0.013 | 0.998 | 26 / 25 | 0.96 | 41 / 37 | 0.90 | 3 / 3 | 1.00 |
+| LbCas12a | 4 | corrected R1 | 0.9882 | 0.0076 | 0.021 | 0.996 | 86 / 83 | 0.97 | 104 / 101 | 0.97 | 15 / 16 | 0.94 |
+| LbCas12a | 5 | corrected R1 | 0.9882 | 0.0099 | 0.026 | 0.993 | 291 / 304 | 0.96 | 330 / 346 | 0.95 | 57 / 56 | 0.85 |

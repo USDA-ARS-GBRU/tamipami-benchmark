@@ -1,0 +1,16 @@
+{
+  "script": "ablation_null_se/ablation_null_se.py",
+  "arguments": [
+    "--jobs",
+    "2"
+  ],
+  "date_utc": "2026-12-03T19:50:01+00:00",
+  "python": "3.13.18",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "tamipami": {
+    "source": "checkout",
+    "version": "v0.5.0",
+    "commit": "080ce74d6724b8079b8190b13e44d0a070567032",
+    "dirty": false
+  }
+}

@@ -1,10 +1,10 @@
-scenario,k,replicates,n_kmers,mean_false_positives,max_false_positives,frac_replicates_with_any,mean_false_positive_rate,mean_n_auto_selected
-"AmaTnpB depth: 171,537 control / 130,279 experimental",5,500,1024,0.0,0,0.0,0.0,350.692
-"AmaTnpB depth: 171,537 control / 130,279 experimental",4,500,256,0.002,1,0.002,7.8125e-06,75.786
-"AmaTnpB depth: 171,537 control / 130,279 experimental",3,500,64,0.012,1,0.012,0.0001875,17.786
-"higher depth: 268,471 / 162,046",5,500,1024,0.0,0,0.0,0.0,336.534
-"higher depth: 268,471 / 162,046",4,500,256,0.002,1,0.002,7.8125e-06,75.612
-"higher depth: 268,471 / 162,046",3,500,64,0.022,6,0.012,0.00034375,18.552
-"low depth: 20,000 / 10,000",5,500,1024,0.0,0,0.0,0.0,394.848
-"low depth: 20,000 / 10,000",4,500,256,0.0,0,0.0,0.0,80.96
-"low depth: 20,000 / 10,000",3,500,64,0.008,1,0.008,0.000125,18.124
+scenario,k,replicates,n_kmers,mean_false_positives,max_false_positives,frac_replicates_with_any,mean_false_positive_rate,bh_mean_false_positives,bh_max_false_positives,bh_frac_replicates_with_any,bh_mean_false_positive_rate,mean_n_auto_selected
+"AmaTnpB depth: 171,537 control / 130,279 experimental",5,500,1024,0.0,0,0.0,0.0,0.0,0,0.0,0.0,267.494
+"AmaTnpB depth: 171,537 control / 130,279 experimental",4,500,256,0.0,0,0.0,0.0,0.004,1,0.004,1.5625e-05,69.16
+"AmaTnpB depth: 171,537 control / 130,279 experimental",3,500,64,0.0,0,0.0,0.0,0.018,1,0.018,0.00028125,17.418
+"higher depth: 268,471 / 162,046",5,500,1024,0.0,0,0.0,0.0,0.006,1,0.006,5.859375e-06,245.504
+"higher depth: 268,471 / 162,046",4,500,256,0.0,0,0.0,0.0,0.008,1,0.008,3.125e-05,70.34
+"higher depth: 268,471 / 162,046",3,500,64,0.0,0,0.0,0.0,0.03,6,0.02,0.00046875,18.07
+"low depth: 20,000 / 10,000",5,500,1024,0.0,0,0.0,0.0,3.32,17,0.898,0.0032421875,139.324
+"low depth: 20,000 / 10,000",4,500,256,0.0,0,0.0,0.0,0.022,1,0.022,8.59375e-05,58.394
+"low depth: 20,000 / 10,000",3,500,64,0.004,1,0.004,6.25e-05,0.042,4,0.024,0.00065625,16.568

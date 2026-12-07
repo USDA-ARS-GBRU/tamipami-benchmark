@@ -2,30 +2,30 @@
 
 ## Real null: independent lab control libraries, one as control and one as the cut library
 
-Hits = k-mers with BH q <= 0.05 and z > 0. Auto = k-mers the automatic cutoff would select (not a significance test).
+Selected = TAMIPAMI's default selection (depleted by more than 0.10 at BH q <= 0.05, 50-read detection limit). Plain BH = BH q <= 0.05 and z > 0. Auto = k-mers the automatic cutoff would select (not a significance test).
 RTW554 control 2 is excluded (partly digested; see README), leaving RTW554 with one control and no usable pair.
 
-| Control (as control) vs. control (as cut) | reads | k=5 hits (max z) | k=4 hits (max z) | k=3 hits (max z) | auto-selected k=5 / 4 / 3 |
+| Control (as control) vs. control (as cut) | reads | selected k=5 / 4 / 3 | plain BH k=5 / 4 / 3 | largest z k=5 / 4 / 3 | auto-selected k=5 / 4 / 3 |
 |---|---|---|---|---|---|
-| RTW574_1 (control) vs RTW574_2 (cut) | 1,043,337 / 585,917 | 0 (2.9) | 0 (2.2) | 0 (1.3) | 186 / 103 / 17 |
-| RTW574_1 (control) vs RTW574_3 (cut) | 1,043,337 / 149,283 | 0 (2.6) | 0 (1.6) | 0 (1.6) | 410 / 47 / 26 |
-| RTW574_2 (control) vs RTW574_1 (cut) | 585,917 / 1,043,337 | 0 (3.6) | 3 (4.9) | 7 (4.8) | 410 / 35 / 6 |
-| RTW574_2 (control) vs RTW574_3 (cut) | 585,917 / 149,283 | 0 (2.1) | 0 (2.7) | 0 (2.3) | 410 / 103 / 26 |
-| RTW574_3 (control) vs RTW574_1 (cut) | 149,283 / 1,043,337 | 0 (1.7) | 0 (2.2) | 0 (2.1) | 369 / 103 / 15 |
-| RTW574_3 (control) vs RTW574_2 (cut) | 149,283 / 585,917 | 0 (3.0) | 0 (2.8) | 10 (4.0) | 190 / 103 / 14 |
+| RTW574_1 (control) vs RTW574_2 (cut) | 1,043,337 / 585,917 | 0 / 0 / 0 | 0 / 0 / 0 | 3.0 / 2.2 / 1.3 | 184 / 103 / 17 |
+| RTW574_1 (control) vs RTW574_3 (cut) | 1,043,337 / 149,283 | 0 / 0 / 0 | 0 / 0 / 0 | 2.8 / 1.7 / 1.6 | 197 / 47 / 26 |
+| RTW574_2 (control) vs RTW574_1 (cut) | 585,917 / 1,043,337 | 0 / 0 / 0 | 0 / 3 / 9 | 3.8 / 5.0 / 4.9 | 410 / 35 / 6 |
+| RTW574_2 (control) vs RTW574_3 (cut) | 585,917 / 149,283 | 0 / 0 / 0 | 0 / 0 / 0 | 2.3 / 2.9 / 2.4 | 410 / 46 / 26 |
+| RTW574_3 (control) vs RTW574_1 (cut) | 149,283 / 1,043,337 | 0 / 0 / 0 | 0 / 0 / 0 | 1.7 / 2.2 / 2.1 | 190 / 103 / 15 |
+| RTW574_3 (control) vs RTW574_2 (cut) | 149,283 / 585,917 | 0 / 0 / 0 | 0 / 0 / 10 | 3.2 / 2.8 / 4.0 | 189 / 103 / 10 |
 
-Directed pairs: 6; pairs with at least one hit at any k: 2.
+Directed pairs: 6; pairs with at least one call at any k: default selection 0, plain BH 2.
 
 ## Simulated null: independent draws from the lab RTW574 control composition (counting noise only)
 
-| Scenario | k | k-mers | replicates | mean false positives | max | fraction of replicates with any | mean FPR |
-|---|---|---|---|---|---|---|---|
-| AmaTnpB depth: 171,537 control / 130,279 experimental | 5 | 1024 | 500 | 0.000 | 0 | 0.000 | 0.00000 |
-| AmaTnpB depth: 171,537 control / 130,279 experimental | 4 | 256 | 500 | 0.002 | 1 | 0.002 | 0.00001 |
-| AmaTnpB depth: 171,537 control / 130,279 experimental | 3 | 64 | 500 | 0.012 | 1 | 0.012 | 0.00019 |
-| higher depth: 268,471 / 162,046 | 5 | 1024 | 500 | 0.000 | 0 | 0.000 | 0.00000 |
-| higher depth: 268,471 / 162,046 | 4 | 256 | 500 | 0.002 | 1 | 0.002 | 0.00001 |
-| higher depth: 268,471 / 162,046 | 3 | 64 | 500 | 0.022 | 6 | 0.012 | 0.00034 |
-| low depth: 20,000 / 10,000 | 5 | 1024 | 500 | 0.000 | 0 | 0.000 | 0.00000 |
-| low depth: 20,000 / 10,000 | 4 | 256 | 500 | 0.000 | 0 | 0.000 | 0.00000 |
-| low depth: 20,000 / 10,000 | 3 | 64 | 500 | 0.008 | 1 | 0.008 | 0.00013 |
+| Scenario | k | k-mers | replicates | selected: mean false positives | max | fraction of replicates with any | plain BH: mean false positives | max | fraction of replicates with any |
+|---|---|---|---|---|---|---|---|---|---|
+| AmaTnpB depth: 171,537 control / 130,279 experimental | 5 | 1024 | 500 | 0.000 | 0 | 0.000 | 0.000 | 0 | 0.000 |
+| AmaTnpB depth: 171,537 control / 130,279 experimental | 4 | 256 | 500 | 0.000 | 0 | 0.000 | 0.004 | 1 | 0.004 |
+| AmaTnpB depth: 171,537 control / 130,279 experimental | 3 | 64 | 500 | 0.000 | 0 | 0.000 | 0.018 | 1 | 0.018 |
+| higher depth: 268,471 / 162,046 | 5 | 1024 | 500 | 0.000 | 0 | 0.000 | 0.006 | 1 | 0.006 |
+| higher depth: 268,471 / 162,046 | 4 | 256 | 500 | 0.000 | 0 | 0.000 | 0.008 | 1 | 0.008 |
+| higher depth: 268,471 / 162,046 | 3 | 64 | 500 | 0.000 | 0 | 0.000 | 0.030 | 6 | 0.020 |
+| low depth: 20,000 / 10,000 | 5 | 1024 | 500 | 0.000 | 0 | 0.000 | 3.320 | 17 | 0.898 |
+| low depth: 20,000 / 10,000 | 4 | 256 | 500 | 0.000 | 0 | 0.000 | 0.022 | 1 | 0.022 |
+| low depth: 20,000 / 10,000 | 3 | 64 | 500 | 0.004 | 1 | 0.004 | 0.042 | 4 | 0.024 |

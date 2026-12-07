@@ -1,15 +1,15 @@
 == k = 4 ==
-active_28: 28 runs; any BH hit 27; median BH hits 3; paper-style calls median 2; (old automatic cutoff would select median 32 = 12% of k-mers)
-  BH-set degenerate codes at the primary k: median 2, max 13; proven optimal in 22 of 22
-  truth defined at this k for 22 runs: top-ranked k-mer is truth in 12, truth BH-significant (= selected) in 22, paper-style call in 22, (old auto cutoff 22); median rank 1
-no_signal_36: 36 runs; any BH hit 1; median BH hits 0; paper-style calls median 0; (old automatic cutoff would select median 96 = 37% of k-mers)
-denovo_14: 14 runs; any BH hit 10; median BH hits 1; paper-style calls median 1; (old automatic cutoff would select median 48 = 19% of k-mers)
+active_28: 28 runs; default selection: any call 27, median 3, total 129; plain BH: any call 28, median 4, total 191; paper-style calls median 2; (old automatic cutoff would select median 52 = 20% of k-mers)
+  degenerate codes of the default selection at the primary k: median 2, max 9; proven optimal in 22 of 22
+  truth defined at this k for 22 runs: top-ranked k-mer is truth in 20, truth selected in 22, plain BH in 22, paper-style call in 22, (old auto cutoff 22); median rank 1
+no_signal_36: 36 runs; default selection: any call 0, median 0, total 0; plain BH: any call 2, median 0, total 2; paper-style calls median 0; (old automatic cutoff would select median 93 = 36% of k-mers)
+denovo_14: 14 runs; default selection: any call 10, median 1, total 20; plain BH: any call 10, median 1, total 95; paper-style calls median 1; (old automatic cutoff would select median 52 = 20% of k-mers)
 
 == k = 5 ==
-active_28: 28 runs; any BH hit 28; median BH hits 9; paper-style calls median 6; (old automatic cutoff would select median 148 = 14% of k-mers)
-  BH-set degenerate codes at the primary k: median 1, max 9; proven optimal in 6 of 6
-  truth defined at this k for 28 runs: top-ranked k-mer is truth in 16, truth BH-significant (= selected) in 27, paper-style call in 27, (old auto cutoff 26); median rank 1
-no_signal_36: 36 runs; any BH hit 0; median BH hits 0; paper-style calls median 0; (old automatic cutoff would select median 410 = 40% of k-mers)
-  BH-set degenerate codes at the primary k: median 0, max 0; proven optimal in 0 of 36
-denovo_14: 14 runs; any BH hit 9; median BH hits 1; paper-style calls median 1; (old automatic cutoff would select median 184 = 18% of k-mers)
-  BH-set degenerate codes at the primary k: median 1, max 16; proven optimal in 9 of 14
+active_28: 28 runs; default selection: any call 28, median 10, total 360; plain BH: any call 28, median 16, total 510; paper-style calls median 6; (old automatic cutoff would select median 12 = 1% of k-mers)
+  degenerate codes of the default selection at the primary k: median 2, max 9; proven optimal in 6 of 6
+  truth defined at this k for 28 runs: top-ranked k-mer is truth in 22, truth selected in 28, plain BH in 28, paper-style call in 27, (old auto cutoff 28); median rank 1
+no_signal_36: 36 runs; default selection: any call 1, median 0, total 3; plain BH: any call 12, median 0, total 80; paper-style calls median 0; (old automatic cutoff would select median 179 = 17% of k-mers)
+  degenerate codes of the default selection at the primary k: median 0, max 2; proven optimal in 1 of 36
+denovo_14: 14 runs; default selection: any call 10, median 1, total 60; plain BH: any call 12, median 1, total 138; paper-style calls median 1; (old automatic cutoff would select median 141 = 14% of k-mers)
+  degenerate codes of the default selection at the primary k: median 1, max 13; proven optimal in 10 of 14

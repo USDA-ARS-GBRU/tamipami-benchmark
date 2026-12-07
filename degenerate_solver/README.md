@@ -25,7 +25,7 @@ k-mers. They answer two questions:
 | `summarize.py` | Writes `results/oracle_summary.csv` and `results/selection_summary.csv` from the JSON-lines files |
 | `results/example_kmers.h5` | `tamipami process` output for the bundled SpCas9 example (`tamipami/assets/Example.zip`) |
 | `results/oracle_*.jsonl` | Per-set oracle comparisons (2,365 sets) |
-| `results/selection_current.jsonl` | Selection sweep with the current code (v0.4.0) |
+| `results/selection_current.jsonl` | Selection sweep with v0.5.0 |
 | `results/selection_101284e.jsonl` | The same sweep with the code before the release audit (`101284e`) |
 | `results/*_summary.csv` | Summary tables produced by `summarize.py` |
 
@@ -46,8 +46,8 @@ lexicographically (lower is better).
 
 ## Reproducing
 
-Run the commands from this directory, in the `tamipami` conda environment with the
-package installed.
+Run the commands from this directory, in the `tamipami-benchmark` conda environment with
+TAMIPAMI installed (see the top-level readme).
 
 ```bash
 # 1. Example k-mer table (results/example_kmers.h5)
@@ -71,7 +71,7 @@ python run_oracle_benchmark.py --random 3 --per-fraction 20 --out results/oracle
 python run_oracle_benchmark.py --random 4 --per-fraction 5 --out results/oracle_random_k4.jsonl
 
 # 3. Selection sweep, current code and the pre-audit commit
-python run_selection_sweep.py --hdf results/example_kmers.h5 --label "v0.4.0 (current)" \
+python run_selection_sweep.py --hdf results/example_kmers.h5 --label "v0.5.0 (current)" \
     --out results/selection_current.jsonl
 git worktree add /tmp/tp_101284e 101284e
 cp "$TAMIPAMI_REPO"/tamipami/_version.py /tmp/tp_101284e/tamipami/   # generated file, not in git
@@ -93,10 +93,14 @@ Apple-silicon Mac with `TAMIPAMI_SOLVER_WORKERS` unset (8 workers).
 
 ### Which selections are realistic
 
+The oracle and sweep results for the SpCas9 example are for v0.5.0. The synthetic and random-set comparisons were not
+rerun: they test the solver, whose code (`degenerate.py`, `candidates.py`) is unchanged from v0.4.0 to v0.5.0.
+
 Even the most PAM-flexible engineered nucleases do not recognize every k-mer. SpRY,
 for example, still prefers NRN over NYN, which already excludes about half of all
-sequences. In practice, the PAM set passed to degenerate analysis is the automatic
-cutoff or, at most, the top 25–50% of k-mers by z-score. Selections above 50%
+sequences. TAMIPAMI v0.5.0's default selection, which is what is passed to degenerate
+analysis, is capped at the top 50% of k-mers by z-score. The "auto" rows below are the
+older automatic cutoff. Selections above 50%
 appear below only to find the solver's limits.
 
 ### Global optimality (oracle comparison)
@@ -127,9 +131,9 @@ valid exact cover for each of them in under 7 s, but without a proof of minimali
 
 - **Automatic cutoff and ≤ 25%** (all lengths): every set was solved to proven
   global optimality. The SpCas9 auto-cutoff selections (NGG, NGGN, NGGNN; 4–64
-  sequences) take under 0.05 s, and the top 25% of 5-mers (256 sequences) takes 7 s.
+  sequences) take under 0.05 s, and the top 25% of 5-mers (256 sequences) takes about 8 s.
 - **50%:** every k=3 and k=4 set was solved to proven optimality (k=4, 128
-  sequences: 4 s). The single exception is the SpCas9 top 50% of 5-mers. That set
+  sequences: under 3 s). The single exception is the SpCas9 top 50% of 5-mers. That set
   has no proven optimum from either TAMIPAMI or the oracle, and TAMIPAMI returns
   a feasible cover in 6 s.
 
@@ -137,39 +141,39 @@ valid exact cover for each of them in under 7 s, but without a proof of minimali
 
 `results/selection_summary.csv`; scores are patterns/degenerate positions/bases.
 
-| k | Selection | n | Before audit (101284e) | Current | Current proven | Current time (s) | Current peak RSS (MB) |
+| k | Selection | n | Before audit (101284e) | v0.5.0 | v0.5.0 proven | v0.5.0 time (s) | v0.5.0 peak RSS (MB) |
 |---|---|---|---|---|---|---|---|
-| 3 | auto | 4 | 1/1/6 | 1/1/6 (NGG) | yes | 0.02 | 279 |
-| 3 | 25% | 16 | 8/5/31 | 8/5/31 | yes | 0.01 | 289 |
-| 3 | 50% | 32 | 11/12/48 | 11/12/48 | yes | 0.4 | 304 |
-| 4 | auto | 16 | 1/2/10 | 1/2/10 (NGGN) | yes | 0.01 | 291 |
-| 4 | 25% | 64 | 23/20/121 | 23/20/121 | yes | 0.6 | 326 |
-| 4 | 50% | 128 | 35/47/202 | 35/47/202 | yes | 4.3 | 449 |
-| 4 | 75% | 192 | 33/60/214 | 33/60/216 | no | 4.5 | 730 |
-| 4 | 90% | 230 | 24/47/168 | 26/45/177 | no | 5.1 | 853 |
-| 4 | 100% | 256 | 1/4/16 (unproven) | 1/4/16 (NNNN) | yes | 0.04 | 278 |
-| 5 | auto | 64 | 1/3/14 | 1/3/14 (NGGNN) | yes | 0.01 | 267 |
-| 5 | 10% | 102 | 32/10/176 | 32/10/176 | yes | 2.5 | 361 |
-| 5 | 25% | 256 | 102/80/604 | 102/80/604 | yes | 7.7 | 621 |
-| 5 | 50% | 512 | 128/187/863 | 130/191/874 | no | 6.5 | 810 |
-| 5 | 75% | 768 | 150/199/1005 | 168/218/1206 | no | 8.5 | 1,073 |
-| 5 | 90% | 922 | 922 singletons | 270/280/1796 | no (pool capped) | 8.9 | 1,106 |
-| 5 | 100% | 1024 | crashed (RuntimeError) | 1/5/20 (NNNNN) | yes | 0.3 | 302 |
+| 3 | auto | 4 | 1/1/6 | 1/1/6 (NGG) | yes | <0.01 | 295 |
+| 3 | 25% | 16 | 8/5/31 | 8/5/31 | yes | 0.01 | 296 |
+| 3 | 50% | 32 | 11/12/48 | 11/12/48 | yes | 0.4 | 312 |
+| 4 | auto | 16 | 1/2/10 | 1/2/10 (NGGN) | yes | 0.01 | 295 |
+| 4 | 25% | 64 | 23/20/121 | 23/20/121 | yes | 0.6 | 329 |
+| 4 | 50% | 128 | 34/47/197 | 34/47/197 | yes | 1.6 | 398 |
+| 4 | 75% | 192 | 32/58/208 | 33/60/216 | no | 4.6 | 733 |
+| 4 | 90% | 230 | 25/47/170 | 26/45/177 | no | 5.2 | 857 |
+| 4 | 100% | 256 | 256 singletons | 1/4/16 (NNNN) | yes | 0.03 | 294 |
+| 5 | auto | 64 | 1/3/14 | 1/3/14 (NGGNN) | yes | 0.01 | 296 |
+| 5 | 10% | 102 | 32/10/176 | 32/10/176 | yes | 2.2 | 355 |
+| 5 | 25% | 256 | 104/78/613 | 104/78/613 | yes | 7.7 | 634 |
+| 5 | 50% | 512 | 128/187/863 | 130/191/874 | no | 6.4 | 811 |
+| 5 | 75% | 768 | 151/201/1014 | 168/218/1206 | no | 8.3 | 1,370 |
+| 5 | 90% | 922 | failed (RuntimeError) | 275/278/1838 | no (pool capped) | 7.8 | 1,504 |
+| 5 | 100% | 1024 | failed (RuntimeError) | 1/5/20 (NNNNN) | yes | 0.3 | 312 |
 
 - Up to 25% at every length, plus 50% at k ≤ 4, the two versions give identical,
-  proven-optimal covers. The current code is sometimes slower on small sets because
+  proven-optimal covers. v0.5.0 is sometimes slower on small sets because
   it solves the tree-only candidates first, but no set in this range takes more
   than 8 s.
-- Above 50% at k ≥ 4, neither version proves optimality. The pre-audit code used a
-  wall-clock limit with every core, so its results depended on the machine and
-  sometimes beat the current code's (k=5 75%: 150 vs 168 patterns). The current code
-  uses a fixed deterministic budget, so its results are reproducible. It never
-  returns 922 singletons (the old k=5 90% result) and does not crash on a full
-  selection (the old k=5 100% result).
-- Peak memory stays under 1 GB for realistic selections and reaches 1.1 GB at the
+- Above 50% at k ≥ 4, neither version proves optimality, apart from v0.5.0 on the
+  full selections. The pre-audit code used a wall-clock limit with every core, so its
+  results depend on the machine and sometimes beat v0.5.0's (k=5 75%: 151 vs 168
+  patterns). v0.5.0 uses a fixed deterministic budget, so its results are
+  reproducible, and it neither returns all singletons nor fails on a full selection,
+  as the old code did here (k=4 100%; k=5 90% and 100%).
+- Peak memory stays under 1 GB for selections up to 50% and reaches 1.5 GB at the
   densest k=5 selections.
 
-**Practical implication.** Restricting set analysis to the automatic cutoff, or to
-at most the top 25–50% of k-mers, keeps every tested selection except one within
+**Practical implication.** Restricting set analysis to at most the top 25–50% of
+k-mers (v0.5.0's default selection is capped at 50%) keeps every tested selection except one within
 the range where TAMIPAMI proves a globally optimal cover in seconds. That exception,
 the top 50% of 5-mers, is a selection that a real nuclease is unlikely to produce.

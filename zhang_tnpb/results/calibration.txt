@@ -1,28 +1,31 @@
 Null calibration: pooled z of the no-signal runs against N(0,1)
 
-k = 3: 36 no-signal runs, 2,304 z-scores; mean -0.003, SD 0.831 (N(0,1): 0, 1)
-   fraction z > 2.0: observed 0.00347, N(0,1) 0.02275; count 8 vs 52.4
+k = 3: 36 no-signal runs, 2,304 z-scores; mean 0.001, SD 0.866 (N(0,1): 0, 1)
+   fraction z > 2.0: observed 0.00521, N(0,1) 0.02275; count 12 vs 52.4
    fraction z > 2.5: observed 0.00043, N(0,1) 0.00621; count 1 vs 14.3
    fraction z > 3.0: observed 0.00000, N(0,1) 0.00135; count 0 vs 3.1
    fraction z > 3.5: observed 0.00000, N(0,1) 0.00023; count 0 vs 0.5
-   shared per-k-mer offset: SD of mean z across runs 0.463; 0.139 if runs were independent
-   largest mean z: TAC -2.22, CCA -1.14, GGC -1.02, CCG -0.69, GAA -0.62, CGG +0.62
-   BH calls: 0 of 36 runs with any call, 0 calls in total
+   shared per-k-mer offset: SD of mean z across runs 0.483; 0.144 if runs were independent
+   largest mean z: TAC -2.34, CCA -1.18, GGC -1.03, CCG -0.71, CGG +0.65, GAA -0.64
+   default selection: 0 of 36 runs with any call, 0 calls in total
+   plain BH: 0 of 36 runs with any call, 0 calls in total
 
-k = 4: 36 no-signal runs, 9,216 z-scores; mean -0.031, SD 0.778 (N(0,1): 0, 1)
-   fraction z > 2.0: observed 0.00412, N(0,1) 0.02275; count 38 vs 209.7
-   fraction z > 2.5: observed 0.00076, N(0,1) 0.00621; count 7 vs 57.2
-   fraction z > 3.0: observed 0.00033, N(0,1) 0.00135; count 3 vs 12.4
-   fraction z > 3.5: observed 0.00011, N(0,1) 0.00023; count 1 vs 2.1
-   shared per-k-mer offset: SD of mean z across runs 0.460; 0.130 if runs were independent
-   largest mean z: TTAC -4.00, AGCG -1.03, ACGA +1.03, CCCA -1.02, CGGC -0.99, GACA -0.96
-   BH calls: 1 of 36 runs with any call, 1 calls in total
+k = 4: 36 no-signal runs, 9,216 z-scores; mean -0.024, SD 0.849 (N(0,1): 0, 1)
+   fraction z > 2.0: observed 0.00803, N(0,1) 0.02275; count 74 vs 209.7
+   fraction z > 2.5: observed 0.00141, N(0,1) 0.00621; count 13 vs 57.2
+   fraction z > 3.0: observed 0.00043, N(0,1) 0.00135; count 4 vs 12.4
+   fraction z > 3.5: observed 0.00022, N(0,1) 0.00023; count 2 vs 2.1
+   shared per-k-mer offset: SD of mean z across runs 0.505; 0.142 if runs were independent
+   largest mean z: TTAC -4.48, ACGA +1.12, AGCG -1.11, CCCA -1.11, GCCG -1.04, CTAC +1.04
+   default selection: 0 of 36 runs with any call, 0 calls in total
+   plain BH: 2 of 36 runs with any call, 2 calls in total
 
-k = 5: 36 no-signal runs, 36,864 z-scores; mean 0.046, SD 0.826 (N(0,1): 0, 1)
-   fraction z > 2.0: observed 0.00990, N(0,1) 0.02275; count 365 vs 838.7
-   fraction z > 2.5: observed 0.00209, N(0,1) 0.00621; count 77 vs 228.9
-   fraction z > 3.0: observed 0.00027, N(0,1) 0.00135; count 10 vs 49.8
-   fraction z > 3.5: observed 0.00003, N(0,1) 0.00023; count 1 vs 8.6
-   shared per-k-mer offset: SD of mean z across runs 0.474; 0.138 if runs were independent
-   largest mean z: TTTAC -5.77, AAGCC -1.62, CACGA +1.60, GTGGC -1.54, ACAGC -1.52, CAGCG -1.45
-   BH calls: 0 of 36 runs with any call, 0 calls in total
+k = 5: 36 no-signal runs, 36,864 z-scores; mean 0.075, SD 0.889 (N(0,1): 0, 1)
+   fraction z > 2.0: observed 0.02173, N(0,1) 0.02275; count 801 vs 838.7
+   fraction z > 2.5: observed 0.00825, N(0,1) 0.00621; count 304 vs 228.9
+   fraction z > 3.0: observed 0.00326, N(0,1) 0.00135; count 120 vs 49.8
+   fraction z > 3.5: observed 0.00160, N(0,1) 0.00023; count 59 vs 8.6
+   shared per-k-mer offset: SD of mean z across runs 0.500; 0.148 if runs were independent
+   largest mean z: TTTAC -5.86, CACGA +1.85, CGATC +1.75, CGCAC +1.58, AGAGC +1.56, ACTTG +1.53
+   default selection: 1 of 36 runs with any call, 3 calls in total
+   plain BH: 12 of 36 runs with any call, 80 calls in total

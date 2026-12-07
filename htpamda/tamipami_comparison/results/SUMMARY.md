@@ -12,7 +12,7 @@
 Cleaved-set size (prevalence of 256): SpCas9 58, SpG 72, SpRY 118
 
 
-### TAMIPAMI's own selection (default cutoff, <=50% of PAMs) vs. that set (original): precision / recall / Jaccard
+### TAMIPAMI's default selection (at most 50% of PAMs) vs. that set (original): precision / recall / Jaccard
 
 | Enzyme | 60 s | 480 s | 1920 s |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Cleaved-set size (prevalence of 256): SpCas9 58, SpG 72, SpRY 118
 Cleaved-set size (prevalence of 256): SpCas9 56, SpG 81, SpRY 173
 
 
-### TAMIPAMI's own selection (default cutoff, <=50% of PAMs) vs. that set (corrected): precision / recall / Jaccard
+### TAMIPAMI's default selection (at most 50% of PAMs) vs. that set (corrected): precision / recall / Jaccard
 
 | Enzyme | 60 s | 480 s | 1920 s |
 |---|---|---|---|

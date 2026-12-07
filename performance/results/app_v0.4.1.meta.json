@@ -7,13 +7,13 @@
   "tags_at_commit": [
     "v0.4.1"
   ],
-  "tamipami_source": "/var/folders/43/j14gksws0778zm3gt543qxwm0000gp/T/tamipami_bench_x92oxjgh/src",
-  "timestamp_utc": "2026-11-20T14:31:41+00:00",
+  "tamipami_source": "temporary checkout of the ref",
+  "timestamp_utc": "2026-12-04T00:03:38+00:00",
   "params": {
     "num_runs": 5,
-    "headless": false,
+    "headless": true,
     "cpu_delta": true,
-    "experiments": "/Users/adam.rivers/Documents/repos/tamipami/data/metadata/experiments.csv"
+    "experiments": "data/metadata/experiments.csv"
   },
   "system": {
     "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
@@ -28,6 +28,6 @@
     "Total Number of Cores": "15 (5 Super and 10 Performance)",
     "Memory": "24 GB",
     "macos": "26.7.3",
-    "chrome": "Google Chrome 158.0.8127.37"
+    "chrome": "Google Chrome 158.0.8127.108"
   }
 }
