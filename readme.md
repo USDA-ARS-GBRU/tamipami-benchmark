@@ -20,14 +20,15 @@ The git history of the benchmark code from the tamipami repository and of the `a
 | [`ablation_null_se/`](ablation_null_se/readme.md) | What do the Hauck-Donner fix and the selection rule change? | the Zhang and HT-PAMDA counts (committed) |
 | [`htpamda/`](htpamda/readme.md) | Do the PAMs TAMIPAMI selects agree with those HT-PAMDA calls cleaved (WT SpCas9, SpG, SpRY)? | counts (committed); raw FASTQs only to rebuild them |
 | [`data/`](data/readme.md) | Metadata, and how to download the exact FASTQs | SRA Toolkit |
-| [`simulation/`](simulation/readme.md) | Synthetic count data used in early development | nothing |
+| [`archive/`](archive/readme.md) | Superseded code kept for reference (early simulation of count data); not maintained | - |
 
 Each folder has its own readme with the commands, inputs and outputs. Results are written to the folder's `results/`.
 
 ## Installing TAMIPAMI
 
-The benchmarks run the version of TAMIPAMI under test, which is not bundled here. The version used for each result is
-recorded with the result (for example in `performance/results/*.meta.json`).
+The benchmarks run the version of TAMIPAMI under test, which is not bundled here. The current results are for **v0.5.0**.
+The version, commit, command-line arguments and date of each run are written to `<folder>/results/provenance/*.json`
+(`performance/results/*.meta.json` for the performance benchmarks).
 
 ```bash
 conda env create -f environment.yml
@@ -61,6 +62,8 @@ most of `htpamda/` can be rerun without any download.
 
 ## Conventions
 
+- "Default selection" means TAMIPAMI v0.5.0's default calls: depleted by more than 0.10 at Benjamini-Hochberg q <= 0.05,
+  tested only above a 50-read detection limit. It is the primary result; plain BH (q <= 0.05) is reported for comparison.
 - Scripts are run from the repository root (`python <folder>/<script>.py`) unless a folder readme says otherwise.
 - Everything with a random element (Dirichlet sampling, bootstraps, downsampling) is seeded.
 - American English throughout.

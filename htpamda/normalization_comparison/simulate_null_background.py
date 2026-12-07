@@ -8,8 +8,8 @@ per-timepoint read depths of the WT SpCas9 sample. Only NGG PAMs are cleaved
 The simulated counts are run through both the original and the corrected
 rawcount2normcount / normcount2rate.
 
-Usage (from the repository root, inside the htpamdaenv environment):
-    python analysis/normalization_comparison/simulate_null_background.py \
+Usage (from the root of this repository, inside the htpamdaenv environment; normally run by run_comparison.sh):
+    python htpamda/normalization_comparison/simulate_null_background.py \
         <original_worktree> <corrected_worktree> <work_dir>
 
 Each worktree must already contain the outputs of library_QC.py and

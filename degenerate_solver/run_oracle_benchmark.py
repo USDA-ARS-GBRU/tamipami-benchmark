@@ -18,6 +18,8 @@ import argparse
 import itertools
 import json
 import random
+import sys
+from pathlib import Path
 import time
 import warnings
 
@@ -25,6 +27,9 @@ from oracle import expand, oracle, tamipami_solve
 
 FRACTIONS = (0.05, 0.1, 0.25, 0.5, 0.75, 0.9)
 
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from provenance import record  # noqa: E402
 
 def instance_sets(path, limit):
     with open(path) as fh:
@@ -97,6 +102,7 @@ def main():
             )
             out.write(json.dumps(rec) + "\n")
             out.flush()
+    record(Path(args.out).resolve().parent, __file__)
 
 
 if __name__ == "__main__":

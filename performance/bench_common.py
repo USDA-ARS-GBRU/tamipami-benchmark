@@ -68,8 +68,15 @@ class Target:
         return {
             "ref": self.ref, "label": self.label, "git_describe": self.describe,
             "commit": self.commit, "dirty": self.dirty, "tags_at_commit": self.tags,
-            "tamipami_source": str(self.source_dir),
+            "tamipami_source": (str(self.source_dir.relative_to(BENCH_REPO)) if self.source_dir.is_relative_to(BENCH_REPO)
+                                else "temporary checkout of the ref"),
         }
+
+
+def relative_to_repo(path) -> str:
+    """A path as written in metadata: relative to the repository when inside it."""
+    p = Path(path).resolve()
+    return str(p.relative_to(BENCH_REPO)) if p.is_relative_to(BENCH_REPO) else str(path)
 
 
 @contextlib.contextmanager

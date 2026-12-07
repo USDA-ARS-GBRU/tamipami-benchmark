@@ -5,9 +5,9 @@
 # and writes to results/R/:
 #   cli_benchmark.{png,pdf}  app_benchmark.{png,pdf}  tables.html
 #
-# Needs: ggplot2, dplyr, tidyr, readr, patchwork, kableExtra, jsonlite, scales
-# (all in the tilapiastats_env conda env). Run from anywhere:
-#   ~/miniforge3/envs/tilapiastats_env/bin/Rscript summarize_benchmarks.R
+# Needs R with ggplot2, dplyr, tidyr, readr, patchwork, kableExtra, jsonlite and scales (not part of environment.yml).
+# Run from anywhere:
+#   Rscript performance/summarize_benchmarks.R
 suppressPackageStartupMessages({
   library(ggplot2); library(dplyr); library(tidyr); library(readr)
   library(patchwork); library(kableExtra); library(jsonlite); library(scales)

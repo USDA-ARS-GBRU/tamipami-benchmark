@@ -37,6 +37,8 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]  # this repository
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from provenance import record  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
 KS = (3, 4, 5)
@@ -46,6 +48,12 @@ REF = "raw R1"
 # uses RTW554 control 1, so nothing is skipped; this set is a guard in case the metadata is edited to use control 2 again.
 EXCLUDED_CONTROLS = {"LibraryRTW554_R1_002.fastq.gz"}
 DISPLAY_NAMES = {"SpyCas9": "SpCas9"}
+
+
+def enzyme_label(enzyme, experiment):
+    """Name used in tables and plots. There are two SpCas9 experiments, which must stay separate."""
+    name = DISPLAY_NAMES.get(enzyme, enzyme)
+    return f"{name} (exp {experiment})" if name == "SpCas9" else name
 TRUTH_MOTIFS = {"AsCas12a": ["TTTV", "GTTV", "GCTV"]}  # as in downsampling
 IUPAC = {"A": "A", "C": "C", "G": "G", "T": "T", "N": "[ACGT]", "V": "[ACG]"}
 RC = str.maketrans("ACGTN", "TGCAN")
@@ -207,16 +215,18 @@ def spearman(a, b):
 def compare(exp_row, libs, orientation):
     """TAMIPAMI for each variant of one experiment, compared with the raw-R1 analysis of the same reads, at k = 3, 4, 5."""
     from tamipami.pam import MAX_SELECTED_FRACTION, pamSeqExp
-    enzyme = DISPLAY_NAMES.get(exp_row["Enzyme"], exp_row["Enzyme"])
+    enzyme = enzyme_label(exp_row["Enzyme"], exp_row["Experiment"])
     motifs = TRUTH_MOTIFS.get(exp_row["Enzyme"], [exp_row["PAM_TAM"]])
     truth = set().union(*(motif_kmers(m) for m in motifs))
     mk = len(exp_row["PAM_TAM"])
-    tables, autos = {}, {}
+    tables, autos, defaults = {}, {}, {}
     for v in VARIANTS:
         obj = pamSeqExp(ctl=libs[(exp_row["cont1"], v)]["counts"], exp=libs[(exp_row["exp1"], v)]["counts"], position=orientation)
         for k in KS:
             tables[(v, k)] = obj.multikmerdict[k].set_index("kmers")
             autos[(v, k)] = obj.limit_cutoff(k, obj.find_breakpoint(k), MAX_SELECTED_FRACTION)
+            t_k = obj.multikmerdict[k]
+            defaults[(v, k)] = set(t_k.kmers[np.asarray(obj.selected_mask(k), bool)])
     jac = lambda a, b: len(a & b) / len(a | b) if (a | b) else np.nan
     rows = []
     for k in KS:
@@ -240,14 +250,17 @@ def compare(exp_row, libs, orientation):
             row["z_spearman_vs_raw"] = spearman(base.zscore, t.zscore)
             bh_v = set(t.index[t.is_statistically_cut.astype(bool)])
             sel_v = set(t.index[t.zscore >= autos[(v, k)]])
+            def_r, def_v = defaults[(REF, k)], defaults[(v, k)]
+            row.update(n_default_raw=len(def_r), n_default_variant=len(def_v), default_jaccard=jac(def_r, def_v))
             row.update(n_bh_raw=len(bh_r), n_bh_variant=len(bh_v), bh_jaccard=jac(bh_r, bh_v),
                        n_selected_raw=len(sel_r), n_selected_variant=len(sel_v), selected_jaccard=jac(sel_r, sel_v))
             if k == mk:  # recovery of the published motif, at the motif's own k
-                for tag, tab, bh in (("raw", base, bh_r), ("variant", t, bh_v)):
+                for tag, tab, bh, chosen in (("raw", base, bh_r, def_r), ("variant", t, bh_v, def_v)):
                     z = tab.zscore.to_numpy(float)
                     is_t = np.isin(tab.index.to_numpy(), list(truth))
                     n1, n0 = int(is_t.sum()), int((~is_t).sum())
                     row[f"motif_auc_{tag}"] = float((pd.Series(z).rank().to_numpy()[is_t].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
+                    row[f"motif_default_recall_{tag}"] = len(chosen & truth) / len(truth)
                     row[f"motif_bh_recall_{tag}"] = len(bh & truth) / len(truth)
             rows.append(row)
     return rows
@@ -287,7 +300,7 @@ def main():
 
     lib_rows = []
     for r in meta.to_dict("records"):
-        enzyme = DISPLAY_NAMES.get(r["Enzyme"], r["Enzyme"])
+        enzyme = enzyme_label(r["Enzyme"], r["Experiment"])
         for role, f1 in (("control", r["cont1"]), ("experiment", r["exp1"])):
             for v in VARIANTS:
                 d = libs[(f1, v)]
@@ -314,7 +327,7 @@ def main():
             for q, (n, c, b) in enumerate(zip(d["profile_n"], d["profile_corrected"], d["profile_bases"])):
                 tot = sum(b)
                 bits = -sum(x / tot * np.log2(x / tot) for x in b if x) if tot else np.nan
-                prof.append({"diversity_bits": bits, "kind": "random" if bits > 1.0 else "fixed","enzyme": DISPLAY_NAMES.get(r["Enzyme"], r["Enzyme"]), "library": role, "file": f1, "orientation": sp["orientation"],
+                prof.append({"diversity_bits": bits, "kind": "random" if bits > 1.0 else "fixed","enzyme": enzyme_label(r["Enzyme"], r["Experiment"]), "library": role, "file": f1, "orientation": sp["orientation"],
                              "spacer_length": len(sp["spacer"]), "position_from_spacer_start": q - 15, "n": n, "corrected": c,
                              "fraction_corrected": c / n if n else np.nan})
     pd.DataFrame(prof).to_csv(OUT / "correction_profile.csv", index=False)
@@ -369,14 +382,17 @@ def write_summary(lib, cmp_, prof):
     L += ["\n## Effect on TAMIPAMI results, experimental library, versus raw R1 (reference table)\n",
           "These compare the analyses of the same reads. A high agreement means correction changes little; it does not say which is "
           "more correct. TV = total-variation distance of the PAM composition; |log2 FC| = absolute log2 fold change of k-mer "
-          "proportions (k-mers with at least 50 raw counts); BH and selected = counts of significant and auto-selected k-mers.\n",
-          "| Enzyme | k | variant | counted PAMs vs raw | TV | median abs log2 FC | z rho | BH raw / variant | BH Jaccard | selected raw / variant | selected Jaccard |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
+          "proportions (k-mers with at least 50 raw counts). default = TAMIPAMI's default selection (primary); BH = plain BH q <= 0.05 and "
+          "auto = automatic cutoff, both for comparison. Each is given as count for raw R1 / variant and the Jaccard overlap.\n",
+          "| Enzyme | k | variant | counted PAMs vs raw | TV | median abs log2 FC | z rho | default raw / variant | default Jaccard | BH raw / variant | BH Jaccard | auto raw / variant | auto Jaccard |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in cmp_.itertuples():
         L.append(f"| {r.enzyme} | {r.k} | {r.variant} | {r.exp_counted_vs_raw:.4f} | {r.exp_tv_distance:.4f} | {r.exp_median_abs_log2fc:.3f} | "
-                 f"{r.z_spearman_vs_raw:.3f} | {r.n_bh_raw} / {r.n_bh_variant} | {r.bh_jaccard:.2f} | "
+                 f"{r.z_spearman_vs_raw:.3f} | {r.n_default_raw} / {r.n_default_variant} | {r.default_jaccard:.2f} | "
+                 f"{r.n_bh_raw} / {r.n_bh_variant} | {r.bh_jaccard:.2f} | "
                  f"{r.n_selected_raw} / {r.n_selected_variant} | {r.selected_jaccard:.2f} |")
     (OUT / "SUMMARY.md").write_text("\n".join(L) + "\n")
+    record(OUT, __file__)
 
 
 def per_position_plot(prof, path):

@@ -235,8 +235,8 @@ def main():
                             "app_benchmark.png", APP_METRICS, reads)
     system = system_table(results)
     sys_md = md_table(system) if len(system) else ""
-    (results / "cli_summary.md").write_text(cli_md)
-    (results / "app_summary.md").write_text(app_md)
+    (results / "cli_summary.md").write_text(cli_md.replace("](results/", "]("))  # image paths relative to results/
+    (results / "app_summary.md").write_text(app_md.replace("](results/", "]("))
     (results / "system.md").write_text(sys_md)
     (results / "report.html").write_text(build_html(results, cli, app, cli_t, app_t, system))
 

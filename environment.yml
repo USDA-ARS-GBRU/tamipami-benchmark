@@ -24,6 +24,7 @@ dependencies:
   - matplotlib
   - seaborn
   - openpyxl
+  - psutil               # performance/ (memory and CPU of the process tree)
   - pytest=9.2.0
   - pip
   - pip:

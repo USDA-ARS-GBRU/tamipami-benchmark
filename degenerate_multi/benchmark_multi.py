@@ -27,6 +27,7 @@ import json
 import random
 from itertools import product
 from pathlib import Path
+import sys
 from typing import Dict, List, Set, Tuple, Optional
 
 import numpy as np
@@ -35,6 +36,9 @@ import scipy.cluster.hierarchy as sch
 # Solver & candidates (your updated modules)
 from tamipami.degenerate import solve_degenerates
 from tamipami import candidates as candmod
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from provenance import record  # noqa: E402
 
 # ------------------ IUPAC maps ------------------
 IUPAC_TO_BASES: Dict[str, Tuple[str, ...]] = {
@@ -615,6 +619,7 @@ def main() -> None:
         f"worse={verdict_counts['worse']}, valid-different={verdict_counts['valid-different']}, invalid={verdict_counts['invalid']}"
     )
     print("\nWrote outputs to:", args.outdir.resolve())
+    record(args.outdir.resolve(), __file__)
 
 
 if __name__ == "__main__":

@@ -124,8 +124,10 @@ def run_once(driver, url, server_pid, exp):
 
     try:
         # Target the library selectbox by its widget key (Streamlit adds an st-key-<key> class), not the first select on the page.
+        # Streamlit's selectbox is a BaseWeb div in older releases and a React Aria combobox (with an "Open" button) in newer ones.
         box = wait.until(EC.presence_of_element_located(
-            (By.XPATH, "//*[contains(@class, 'st-key-library')]//div[@data-baseweb='select']")))
+            (By.XPATH, "//*[contains(@class, 'st-key-library')]//div[@data-baseweb='select']"
+                       " | //*[contains(@class, 'st-key-library')]//button[@aria-label='Open']")))
         driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", box)
         time.sleep(0.5)
         try:
@@ -217,7 +219,7 @@ def main():
                 w.writerows(rows)
             bc.write_meta(out.with_suffix(".meta.json"), target,
                           {"num_runs": args.num_runs, "headless": args.headless, "cpu_delta": True,
-                           "experiments": args.experiments})
+                           "experiments": bc.relative_to_repo(args.experiments)})
             print(f"Wrote {out}")
 
 

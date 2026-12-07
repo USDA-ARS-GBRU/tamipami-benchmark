@@ -5,9 +5,9 @@ Ablation of the Hauck-Donner fix in tamipami/pam.py, on data it was NOT tuned on
 The fix is the standard error of the z test computed under the null. This script runs two versions of pam.py on the same inputs:
 
   original         pam.py from the last release commit (default 09a686b), i.e. before the fix
-  null_se          the working-tree pam.py: SE of the z test computed under the null (experimental draw centered on the
-                   shared baseline). The pseudo-count and the binomial check that were tried during development
-                   (see the ablation results in this folder's history) are no longer in the code.
+  null_se          pam.py of the tamipami checkout (v0.5.0): SE of the z test computed under the null (experimental draw
+                   centered on the shared baseline). It also includes the fixed zero-count pseudo-count of v0.5.0. A binomial
+                   check tried during development is not in the code; earlier four- and five-column results are in the git history.
 
 Variants can be made from the working tree by exact string replacement (REVERT/REVERTS below; it stops with an error if the
 text it expects is not found), so no flags are added to the shipped code. REVERT is empty now.
@@ -25,7 +25,7 @@ Inputs and what is measured (all use BH q <= 0.05 as the selection rule; the aut
 Reading the results: a piece earns its place only if it helps on Zhang recall (ISEfa4) without costing null calls on either
 dataset or HT-PAMDA precision/AUC. HT-PAMDA is the check that was not used to develop the change.
 
-Usage (tamipamienv, from the repo root):
+Usage (tamipami-benchmark environment, from the repo root, with ../tamipami checked out at v0.5.0):
     python ablation_null_se/ablation_null_se.py [--jobs 3] [--orig-ref 09a686b | --orig-pam path/to/old_pam.py]
 Outputs in ablation_null_se/results/: zhang_runs.csv, zhang_summary.csv, htpamda_rows.csv, htpamda_summary.csv,
 htpamda_null.csv, report.txt
@@ -49,6 +49,8 @@ BENCH = HERE.parent  # this repository
 # The tamipami checkout whose pam.py is benchmarked (git history gives the original). Set TAMIPAMI_REPO to override.
 REPO = Path(os.environ.get("TAMIPAMI_REPO", BENCH.parent / "tamipami")).resolve()
 sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(BENCH))
+from provenance import record  # noqa: E402
 
 ZHANG = BENCH / "zhang_tnpb"
 HTP_DEFAULT = BENCH / "htpamda" / "tamipami_comparison"
@@ -292,6 +294,7 @@ def main():
             x = hr[(hr.variant == v) & (hr.bh_not_cleaved != "")]
             lines.append(f"  {v}: " + ("none" if x.empty else "; ".join(f"{r.enzyme} {r.timepoint_s}s {r.bh_not_cleaved}" for r in x.itertuples())))
     (out / "report.txt").write_text("\n".join(lines) + "\n")
+    record(out, __file__)
     print("\n".join(lines))
     print("\nwrote", out)
 

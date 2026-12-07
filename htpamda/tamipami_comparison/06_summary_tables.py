@@ -3,6 +3,10 @@
 import pandas as pd
 
 from kt_lib import HERE
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from provenance import record  # noqa: E402
 
 R = HERE / "results"
 f = lambda x, d=2: f"{x:.{d}f}"
@@ -24,7 +28,7 @@ for ref in ["original", "corrected"]:
     out.append(grid(d, lambda r: f"{f(r.roc_auc)} [{f(r.roc_auc_lo)}, {f(r.roc_auc_hi)}] / {f(r.pr_auc)}"))
     out.append("Cleaved-set size (prevalence of 256): " + ", ".join(
         f"{e} {int(g.n_cut_htpamda.iloc[0])}" for e, g in d.groupby("enzyme", sort=False)) + "\n")
-    out.append(f"\n### TAMIPAMI's own selection (default cutoff, <=50% of PAMs) vs. that set ({ref}): precision / recall / Jaccard\n")
+    out.append(f"\n### TAMIPAMI's default selection (at most 50% of PAMs) vs. that set ({ref}): precision / recall / Jaccard\n")
     out.append(grid(d, lambda r: f"{f(r.precision)} / {f(r.recall)} / {f(r.jaccard)} (n={int(r.n_selected)})"))
 
 # ---- strong cleavage -------------------------------------------------------------------------
@@ -56,3 +60,4 @@ for r in cp.itertuples():
 
 (R / "SUMMARY.md").write_text("\n".join(out) + "\n")
 print("wrote", R / "SUMMARY.md")
+record(Path(__file__).resolve().parent / "results", __file__)

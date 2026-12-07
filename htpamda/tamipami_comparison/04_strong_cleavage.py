@@ -17,6 +17,10 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from kt_lib import *
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from provenance import record  # noqa: E402
 
 OUT = HERE / "results"
 rng = np.random.default_rng(SEED + 7)
@@ -144,3 +148,4 @@ ax[0, 0].legend(title="TAMIPAMI timepoint", fontsize=8)
 fig.suptitle("TAMIPAMI default selection vs. strong HT-PAMDA PAMs (original rates; grey: half-life 1920, 480, 60 s)", fontsize=10)
 fig.tight_layout(); fig.savefig(OUT / "strong_cleavage_curve.png", dpi=150)
 print("done")
+record(Path(__file__).resolve().parent / "results", __file__)

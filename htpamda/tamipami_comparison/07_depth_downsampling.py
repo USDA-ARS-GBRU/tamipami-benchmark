@@ -18,6 +18,10 @@ import numpy as np
 import pandas as pd
 
 from kt_lib import *
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from provenance import record  # noqa: E402
 
 FRACTIONS = [1.0, 0.5, 0.25, 0.125, 0.0625, 0.03125]
 
@@ -87,3 +91,4 @@ summ = g[num].mean().add_suffix("_mean").join(g[num].quantile(0.025).add_suffix(
 summ["reads_per_pam"] = g["reads_per_pam"].mean()
 summ.reset_index().to_csv(OUT / "depth_downsampling_summary.csv", index=False)
 print(summ.round(2).to_string())
+record(Path(__file__).resolve().parent / "results", __file__)

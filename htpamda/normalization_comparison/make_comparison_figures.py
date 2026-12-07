@@ -1,12 +1,12 @@
 """
 Assemble one four-panel comparison image per sample:
-  A. published figure (figures/github_example_figures)
+  A. published figure (figures/github_example_figures in the HT-PAMDA fork)
   B. original code, regenerated
   C. corrected code, colour floor -5.0 (as in code/inputs.py)
   D. corrected code, colour floor at the detection limit
 
 Usage:
-    python analysis/normalization_comparison/make_comparison_figures.py \
+    python htpamda/normalization_comparison/make_comparison_figures.py \
         <repo_root> <png_dir> <output_dir> <detection_limit>
 
 <png_dir> must contain original/, corrected/ and corrected_lod/ folders with

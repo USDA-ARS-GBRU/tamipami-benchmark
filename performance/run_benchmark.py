@@ -124,7 +124,7 @@ def main():
                 w.writeheader()
                 w.writerows(rows)
             bc.write_meta(out.with_suffix(".meta.json"), target,
-                          {"num_runs": args.num_runs, "cutoff_value_all_lengths": CUTOFF_VALUE, "experiments": args.experiments})
+                          {"num_runs": args.num_runs, "cutoff_value_all_lengths": CUTOFF_VALUE, "experiments": bc.relative_to_repo(args.experiments)})
             print(f"Wrote {out}")
 
 

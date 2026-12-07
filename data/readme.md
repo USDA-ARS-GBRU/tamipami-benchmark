@@ -6,8 +6,8 @@ Nothing under `data/fastq/` is committed.
 ## TAMIPAMI paper FASTQs (BioProject PRJNA1298332)
 
 [PRJNA1298332](https://www.ncbi.nlm.nih.gov/bioproject/1298332): paired-end sequencing of the control (uncut) and
-experimental (cut) plasmid libraries for SpyCas9, AsCas12a, LbCas12a, BrCas12b, Cas12i1 and AmaTnpB, runs
-SRR34761000 to SRR34761011 (about 1.5 GB).
+experimental (cut) plasmid libraries for SpyCas9, AsCas12a, LbCas12a, BrCas12b, Cas12i1 and AmaTnpB, 12 runs,
+SRR34761000 to SRR34761011 (24 files, about 1.5 GB).
 
 ```bash
 conda activate tamipami-benchmark
@@ -23,7 +23,9 @@ this mapping, so the file names in `data/fastq/` match what the scripts expect.
 Notes that affect results:
 
 - **Control library RTW554_2** (`LibraryRTW554_*_002`, `SRR34761010`) was partly digested and is not used as a control.
-  SpCas9 experiment 2 uses RTW554 control 1 (see `experiments.csv`).
+  SpCas9 experiment 2 uses RTW554 control 1 (see `experiments.csv`). Because no experiment uses it, it is listed in
+  [`metadata/extra_files.csv`](metadata/extra_files.csv); the download script fetches it too, since
+  [`../null_control/`](../null_control/README.md) examines it.
 - The four `sample1k_*` FASTQs (1,000 read pairs each) are a small example that lives in the
   [tamipami](https://github.com/USDA-ARS-GBRU/tamipami) repository, not here.
 
@@ -37,6 +39,7 @@ Notes that affect results:
 ## Metadata files
 
 - [`metadata/experiments.csv`](metadata/experiments.csv), [`.xlsx`](metadata/experiments.xlsx): experiment table described above.
+- [`metadata/extra_files.csv`](metadata/extra_files.csv): FASTQs outside the experiment table that a benchmark reads.
 - [`metadata/Model.organism.animal.1.0.xlsx`](metadata/Model.organism.animal.1.0.xlsx): the NCBI BioSample metadata file.
 - [`metadata/SRA_metadata.xlsx`](metadata/SRA_metadata.xlsx): SRA metadata uploaded for the deposition.
 - [`metadata/SRA-metadata-15476171-processed-ok.xlsx`](metadata/SRA-metadata-15476171-processed-ok.xlsx): the same, with the NCBI identifiers.
@@ -44,5 +47,5 @@ Notes that affect results:
 
 ## Simulation
 
-[`../simulation/sim_data.py`](../simulation/sim_data.py) generates synthetic count data from a negative binomial
-distribution. It was used for early development.
+[`../archive/simulation/sim_data.py`](../archive/simulation/sim_data.py) generates synthetic count data from a negative binomial
+distribution. It was used for early development and is archived.

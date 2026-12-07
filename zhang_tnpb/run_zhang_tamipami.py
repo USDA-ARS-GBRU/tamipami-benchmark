@@ -3,7 +3,7 @@
 Run TAMIPAMI on the Zhang-lab TnpB TAM-depletion screen (PRJNA937454) and save the z-score histograms for inspection.
 
 Data: 78 TnpB orthologs and one negative control (TAM_NC, SRR23592606) from an E. coli plasmid-interference screen
-(Nature Biotechnology 2024, doi 10.1038/s41587-023-01857-x). Every read is CCAG + random 5-mer + the target
+(Nature Biotechnology, doi 10.1038/s41587-023-01857-x). Every read is CCAG + random 5-mer + the target
 GCTCGGAGATCATCATTGCG, so the TAM is 5' of the spacer (orientation 5prime). All runs use the same library and the same
 control, so the 36 "no signal" systems act as same-preparation negatives.
 
@@ -16,22 +16,24 @@ Groups (runs.tsv):
 Steps
   1. count   merge each pair with bbmerge (as the CLI does) and count 5-mers next to the spacer; cached per run in
              results/counts/<run>.json, so reruns and interrupted runs resume. Runs whose FASTQs are missing are skipped.
-  2. analyze TAMIPAMI (pamSeqExp) at k = 3, 4, 5. SELECTION RULE: the BH-significant k-mers (q <= 0.05) only, so a run with
-             no BH hit is reported as "no signal" and the degenerate set is built from the BH set. The old automatic cutoff
-             (limit_cutoff(find_breakpoint, 0.5), which selects up to ~40% of k-mers) is still computed, for reference only.
+  2. analyze TAMIPAMI (pamSeqExp) at k = 3, 4, 5. SELECTION RULE: TAMIPAMI's default (pamSeqExp.selected_mask: depleted by
+             more than 0.10 at BH q <= 0.05 among the k-mers above the 50-read detection limit, at most the top 50%), so a run with
+             nothing selected is reported as "no signal" and the degenerate set is built from the selected set. Two other rules are
+             computed for comparison only: plain BH (q <= 0.05, z > 0; the is_statistically_cut column) and the old automatic
+             cutoff (limit_cutoff(find_breakpoint, 0.5), which selects up to ~40% of k-mers).
              Also computes a re-implementation of the paper's own call (Laplace-smoothed log fold change, amplification
              variance from the k-mers whose frequency rose, depleted if z < -5; written from their Supplementary
              Information, so treat it as approximate) and, for the active_28 group, where the published TAM ranks.
   3. plot    per-run detail figures (histogram and ranked z-scores at k = 3, 4, 5) and contact sheets, 12 runs per page.
-             Histogram: grey = not significant, orange = BH q <= 0.05, black curve = N(0,1) scaled to the number of k-mers
-             (the empirical null TAMIPAMI is meant to produce; a poor fit means BH is unreliable), dashed blue line =
-             weakest BH hit (the selection cutoff), dotted line = old automatic cutoff, red triangles = published TAM (for a 4-nt TAM at k = 5, the four 5-mers that end in it).
+             Histogram: orange = selected (default rule), purple = plain BH only, grey = neither, black curve = N(0,1) scaled
+             to the number of k-mers (the empirical null TAMIPAMI is meant to produce; a poor fit means BH is unreliable),
+             dashed blue line = weakest selected k-mer, dotted line = old automatic cutoff, red triangles = published TAM (for a 4-nt TAM at k = 5, the four 5-mers that end in it).
 
 Truth is a single "optimal" k-mer per enzyme, but the paper says 18 of the 28 TAMs are degenerate, so recall and precision
-against it are not computed. Reported instead: the truth k-mer's rank and z-score, and whether it is BH-significant, above the
-automatic cutoff, called by the paper-style test, and covered by the degenerate set of the BH-selected k-mers.
+against it are not computed. Reported instead: the truth k-mer's rank and z-score, and whether it is selected, BH-significant, above the
+automatic cutoff, called by the paper-style test, and covered by the degenerate set of the selected k-mers.
 
-Usage (bbmerge.sh on PATH, e.g. the tamipamienv environment):
+Usage (bbmerge.sh on PATH, e.g. the tamipami-benchmark environment):
     python zhang_tnpb/run_zhang_tamipami.py [--fastq-dir zhang_tnpb/tnpb_tam] [--jobs 3]
     python zhang_tnpb/run_zhang_tamipami.py --plot-only          # redraw figures from results/ without recomputing
     python zhang_tnpb/run_zhang_tamipami.py --enzymes ISDge10 ISTfu1 --no-degenerate
@@ -67,6 +69,9 @@ GROUP_ORDER = ["active_28", "no_signal_36", "denovo_14"]
 IUPAC = {"A": "A", "C": "C", "G": "G", "T": "T", "N": "[ACGT]", "V": "[ACG]", "R": "[AG]", "Y": "[CT]",
          "W": "[AT]", "S": "[CG]", "K": "[GT]", "M": "[AC]", "B": "[CGT]", "D": "[AGT]", "H": "[ACT]"}
 ZHANG_Z = 5.0  # paper: depletion with logFC < -5 sigma
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from provenance import record  # noqa: E402
 
 
 # ----------------------------------------------------------------------------- inputs
@@ -162,6 +167,7 @@ def analyze_run(args):
         t = obj.multikmerdict[k].copy()
         z = t["zscore"].to_numpy(float)
         bh = t["is_statistically_cut"].to_numpy().astype(bool)
+        chosen = np.asarray(obj.selected_mask(k), bool)  # TAMIPAMI's default selection
         auto = float(obj.limit_cutoff(k, obj.find_breakpoint(k), MAX_SELECTED_FRACTION))
         sel = z >= auto
         pz = paper_style_z(t["ctl_raw"], t["exp_raw"])
@@ -169,16 +175,19 @@ def analyze_run(args):
         names = t["kmers"].to_numpy()
         truth = truth_kmers_at(truth_tam, k, names)
         is_truth = np.isin(names, list(truth))
-        # selection rule: BH-significant k-mers only; its z "cutoff" is the weakest BH hit (nan when there are none)
+        # the z "cutoff" of a selection is its weakest member (nan when it is empty)
         bh_cut = float(z[bh].min()) if bh.any() else float("nan")
+        sel_cut = float(z[chosen].min()) if chosen.any() else float("nan")
+        t["is_selected"], t["selected_cutoff"] = chosen, sel_cut
         t["is_bh"], t["selected_auto"], t["paper_z"], t["paper_call"], t["is_truth"] = bh, sel, pz, pcall, is_truth
         t["bh_cutoff"], t["auto_cutoff"], t["k"], t["run"] = bh_cut, auto, k, run
-        tables.append(t[["run", "k", "kmers", "ctl_raw", "exp_raw", "zscore", "p_adjust_BH", "is_bh", "bh_cutoff", "auto_cutoff",
+        tables.append(t[["run", "k", "kmers", "ctl_raw", "exp_raw", "zscore", "p_adjust_BH", "is_selected", "selected_cutoff", "is_bh", "bh_cutoff", "auto_cutoff",
                          "selected_auto", "paper_z", "paper_call", "is_truth"]])
         order = np.argsort(-z, kind="stable")
         row = dict(run=run, enzyme=enzyme, group=group, control="pooled no-signal" if pool_runs else "TAM_NC", truth_tam=truth_tam if isinstance(truth_tam, str) else "", k=k,
                    n_kmers=len(t), reads_per_kmer=float(t["exp_raw"].sum()) / len(t), mu_left=float(t["mu_left"].iloc[0]),
-                   sigma_left=float(t["sigma_left"].iloc[0]), max_z=float(z.max()), n_bh=int(bh.sum()),
+                   sigma_left=float(t["sigma_left"].iloc[0]), max_z=float(z.max()), n_selected=int(chosen.sum()),
+                   selected_cutoff=sel_cut, top_kmers_selected="|".join(names[order][chosen[order]][:10]), n_bh=int(bh.sum()),
                    min_q=float(t["p_adjust_BH"].min()), bh_cutoff=bh_cut, auto_cutoff=auto, n_auto=int(sel.sum()),
                    frac_auto=float(sel.mean()), n_paper_call=int(pcall.sum()), top_kmer=names[order[0]], top_z=float(z[order[0]]),
                    top_kmers_bh="|".join(names[order][bh[order]][:10]))
@@ -186,13 +195,14 @@ def analyze_run(args):
             ranks = pd.Series(z).rank(ascending=False, method="min").to_numpy()
             best = np.flatnonzero(is_truth)[np.argmax(z[is_truth])]
             row.update(truth_n_kmers=int(is_truth.sum()), truth_best_kmer=names[best], truth_best_z=float(z[best]),
-                       truth_best_rank=int(ranks[best]), truth_any_bh=bool(bh[is_truth].any()),
+                       truth_best_rank=int(ranks[best]), truth_any_selected=bool(chosen[is_truth].any()),
+                       truth_any_bh=bool(bh[is_truth].any()),
                        truth_any_auto=bool(sel[is_truth].any()), truth_any_paper=bool(pcall[is_truth].any()),
                        top_is_truth=bool(is_truth[order[0]]))
         primary = len(truth_tam) if isinstance(truth_tam, str) else 5
         if k == primary:
-            codes, proven = degenerate(set(names[bh]), do_degenerate)  # BH-significant set only
-            row.update(degenerate_bh="|".join(codes), n_degenerate=len(codes), degenerate_proven=proven)
+            codes, proven = degenerate(set(names[chosen]), do_degenerate)  # default selection
+            row.update(degenerate_selected="|".join(codes), n_degenerate=len(codes), degenerate_proven=proven)
             if is_truth.any() and codes and not codes[0].startswith("ERROR"):
                 row["truth_covered_by_degenerate"] = any(iupac_match(codes, m) for m in names[is_truth])
         rows.append(row)
@@ -209,14 +219,16 @@ def hist_panel(ax, t, title, logy=False, legend=False):
     z = t["zscore"].to_numpy(float)
     ok = np.isfinite(z)
     z, bh, tr = z[ok], t["is_bh"].to_numpy(bool)[ok], t["is_truth"].to_numpy(bool)[ok]
+    chosen = t["is_selected"].to_numpy(bool)[ok]
     bins = _bins(z)
-    ax.hist(z[~bh], bins, color="#9aa5b1", label="not significant")
-    ax.hist(z[bh], bins, color="#d95f02", label="BH q ≤ 0.05")
+    groups = [(~bh & ~chosen, "#9aa5b1", "not significant"), (bh & ~chosen, "#7570b3", "plain BH only"),
+              (chosen, "#d95f02", "selected (default)")]
+    ax.hist([z[m] for m, _, _ in groups], bins, stacked=True, color=[c for _, c, _ in groups], label=[n for _, _, n in groups])
     xs = np.linspace(bins[0], bins[-1], 300)
     ax.plot(xs, len(z) * (bins[1] - bins[0]) * np.exp(-xs ** 2 / 2) / np.sqrt(2 * np.pi), "k-", lw=0.8, label="N(0,1) null")
-    bc = float(t["bh_cutoff"].iloc[0])
-    if np.isfinite(bc):
-        ax.axvline(bc, color="#1b6ca8", ls="--", lw=1.2, label="BH cutoff (weakest hit)")
+    sc = float(t["selected_cutoff"].iloc[0])
+    if np.isfinite(sc):
+        ax.axvline(sc, color="#1b6ca8", ls="--", lw=1.2, label="weakest selected")
     ax.axvline(float(t["auto_cutoff"].iloc[0]), color="#1b6ca8", ls=":", lw=0.8, alpha=0.6, label="old automatic cutoff (reference)")
     if tr.any():
         ax.plot(z[tr], np.zeros(tr.sum()), "v", color="red", ms=6, clip_on=False, label="published TAM", zorder=5)
@@ -233,14 +245,16 @@ def rank_panel(ax, t, title):
     z = t["zscore"].to_numpy(float)
     order = np.argsort(-z, kind="stable")
     bh, tr = t["is_bh"].to_numpy(bool)[order], t["is_truth"].to_numpy(bool)[order]
+    chosen = t["is_selected"].to_numpy(bool)[order]
     x = np.arange(1, len(z) + 1)
-    ax.scatter(x[~bh], z[order][~bh], s=5, color="#9aa5b1")
-    ax.scatter(x[bh], z[order][bh], s=7, color="#d95f02")
+    ax.scatter(x[~bh & ~chosen], z[order][~bh & ~chosen], s=5, color="#9aa5b1")
+    ax.scatter(x[bh & ~chosen], z[order][bh & ~chosen], s=7, color="#7570b3")
+    ax.scatter(x[chosen], z[order][chosen], s=7, color="#d95f02")
     if tr.any():
         ax.scatter(x[tr], z[order][tr], s=22, marker="v", color="red", zorder=5)
-    bc = float(t["bh_cutoff"].iloc[0])
-    if np.isfinite(bc):
-        ax.axhline(bc, color="#1b6ca8", ls="--", lw=1)
+    sc = float(t["selected_cutoff"].iloc[0])
+    if np.isfinite(sc):
+        ax.axhline(sc, color="#1b6ca8", ls="--", lw=1)
     ax.axhline(float(t["auto_cutoff"].iloc[0]), color="#1b6ca8", ls=":", lw=0.8, alpha=0.6)
     ax.axhline(0, color="k", lw=0.4)
     ax.set_xscale("log")
@@ -252,7 +266,7 @@ def rank_panel(ax, t, title):
 def panel_title(s, k):
     r = s[(s.run == s.run.iloc[0]) & (s.k == k)].iloc[0]
     tam = f" TAM {r.truth_tam}" if r.truth_tam else ""
-    return (f"{r.enzyme}{tam}  k={k}\nBH {r.n_bh}/{r.n_kmers}  (old auto {r.n_auto})  paper {r.n_paper_call}  "
+    return (f"{r.enzyme}{tam}  k={k}\nselected {r.n_selected}/{r.n_kmers}  (BH {r.n_bh}, old auto {r.n_auto})  paper {r.n_paper_call}  "
             f"{r.reads_per_kmer:.0f} reads/k-mer")
 
 
@@ -312,18 +326,19 @@ def write_report(out, summary):
             g = s[s.group == grp]
             if g.empty:
                 continue
-            L.append(f"{grp}: {len(g)} runs; any BH hit {int((g.n_bh > 0).sum())}; median BH hits {g.n_bh.median():.0f}; "
-                     f"paper-style calls median {g.n_paper_call.median():.0f}; (old automatic cutoff would select median "
-                     f"{g.n_auto.median():.0f} = {100 * g.frac_auto.median():.0f}% of k-mers)")
+            L.append(f"{grp}: {len(g)} runs; default selection: any call {int((g.n_selected > 0).sum())}, median {g.n_selected.median():.0f}, "
+                     f"total {int(g.n_selected.sum())}; plain BH: any call {int((g.n_bh > 0).sum())}, median {g.n_bh.median():.0f}, "
+                     f"total {int(g.n_bh.sum())}; paper-style calls median {g.n_paper_call.median():.0f}; (old automatic cutoff would "
+                     f"select median {g.n_auto.median():.0f} = {100 * g.frac_auto.median():.0f}% of k-mers)")
             if "n_degenerate" in g and g.n_degenerate.notna().any():
                 d = g.n_degenerate.dropna()
-                L.append(f"  BH-set degenerate codes at the primary k: median {d.median():.0f}, max {d.max():.0f}; "
+                L.append(f"  degenerate codes of the default selection at the primary k: median {d.median():.0f}, max {d.max():.0f}; "
                          f"proven optimal in {int((g.degenerate_proven == True).sum())} of {len(d)}")
             if grp == "active_28":
                 tg = g[g.truth_best_rank.notna()]
                 if len(tg):
                     L.append(f"  truth defined at this k for {len(tg)} runs: top-ranked k-mer is truth in {int(tg.top_is_truth.sum())}, "
-                             f"truth BH-significant (= selected) in {int(tg.truth_any_bh.sum())}, "
+                             f"truth selected in {int(tg.truth_any_selected.sum())}, plain BH in {int(tg.truth_any_bh.sum())}, "
                              f"paper-style call in {int(tg.truth_any_paper.sum())}, (old auto cutoff {int(tg.truth_any_auto.sum())}); "
                              f"median rank {tg.truth_best_rank.median():.0f}")
         L.append("")
@@ -373,7 +388,8 @@ def make_calibration(out, summary):
         top = pd.Series(per_kmer, index=tab(negs[0]).kmers.to_numpy())
         L.append("   largest mean z: " + ", ".join(f"{m} {v:+.2f}" for m, v in top.reindex(top.abs().sort_values(ascending=False).index).head(6).items()))
         s = summary[(summary.group == "no_signal_36") & (summary.k == k)]
-        L.append(f"   BH calls: {int((s.n_bh > 0).sum())} of {len(s)} runs with any call, {int(s.n_bh.sum())} calls in total")
+        L.append(f"   default selection: {int((s.n_selected > 0).sum())} of {len(s)} runs with any call, {int(s.n_selected.sum())} calls in total")
+        L.append(f"   plain BH: {int((s.n_bh > 0).sum())} of {len(s)} runs with any call, {int(s.n_bh.sum())} calls in total")
         L.append("")
     fig.tight_layout()
     (out / "figures").mkdir(exist_ok=True)
@@ -449,6 +465,7 @@ def main():
     order = {g: i for i, g in enumerate(GROUP_ORDER)}
     summary = summary.sort_values(["group", "enzyme", "k"], key=lambda c: c.map(order) if c.name == "group" else c)
     summary.to_csv(old, index=False)
+    record(out, __file__)
     write_report(out, summary)
     make_calibration(out, summary)
 

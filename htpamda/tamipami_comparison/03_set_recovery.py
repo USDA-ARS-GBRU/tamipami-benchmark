@@ -18,6 +18,10 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from kt_lib import *
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from provenance import record  # noqa: E402
 
 OUT = HERE / "results"
 rng = np.random.default_rng(SEED)
@@ -65,3 +69,4 @@ def set_recovery(reference):
 
 pd.concat([set_recovery(ref) for ref in RATES]).to_csv(OUT / "set_recovery.csv", index=False)
 print("wrote", OUT / "set_recovery.csv")
+record(Path(__file__).resolve().parent / "results", __file__)

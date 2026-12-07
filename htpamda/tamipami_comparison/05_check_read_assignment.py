@@ -9,6 +9,10 @@ the published rate table) must equal the number of reads TAMIPAMI counted. Write
 import pandas as pd
 
 from kt_lib import ENZYMES, HERE, LANES, RATES, TIMEPOINTS, load_counts, pooled_counts, sample_key
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from provenance import record  # noqa: E402
 
 counts, rates = load_counts(), pd.read_csv(RATES["original"])
 rows = []
@@ -21,3 +25,4 @@ out = pd.DataFrame(rows)
 out.to_csv(HERE / "results/read_assignment_check.csv", index=False)
 print(out.to_string(index=False))
 print("total reads:", out.tamipami_count.sum(), " total absolute difference:", out.difference.abs().sum())
+record(Path(__file__).resolve().parent / "results", __file__)

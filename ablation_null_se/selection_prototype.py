@@ -249,6 +249,7 @@ def main():
         for f, g in e.groupby("file"):
             lines += [f"  {f} (k={g.k.iloc[0]})", g[["rule", "n_sel", "n_sel_below_50pct_depleted", "selected"]].to_string(index=False), ""]
     (out / "report.txt").write_text("\n".join(lines) + "\n")
+    A.record(out, __file__)
     print("\n".join(lines))
 
 

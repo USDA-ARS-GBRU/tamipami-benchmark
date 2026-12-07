@@ -21,6 +21,10 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from provenance import record  # noqa: E402
 
 FRACTIONS = ("auto", 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0)
 
@@ -103,6 +107,8 @@ def main():
                 out.write(json.dumps(rec) + "\n")
                 out.flush()
                 print(json.dumps(rec), flush=True)
+    if not args.pythonpath:  # an older checkout is identified by --label
+        record(Path(args.out).resolve().parent, __file__)
 
 
 if __name__ == "__main__":

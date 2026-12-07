@@ -16,6 +16,10 @@ import argparse
 import json
 
 from kt_lib import ENZYMES, HERE, LANES, ORIENTATION, PAMLEN, HT, SECONDS, SPACERS, TIMEPOINTS, sample_key
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from provenance import record  # noqa: E402
 from tamipami.fastq import process
 
 
@@ -48,6 +52,7 @@ def main():
         print(f"{key:14s} {total:8d} reads")
     args.out.write_text(json.dumps(out))
     print("wrote", args.out)
+    record(args.out.parent.parent, __file__)
 
 
 if __name__ == "__main__":

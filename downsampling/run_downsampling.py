@@ -7,21 +7,24 @@ Responds to Reviewer 1, comment 6 (detection limit / power). Uses only the lab's
 
 For each experiment the full-depth control and experimental 5-mer counts are made once (paired reads merged with bbmerge,
 as in the TAMIPAMI workflow) and cached. Each depth fraction f then thins BOTH libraries by independent binomial draws
-(equivalent to keeping each read with probability f), reruns TAMIPAMI exactly as the CLI does, and takes the k-mers
-selected by the automatic cutoff (limit_cutoff with MAX_SELECTED_FRACTION) at k = the length of the published motif.
+(equivalent to keeping each read with probability f), reruns TAMIPAMI exactly as the CLI does, and takes the k-mers of
+TAMIPAMI's default selection (pamSeqExp.selected_mask) at k = the length of the published motif. Plain BH and the old
+automatic cutoff are scored on the same tables for comparison.
 
 Truth is the set of k-mers matching the published motif in experiments.csv (e.g. NGG, TTTV, TTCAC). Metrics per run:
   auc          threshold-free: probability that a motif k-mer has a higher z-score than a non-motif k-mer (1.0 = all motif
                k-mers rank above all others, 0.5 = chance). Does not depend on any cutoff.
   top_n_recall share of the motif's k-mers among the n highest z-scores, n = number of motif k-mers (also cutoff-free)
-  recall_bh / precision_bh   the same, for the k-mers with Benjamini-Hochberg q <= 0.05 and z > 0
+  recall_default / precision_default   the same, for TAMIPAMI's default selection (primary): depleted by more than 0.10 at
+               BH q <= 0.05 among k-mers above the 50-read detection limit
+  recall_bh / precision_bh   for comparison, the k-mers with Benjamini-Hochberg q <= 0.05 and z > 0
   recall_auto / precision_auto / jaccard_vs_full   the k-mers chosen by the automatic cutoff, and their overlap with the
-               automatic selection at full depth. The automatic cutoff is a two-group split of the z-scores, not a significance
+               automatic selection at full depth (jaccard_default_vs_full is the same overlap for the default selection). The automatic cutoff is a two-group split of the z-scores, not a significance
                test, so these are noisy and are reported for completeness (see README).
 Depths are set as target experimental reads per k-mer (reads / 4^k, k = motif length), the same list for every enzyme; targets above
 an experiment's own full depth are skipped, and the unthinned run is always kept as the reference.
 
-Usage (bbmerge.sh on PATH, e.g. the conda environment from conda-requirements.txt):
+Usage (bbmerge.sh on PATH, e.g. the conda environment from environment.yml):
     python downsampling/run_downsampling.py [--fastq-dir data/fastq] [--reps 50] [--jobs 4]
 Outputs in downsampling/results/: counts_5mer.json (cache), downsampling_runs.csv, downsampling_summary.csv,
 downsampling.png (if matplotlib is present), SUMMARY.md. Seeds are fixed, so reruns are identical.
@@ -39,6 +42,9 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]  # this repository
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from provenance import record  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
 SEED = 20260119
@@ -73,12 +79,18 @@ def motif_kmers(motif):
 
 
 def full_counts(fastq_dir, cache):
-    """Full-depth 5-mer counts for each experiment's control and experimental library (cached)."""
+    """Full-depth 5-mer counts for each experiment's control and experimental library (cached). The cache is used only if it
+    covers the same experiments and FASTQ files as experiments.csv; otherwise everything is recounted."""
+    meta = pd.read_csv(REPO / "data/metadata/experiments.csv", encoding="utf-8-sig")
+    expected = {str(r.Experiment): [r.cont1, r.cont2, r.exp1, r.exp2]
+                for r in meta.itertuples(index=False) if r.cont1 not in EXCLUDED_CONTROLS}
     if cache.exists():
-        return json.loads(cache.read_text())
+        res = json.loads(cache.read_text())
+        if {k: v.get("files") for k, v in res.items()} == expected:
+            return res
+        print(f"{cache.name} does not match experiments.csv: recounting", flush=True)
     from tamipami.config import config
     from tamipami.fastq import process
-    meta = pd.read_csv(REPO / "data/metadata/experiments.csv", encoding="utf-8-sig")
     res, memo = {}, {}  # memo: several experiments share a control, so merge and count each FASTQ pair once
     for r in meta.itertuples(index=False):
         if r.cont1 in EXCLUDED_CONTROLS:
@@ -86,7 +98,8 @@ def full_counts(fastq_dir, cache):
             continue
         lib = r[3]  # "Control Library"
         sp = config["spacer_dict"][lib]
-        entry = {"enzyme": r.Enzyme, "motif": r.PAM_TAM, "orientation": sp["orientation"], "library": lib}
+        entry = {"enzyme": r.Enzyme, "motif": r.PAM_TAM, "orientation": sp["orientation"], "library": lib,
+                 "files": [r.cont1, r.cont2, r.exp1, r.exp2]}
         for role, f1, f2 in (("control", r.cont1, r.cont2), ("experiment", r.exp1, r.exp2)):
             if (f1, f2) not in memo:
                 memo[(f1, f2)] = process(str(fastq_dir / f1), str(fastq_dir / f2), 5, sp["spacer"], sp["orientation"])
@@ -100,18 +113,19 @@ def full_counts(fastq_dir, cache):
     return res
 
 
-def set_metrics(names, z, bh, truth):
-    """Cutoff-free and BH metrics of one ranked k-mer table against a truth set."""
+def set_metrics(names, z, bh, chosen, truth):
+    """Cutoff-free, default-selection and plain-BH metrics of one ranked k-mer table against a truth set."""
     is_truth = np.isin(names, list(truth))
     n1, n0 = int(is_truth.sum()), int((~is_truth).sum())
     ranks = pd.Series(z).rank().to_numpy()
     auc = (ranks[is_truth].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
     top = set(names[np.argsort(-z, kind="stable")[:n1]])
-    return dict(auc=auc, top_n_recall=len(top & truth) / len(truth), recall_bh=len(bh & truth) / len(truth),
+    return dict(auc=auc, top_n_recall=len(top & truth) / len(truth), recall_default=len(chosen & truth) / len(truth),
+                precision_default=len(chosen & truth) / len(chosen) if chosen else np.nan, recall_bh=len(bh & truth) / len(truth),
                 precision_bh=len(bh & truth) / len(bh) if bh else np.nan)
 
 
-def score(table, orientation_unused, truth, cutoff, canon=None):
+def score(table, chosen_mask, truth, cutoff, canon=None):
     """Metrics for one TAMIPAMI table (columns kmers, zscore, is_statistically_cut) against the motif k-mers."""
     z = table["zscore"].to_numpy(float)
     names = table["kmers"].to_numpy()
@@ -122,6 +136,7 @@ def score(table, orientation_unused, truth, cutoff, canon=None):
     top = set(names[np.argsort(-z, kind="stable")[:n1]])
     bh = set(names[table["is_statistically_cut"].to_numpy().astype(bool)])
     sel = set(names[z >= cutoff])
+    chosen = set(names[np.asarray(chosen_mask, bool)])
     order = np.argsort(-z, kind="stable")
     hit = is_truth[order]
     tpr_c, fpr_c = np.cumsum(hit) / n1, np.cumsum(~hit) / n0
@@ -131,10 +146,12 @@ def score(table, orientation_unused, truth, cutoff, canon=None):
     pr = lambda sset: (len(sset & truth) / len(truth), len(sset & truth) / len(sset) if sset else np.nan)
     rec_a, prec_a = pr(sel)
     rec_b, prec_b = pr(bh)
+    rec_d, prec_d = pr(chosen)
     extra = {}
     if canon is not None and canon != truth:  # also score the published motif alone
-        extra = {k + "_canon": v for k, v in set_metrics(names, z, bh, canon).items()}
-    return dict(auc=auc, top_n_recall=len(top & truth) / len(truth), n_bh=len(bh), recall_bh=rec_b, precision_bh=prec_b, **extra,
+        extra = {k + "_canon": v for k, v in set_metrics(names, z, bh, chosen, canon).items()}
+    return dict(auc=auc, top_n_recall=len(top & truth) / len(truth), n_default=len(chosen), recall_default=rec_d,
+                precision_default=prec_d, selected_default="|".join(sorted(chosen)), n_bh=len(bh), recall_bh=rec_b, precision_bh=prec_b, **extra,
                 n_selected=len(sel), recall_auto=rec_a, precision_auto=prec_a, auto_cutoff=float(cutoff),
                 roc_tpr=json.dumps(np.round(roc, 4).tolist()), pr_precision=json.dumps(np.round(pr_curve, 4).tolist()),
                 selected="|".join(sorted(sel)))
@@ -144,7 +161,7 @@ def analyze(ctl, exp, orientation, k, truth, canon=None):
     from tamipami.pam import MAX_SELECTED_FRACTION, pamSeqExp
     obj = pamSeqExp(ctl=ctl, exp=exp, position=orientation)
     cut = obj.limit_cutoff(k, obj.find_breakpoint(k), MAX_SELECTED_FRACTION)
-    return score(obj.multikmerdict[k], orientation, truth, cut, canon)
+    return score(obj.multikmerdict[k], obj.selected_mask(k), truth, cut, canon)
 
 
 def one_run(args):
@@ -161,7 +178,10 @@ def one_run(args):
     k = len(entry["motif"])
     motifs = TRUTH_MOTIFS.get(entry["enzyme"], [entry["motif"]])
     truth = set().union(*(motif_kmers(m) for m in motifs))
-    row = {"experiment": key, "enzyme": DISPLAY_NAMES.get(entry["enzyme"], entry["enzyme"]), "motif": "+".join(motifs), "published_motif": entry["motif"], "k": k, "fraction": frac, "target_reads_per_kmer": target, "rep": rep,
+    enzyme = DISPLAY_NAMES.get(entry["enzyme"], entry["enzyme"])
+    if enzyme == "SpCas9":  # two SpCas9 experiments, which must stay separate in tables and plots
+        enzyme = f"SpCas9 (exp {key})"
+    row = {"experiment": key, "enzyme": enzyme, "motif": "+".join(motifs), "published_motif": entry["motif"], "k": k, "fraction": frac, "target_reads_per_kmer": target, "rep": rep,
            "control_reads": int(ctl.sum()), "experiment_reads": int(exp.sum()),
            "reads_per_kmer": float(exp.sum()) / 4 ** k, "error": ""}
     try:
@@ -171,20 +191,23 @@ def one_run(args):
     return row
 
 
-METRICS = ["auc", "top_n_recall", "recall_bh", "precision_bh", "recall_auto", "precision_auto", "jaccard_vs_full"]
+METRICS = ["auc", "top_n_recall", "recall_default", "precision_default", "recall_bh", "precision_bh", "recall_auto",
+           "precision_auto", "jaccard_vs_full", "jaccard_default_vs_full"]
 
 
 def summarize(runs):
-    full = runs[runs.fraction == 1.0].set_index("experiment")["selected"].to_dict()
-    jac = []
-    for r in runs.itertuples():
-        a = set(str(r.selected).split("|")) - {"", "nan"}
-        b = set(str(full.get(r.experiment, "")).split("|")) - {"", "nan"}
-        jac.append(len(a & b) / len(a | b) if (a | b) else np.nan)
-    runs["jaccard_vs_full"] = jac
+    for column, out_name in (("selected", "jaccard_vs_full"), ("selected_default", "jaccard_default_vs_full")):
+        full = runs[runs.fraction == 1.0].set_index("experiment")[column].to_dict()
+        jac = []
+        for key, value in zip(runs.experiment, runs[column]):
+            a = set(str(value).split("|")) - {"", "nan"}
+            b = set(str(full.get(key, "")).split("|")) - {"", "nan"}
+            jac.append(len(a & b) / len(a | b) if (a | b) else np.nan)
+        runs[out_name] = jac
     g = runs[runs.error.fillna("") == ""].groupby(["experiment", "enzyme", "motif", "k", "fraction"], sort=False)
     parts = [g.agg(target_reads_per_kmer=("target_reads_per_kmer", "first"), reps=("rep", "count"), experiment_reads=("experiment_reads", "mean"), reads_per_kmer=("reads_per_kmer", "mean"),
-                   n_bh_mean=("n_bh", "mean"), n_selected_mean=("n_selected", "mean"))]
+                   n_default_mean=("n_default", "mean"), n_bh_mean=("n_bh", "mean"),
+                   n_selected_mean=("n_selected", "mean"))]
     for m in METRICS + [c for c in runs.columns if c.endswith("_canon")]:
         parts.append(g[m].agg(**{m + "_mean": "mean", m + "_lo": lambda x: np.nanpercentile(x, 2.5),
                                  m + "_hi": lambda x: np.nanpercentile(x, 97.5)}))
@@ -195,18 +218,21 @@ def summarize(runs):
 
 
 def make_plot(s, path):
-    """Main figure: one small panel per enzyme with AUC and BH recall against depth (mean, 2.5-97.5% band)."""
+    """Main figure: one small panel per enzyme with AUC, default-selection recall and (comparison) plain-BH recall
+    against depth (mean, 2.5-97.5% band)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     groups = list(s.groupby(["enzyme", "motif"], sort=False))
-    fig, axes = plt.subplots(2, 3, figsize=(12, 6.5), sharey=True)
+    nrow = -(-len(groups) // 4)
+    fig, axes = plt.subplots(nrow, 4, figsize=(16, 3.3 * nrow), sharey=True, squeeze=False)
     for ax, ((e, m), g) in zip(axes.ravel(), groups):
         x = g.reads_per_kmer.to_numpy(float)
-        for c, lab, col in (("auc", "AUC (z-score ranking)", "#1b6ca8"), ("recall_bh", "Recall, BH-significant", "#d95f02")):
+        for c, lab, col in (("auc", "AUC (z-score ranking)", "#1b6ca8"), ("recall_default", "Recall, default selection", "#d95f02"),
+                            ("recall_bh", "Recall, plain BH (comparison)", "#7570b3")):
             ax.plot(x, g[c + "_mean"], marker="o", ms=3, lw=1.3, color=col, label=lab)
             ax.fill_between(x, g[c + "_lo"], g[c + "_hi"], color=col, alpha=0.2, lw=0)
-        for c, col in (("auc_canon", "#1b6ca8"), ("recall_bh_canon", "#d95f02")):  # published motif alone, where it differs
+        for c, col in (("auc_canon", "#1b6ca8"), ("recall_default_canon", "#d95f02")):  # published motif alone, where it differs
             if c + "_mean" in g and g[c + "_mean"].notna().any():
                 ax.plot(x, g[c + "_mean"], lw=1, ls="--", color=col, label="published motif only: " + c.replace("_canon", "").replace("_", " "))
         ax.set_xscale("log")
@@ -220,6 +246,8 @@ def make_plot(s, path):
         ax.set_xlabel("experimental reads per k-mer", fontsize=8)
     for ax in axes[:, 0]:
         ax.set_ylabel("score")
+    for ax in axes.ravel()[len(groups):]:
+        ax.axis("off")
     axes[0, 0].legend(fontsize=7, loc="lower right")
     fig.suptitle("Recovery of the published PAM/TAM as reads are thinned (mean and 2.5-97.5% range)", fontsize=10)
     fig.tight_layout()
@@ -270,7 +298,7 @@ def make_curve_plot(runs, path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fastq-dir", type=Path, default=REPO / "data/fastq")
-    ap.add_argument("--reps", type=int, default=20, help="thinning replicates per experiment and depth (fraction 1.0 runs once)")
+    ap.add_argument("--reps", type=int, default=50, help="thinning replicates per experiment and depth (fraction 1.0 runs once)")
     ap.add_argument("--min-reads-per-kmer", type=float, default=10,
                     help="skip depths below this many experimental reads per k-mer (default 10; the earlier run showed the "
                          "BH null estimate fails below about 6)")
@@ -303,14 +331,19 @@ def main():
         print(f"WARNING: {fails} runs failed; see the error column", flush=True)
     f = lambda r, m: f"{getattr(r, m + '_mean'):.2f} ({getattr(r, m + '_lo'):.2f}-{getattr(r, m + '_hi'):.2f})"
     lines = ["# Downsampling results (generated by run_downsampling.py)\n",
-             "Mean (2.5-97.5% range over thinning replicates). AUC and top-n recall do not depend on any cutoff; BH = Benjamini-Hochberg q <= 0.05.\n",
-             "| Enzyme | motif | target reads per k-mer | fraction | experimental reads | reads per k-mer | AUC | top-n recall | BH recall | BH precision | BH hits |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "Mean (2.5-97.5% range over thinning replicates). AUC and top-n recall do not depend on any cutoff. Default = TAMIPAMI's "
+             "default selection (depleted by more than 0.10 at BH q <= 0.05, 50-read detection limit); BH = plain Benjamini-Hochberg "
+             "q <= 0.05, for comparison. nan precision = nothing was called in any replicate.\n",
+             "| Enzyme | motif | target reads per k-mer | fraction | experimental reads | reads per k-mer | AUC | top-n recall | "
+             "default recall | default precision | default calls | BH recall | BH precision | BH calls |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in s.itertuples():
         tgt = "full" if r.fraction == 1.0 else int(r.target_reads_per_kmer)
         lines.append(f"| {r.enzyme} | {r.motif} | {tgt} | {r.fraction:.3g} | {r.experiment_reads:,.0f} | {r.reads_per_kmer:,.0f} | "
-                     f"{f(r, 'auc')} | {f(r, 'top_n_recall')} | {f(r, 'recall_bh')} | {f(r, 'precision_bh')} | {r.n_bh_mean:.1f} |")
+                     f"{f(r, 'auc')} | {f(r, 'top_n_recall')} | {f(r, 'recall_default')} | {f(r, 'precision_default')} | "
+                     f"{r.n_default_mean:.1f} | {f(r, 'recall_bh')} | {f(r, 'precision_bh')} | {r.n_bh_mean:.1f} |")
     (OUT / "SUMMARY.md").write_text("\n".join(lines) + "\n")
+    record(OUT, __file__)
     try:
         make_plot(s, OUT / "downsampling.png")
         make_curve_plot(runs, OUT / "downsampling_curves.png")

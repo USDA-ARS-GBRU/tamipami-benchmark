@@ -4,8 +4,9 @@ Histograms of the null (control vs control) z-score populations with TAMIPAMI's 
 
 Uses the cached 5-mer counts of the lab control libraries (results/lab_control_5mer.json, written by run_null_control.py),
 so no FASTQ processing or bbmerge is needed. One panel per directed control pair (k = 5), plus one simulated null at the
-AmaTnpB depth. Vertical lines: automatic cutoff (find_breakpoint, at most 50% selected) and the smallest z with BH q <= 0.05
-and z > 0 (absent when there are no BH hits). Where the null is truly null, the BH line is absent and the automatic cutoff
+AmaTnpB depth. Colors: k-mers in TAMIPAMI's default selection, those called by plain BH only, and the rest. Vertical lines:
+automatic cutoff (find_breakpoint, at most 50% selected) and the smallest z of the default selection and of plain BH (absent
+when empty). Where the null is truly null, those two lines are absent and the automatic cutoff
 still falls inside the noise: the automatic cutoff always splits the z-scores and is not a significance test.
 
 Outputs: results/null_zscore_histograms.png, results/null_zscore_histogram_summary.csv
@@ -24,6 +25,8 @@ import matplotlib.pyplot as plt
 
 REPO = Path(__file__).resolve().parents[1]  # this repository
 from tamipami.pam import pamSeqExp  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from provenance import record  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
 K = 5
@@ -52,16 +55,20 @@ for ax, (label, ctl, exp, pos) in zip(axes.ravel(), panels):
     z = t["zscore"].to_numpy()
     bh = t["is_statistically_cut"].to_numpy().astype(bool)
     auto = float(obj.limit_cutoff(K, obj.find_breakpoint(K), 0.5))
-    ax.hist(z[~bh], bins=40, range=(min(z.min(), -4), max(z.max(), 6)), color="#9aa5b1", label=f"not significant (n={int((~bh).sum())})")
-    if bh.any():
-        ax.hist(z[bh], bins=40, range=(min(z.min(), -4), max(z.max(), 6)), color="#d1495b", label=f"BH q<=0.05 (n={int(bh.sum())})")
-        ax.axvline(z[bh].min(), color="#1b7837", ls=":", lw=1.5, label=f"BH cutoff z={z[bh].min():.1f}")
+    chosen = np.asarray(obj.selected_mask(K), bool)
+    span = (min(z.min(), -4), max(z.max(), 6))
+    for mask, color, name, ls in ((~bh & ~chosen, "#9aa5b1", "not called", None), (bh & ~chosen, "#7570b3", "plain BH only", "-."),
+                                  (chosen, "#d1495b", "selected (default)", ":")):
+        if mask.any():
+            ax.hist(z[mask], bins=40, range=span, color=color, label=f"{name} (n={int(mask.sum())})")
+            if ls:
+                ax.axvline(z[mask].min(), color=color, ls=ls, lw=1.5, label=f"{name}: smallest z={z[mask].min():.1f}")
     ax.axvline(auto, color="k", ls="--", lw=1.2, label=f"auto cutoff z={auto:.1f} ({int((z >= auto).sum())} selected)")
     ax.set_title(label, fontsize=8)
     ax.legend(fontsize=6.5)
     ax.set_xlabel("z-score (5-mers)")
     ax.set_ylabel("number of 5-mers")
-    rows.append({"run": label, "n_5mers": len(z), "n_bh_hits": int(bh.sum()), "max_z": float(z.max()),
+    rows.append({"run": label, "n_5mers": len(z), "n_selected": int(chosen.sum()), "n_bh_hits": int(bh.sum()), "max_z": float(z.max()),
                  "auto_cutoff": auto, "n_auto_selected": int((z >= auto).sum())})
 for ax in axes.ravel()[len(panels):]:
     ax.axis("off")
@@ -69,4 +76,5 @@ fig.suptitle("Null populations (no cleavage): z-score distributions with TAMIPAM
 fig.tight_layout()
 fig.savefig(OUT / "null_zscore_histograms.png", dpi=150)
 pd.DataFrame(rows).to_csv(OUT / "null_zscore_histogram_summary.csv", index=False)
+record(OUT, __file__)
 print(pd.DataFrame(rows).round(2).to_string(index=False))

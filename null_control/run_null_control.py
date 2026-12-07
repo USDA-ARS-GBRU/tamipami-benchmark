@@ -1,8 +1,10 @@
 #!/usr/bin/env python
 """
-Null controls: false-positive rate of TAMIPAMI's Benjamini-Hochberg (BH) significance call when nothing is cleaved.
+Null controls: false-positive rate of TAMIPAMI's calls when nothing is cleaved.
 
-A false positive is a k-mer with BH q <= 0.05 and z > 0 in a comparison where no cleavage occurred.
+A false positive is a k-mer called in a comparison where no cleavage occurred. The primary call is TAMIPAMI's default
+selection (pamSeqExp.selected_mask: depleted by more than 0.10 at BH q <= 0.05 among k-mers above the 50-read detection
+limit). Plain BH (q <= 0.05 and z > 0, no depletion floor or detection limit) is reported for comparison.
 
 A. Real null. The lab's independent uncut control libraries are sequenced runs of the same library: RTW554 (SpCas9, 3prime;
    2 controls) and RTW574 (5prime, Cas12/TnpB; 3 controls, one at about the depth of the AmaTnpB experiment). One control is
@@ -11,11 +13,11 @@ A. Real null. The lab's independent uncut control libraries are sequenced runs o
 B. Simulated null. Control and experiment are drawn independently (multinomial) from the SAME composition, the pooled lab RTW574
    control composition (5-mers), at chosen depths. This is a global null with counting noise only, repeated many times.
 
-Per run and k it reports the number of k-mers called statistically depleted, the false-positive rate (count / k-mers), the largest
+Per run and k it reports the number of k-mers called under both rules, the false-positive rate (count / k-mers), the largest
 z-score and, for transparency, how many k-mers TAMIPAMI's AUTOMATIC cutoff would select. The automatic cutoff splits the z-scores
-into two groups by construction and is not a significance test; the BH call is.
+into two groups by construction and is not a significance test.
 
-Usage (bbmerge.sh must be on PATH, e.g. the conda environment from conda-requirements.txt):
+Usage (bbmerge.sh must be on PATH, e.g. the conda environment from environment.yml):
     python null_control/run_null_control.py [--fastq-dir data/fastq] [--reps 500]
 Outputs: null_control/results/*.csv, lab_control_5mer.json (cached 5-mer counts of the controls)
 """
@@ -33,6 +35,8 @@ REPO = Path(__file__).resolve().parents[1]  # this repository
 from tamipami.config import config  # noqa: E402
 from tamipami.fastq import process  # noqa: E402
 from tamipami.pam import pamSeqExp  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from provenance import record  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
 SEED = 20260111  # fixed, so reruns are identical
@@ -82,9 +86,11 @@ def evaluate(ctl, exp, label, extra, position):
         t = obj.multikmerdict[k]
         z = t["zscore"].to_numpy()
         cut = t["is_statistically_cut"].to_numpy().astype(bool)
+        chosen = np.asarray(obj.selected_mask(k), bool)
         auto = obj.limit_cutoff(k, obj.find_breakpoint(k), 0.5)
-        rows.append({**extra, "run": label, "k": k, "n_kmers": len(t), "n_bh_hits": int(cut.sum()),
-                     "false_positive_rate": cut.sum() / len(t), "max_z": float(z.max()),
+        rows.append({**extra, "run": label, "k": k, "n_kmers": len(t), "n_selected": int(chosen.sum()),
+                     "false_positive_rate": chosen.sum() / len(t), "n_bh_hits": int(cut.sum()),
+                     "bh_false_positive_rate": cut.sum() / len(t), "max_z": float(z.max()),
                      "min_bh_q": float(t["p_adjust_BH"].min()), "n_auto_selected": int((z >= auto).sum()),
                      "auto_cutoff": float(auto)})
     return rows
@@ -115,7 +121,7 @@ def main():
     real = pd.DataFrame(rows)
     real.to_csv(OUT / "null_real_lab_controls.csv", index=False)
     pd.DataFrame(excluded).to_csv(OUT / "null_excluded_pairs.csv", index=False)
-    print(real[["run", "k", "n_kmers", "control_reads", "experiment_reads", "n_bh_hits", "max_z", "n_auto_selected"]].to_string(index=False))
+    print(real[["run", "k", "n_kmers", "control_reads", "experiment_reads", "n_selected", "n_bh_hits", "max_z", "n_auto_selected"]].to_string(index=False))
 
     # ---- B. simulated null, composition of the lab RTW574 control library ------------------------------
     names5 = kmers(5)
@@ -137,9 +143,12 @@ def main():
     sim.to_csv(OUT / "null_simulated_runs.csv", index=False)
     g = sim.groupby(["scenario", "k"], sort=False).agg(
         replicates=("run", "count"), n_kmers=("n_kmers", "first"),
-        mean_false_positives=("n_bh_hits", "mean"), max_false_positives=("n_bh_hits", "max"),
-        frac_replicates_with_any=("n_bh_hits", lambda x: (x > 0).mean()),
+        mean_false_positives=("n_selected", "mean"), max_false_positives=("n_selected", "max"),
+        frac_replicates_with_any=("n_selected", lambda x: (x > 0).mean()),
         mean_false_positive_rate=("false_positive_rate", "mean"),
+        bh_mean_false_positives=("n_bh_hits", "mean"), bh_max_false_positives=("n_bh_hits", "max"),
+        bh_frac_replicates_with_any=("n_bh_hits", lambda x: (x > 0).mean()),
+        bh_mean_false_positive_rate=("bh_false_positive_rate", "mean"),
         mean_n_auto_selected=("n_auto_selected", "mean")).reset_index()
     g.to_csv(OUT / "null_simulated_summary.csv", index=False)
     print(g.round(4).to_string(index=False))
@@ -147,27 +156,31 @@ def main():
 
 
 def write_summary(real, sim):
-    f = lambda r, k, c: r.loc[k, c]
     lines = ["# Null control results (generated by run_null_control.py)\n",
              "## Real null: independent lab control libraries, one as control and one as the cut library\n",
-             "Hits = k-mers with BH q <= 0.05 and z > 0. Auto = k-mers the automatic cutoff would select (not a significance test).",
+             "Selected = TAMIPAMI's default selection (depleted by more than 0.10 at BH q <= 0.05, 50-read detection limit). "
+             "Plain BH = BH q <= 0.05 and z > 0. Auto = k-mers the automatic cutoff would select (not a significance test).",
              "RTW554 control 2 is excluded (partly digested; see README), leaving RTW554 with one control and no usable pair.\n",
-             "| Control (as control) vs. control (as cut) | reads | k=5 hits (max z) | k=4 hits (max z) | k=3 hits (max z) | auto-selected k=5 / 4 / 3 |",
+             "| Control (as control) vs. control (as cut) | reads | selected k=5 / 4 / 3 | plain BH k=5 / 4 / 3 | largest z k=5 / 4 / 3 | auto-selected k=5 / 4 / 3 |",
              "|---|---|---|---|---|---|"]
     for run, g in real.groupby("run", sort=False):
         g = g.set_index("k")
-        lines.append(f"| {run} | {int(g.loc[5].control_reads):,} / {int(g.loc[5].experiment_reads):,} | " + " | ".join(
-            f"{int(g.loc[k].n_bh_hits)} ({g.loc[k].max_z:.1f})" for k in (5, 4, 3)) + " | "
-            + " / ".join(str(int(g.loc[k].n_auto_selected)) for k in (5, 4, 3)) + " |")
-    nd = real.groupby("run").n_bh_hits.sum()
-    lines += [f"\nDirected pairs: {len(nd)}; pairs with at least one hit at any k: {int((nd > 0).sum())}.\n",
+        j = lambda col, fmt: " / ".join(fmt.format(g.loc[k, col]) for k in (5, 4, 3))
+        lines.append(f"| {run} | {int(g.loc[5].control_reads):,} / {int(g.loc[5].experiment_reads):,} | {j('n_selected', '{:.0f}')} | "
+                     f"{j('n_bh_hits', '{:.0f}')} | {j('max_z', '{:.1f}')} | {j('n_auto_selected', '{:.0f}')} |")
+    sel, bh = real.groupby("run").n_selected.sum(), real.groupby("run").n_bh_hits.sum()
+    lines += [f"\nDirected pairs: {len(sel)}; pairs with at least one call at any k: default selection {int((sel > 0).sum())}, "
+              f"plain BH {int((bh > 0).sum())}.\n",
               "## Simulated null: independent draws from the lab RTW574 control composition (counting noise only)\n",
-              "| Scenario | k | k-mers | replicates | mean false positives | max | fraction of replicates with any | mean FPR |",
-              "|---|---|---|---|---|---|---|---|"]
+              "| Scenario | k | k-mers | replicates | selected: mean false positives | max | fraction of replicates with any | "
+              "plain BH: mean false positives | max | fraction of replicates with any |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
     for r in sim.itertuples():
-        lines.append(f"| {r.scenario} | {r.k} | {r.n_kmers} | {r.replicates} | {r.mean_false_positives:.3f} | "
-                     f"{r.max_false_positives} | {r.frac_replicates_with_any:.3f} | {r.mean_false_positive_rate:.5f} |")
+        lines.append(f"| {r.scenario} | {r.k} | {r.n_kmers} | {r.replicates} | {r.mean_false_positives:.3f} | {r.max_false_positives} | "
+                     f"{r.frac_replicates_with_any:.3f} | {r.bh_mean_false_positives:.3f} | {r.bh_max_false_positives} | "
+                     f"{r.bh_frac_replicates_with_any:.3f} |")
     (OUT / "SUMMARY.md").write_text("\n".join(lines) + "\n")
+    record(OUT, __file__)
 
 
 if __name__ == "__main__":

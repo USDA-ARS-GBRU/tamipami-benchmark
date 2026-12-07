@@ -8,14 +8,15 @@ _001 and _002. This script counts the experiments (bbmerge, 5-mers, same as TAMI
 experiment/control pairing:
   * the fraction of reads whose PAM k-mer is NGG in each library,
   * NGG depletion = experiment fraction / control fraction (1 = no cutting; smaller = more cutting),
-  * TAMIPAMI's selection at k = 3 (automatic cutoff and BH hits) and the NGG k-mers it recovers (GGG, TGG, AGG, CGG).
+  * TAMIPAMI's calls at k = 3 (default selection; plain BH and the automatic cutoff for comparison) and whether they
+    include the NGG k-mers (GGG, TGG, AGG, CGG).
 If the experiment/control assignments are not known, all four pairings are shown.
 
 The tested k-mer set is NGG as the 3-mer 'xGG' read in the 3prime orientation (PAM follows the target): the 5-mer's first
 three bases are the PAM-proximal ones, so 5-mers beginning with NGG are the NGG PAM set (as in the paper's SpCas9 logo).
 
 Usage: python null_control/spcas9_replicates.py   (bbmerge.sh on PATH)
-Outputs: results/spcas9_replicates.csv, results/spcas9_experiment_5mer.json (cache), results/SPCAS9_REPLICATES.md
+Outputs: results/spcas9_replicates.csv, results/spcas9_experiment_5mer.json (cache)
 """
 import json
 import sys
@@ -28,6 +29,8 @@ REPO = Path(__file__).resolve().parents[1]  # this repository
 from tamipami.config import config  # noqa: E402
 from tamipami.fastq import process  # noqa: E402
 from tamipami.pam import pamSeqExp  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from provenance import record  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
 FQ = REPO / "data/fastq"
@@ -58,13 +61,17 @@ for e in ("experiment 1", "experiment 2"):
         auto = float(obj.limit_cutoff(3, obj.find_breakpoint(3), 0.5))
         bh = t3.index[t3["is_statistically_cut"].astype(bool)]
         ngg_z = t3.loc[list(NGG), "zscore"]
+        sel = obj.multikmerdict[3].kmers[np.asarray(obj.selected_mask(3), bool)].tolist()
         rows.append({"experiment": e, "control": c, "ngg_frac_control": frac(libs[c]), "ngg_frac_experiment": frac(libs[e]),
-                     "ngg_depletion_exp_over_ctl": frac(libs[e]) / frac(libs[c]), "k3_bh_hits": len(bh),
+                     "ngg_depletion_exp_over_ctl": frac(libs[e]) / frac(libs[c]), "k3_selected": len(sel),
+                     "ngg_all_selected": all(k in sel for k in NGG), "k3_bh_hits": len(bh),
                      "k3_auto_selected": int((t3["zscore"] >= auto).sum()), "k3_auto_cutoff": auto,
                      "z_AGG": ngg_z["AGG"], "z_CGG": ngg_z["CGG"], "z_GGG": ngg_z["GGG"], "z_TGG": ngg_z["TGG"],
                      "ngg_all_bh": all(k in bh for k in NGG),
+                     "k5_selected": int(np.sum(obj.selected_mask(5))),
                      "k5_bh_hits": int(obj.multikmerdict[5]["is_statistically_cut"].sum())})
 df = pd.DataFrame(rows)
 df.to_csv(OUT / "spcas9_replicates.csv", index=False)
+record(OUT, __file__)
 pd.set_option("display.width", 250)
 print(df.round(3).to_string(index=False))
