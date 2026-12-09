@@ -1,0 +1,2 @@
+# large (about 1,000 simulated replicates); rebuilt exactly by 01_cache_and_check.py
+sim_*.npz

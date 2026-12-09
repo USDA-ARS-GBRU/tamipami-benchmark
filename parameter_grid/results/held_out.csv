@@ -1,0 +1,17 @@
+recall_weighting,held_out,parameters,n_eligible,n_tied_at_best,min_depletion,min_expected,q,train_mean_recall,train_zero_false_calls,own_recall,own_recall_ascas12a_tttv_only,own_empty,htpamda_recall,htpamda_precision,htpamda_empty,zhang_recall,zhang_detected,nosignal_false_calls,nosignal_runs_with_call,nosignal_runs,null_false_calls,null_runs_with_call,null_runs,null_real_false_calls,sim_amatnpb_depth_false_calls,sim_low_depth_false_calls
+per_truth_set,own,chosen,16,1,0.2,50,0.05,0.9053446345234772,True,0.9841269841269842,1.0,0.0,,,,,,,,,,,,,,
+per_truth_set,own,default,16,1,0.1,50,0.05,0.9250991201604877,False,1.0,1.0,0.0,,,,,,,,,,,,,,
+per_truth_set,htpamda,chosen,16,3,0.2,50,0.05,0.9968253968253967,True,,,,0.6108612752631846,0.9871050665411796,0.0,,,,,,,,,,,
+per_truth_set,htpamda,default,16,3,0.1,50,0.05,1.0,False,,,,0.692074160659783,0.9762686368223039,0.0,,,,,,,,,,,
+per_truth_set,zhang,chosen,17,2,0.2,50,0.05,0.7741650228910968,True,,,,,,,1.0,28.0,0.0,0.0,108.0,,,,,,
+per_truth_set,zhang,default,17,2,0.1,50,0.05,0.8267917153711279,False,,,,,,,1.0,28.0,3.0,1.0,108.0,,,,,,
+per_truth_set,null,chosen,26,2,0.2,50,0.05,0.917878190142217,True,,,,,,,,,,,,0.0,0.0,3018.0,0.0,0.0,0.0
+per_truth_set,null,default,26,2,0.1,50,0.05,0.9370151692258646,False,,,,,,,,,,,,2.0,2.0,3018.0,0.0,0.0,2.0
+family_weighted,own,chosen,16,1,0.2,50,0.05,0.8054306376315923,True,0.9841269841269842,1.0,0.0,,,,,,,,,,,,,,
+family_weighted,own,default,16,1,0.1,50,0.05,0.8460370803298916,False,1.0,1.0,0.0,,,,,,,,,,,,,,
+family_weighted,htpamda,chosen,16,3,0.2,50,0.05,0.9920634920634921,True,,,,0.6108612752631846,0.9871050665411796,0.0,,,,,,,,,,,
+family_weighted,htpamda,default,16,3,0.1,50,0.05,1.0,False,,,,0.692074160659783,0.9762686368223039,0.0,,,,,,,,,,,
+family_weighted,zhang,chosen,17,2,0.2,50,0.05,0.7974941296950844,True,,,,,,,1.0,28.0,0.0,0.0,108.0,,,,,,
+family_weighted,zhang,default,17,2,0.1,50,0.05,0.8460370803298916,False,,,,,,,1.0,28.0,3.0,1.0,108.0,,,,,,
+family_weighted,null,chosen,26,2,0.2,50,0.05,0.8649960864633895,True,,,,,,,,,,,,0.0,0.0,3018.0,0.0,0.0,0.0
+family_weighted,null,default,26,2,0.1,50,0.05,0.897358053553261,False,,,,,,,,,,,,2.0,2.0,3018.0,0.0,0.0,2.0

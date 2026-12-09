@@ -1,0 +1,129 @@
+Parameter grid and leave-one-family-out analysis (Supplementary Table S7)
+
+The default parameters were chosen during development on these datasets. This is a robustness and sensitivity
+analysis, not an independent test.
+
+tamipami 0.5.0 (installed package), commit 080ce74d6724b8079b8190b13e44d0a070567032
+tamipami-benchmark HEAD cf48cf6c71a89e853b5fd4d4ec6ce0e6bfb70f55 plus uncommitted changes (including these scripts)
+
+Grid: 75 points; min_depletion (0.0, 0.05, 0.1, 0.2, 0.3), min_expected (10, 25, 50, 100, 200), q (0.01, 0.05, 0.1); 50% cap kept.
+
+== Defaults (0.10, 50, 0.05) ==
+Zhang published TAM called: 28/28
+HT-PAMDA mean precision 0.976 (lowest dataset 0.914), recall 0.692
+Own enzymes mean recall 1.000
+No-signal: 3 calls in 1/108 run-by-k tests
+Null controls: 2 calls in 2/3018 tests (real pairs 0, simulated AmaTnpB depth 0, simulated low depth 2)
+Zero false calls in all null and no-signal data: NO
+
+== Grid points (of 75) matching the defaults ==
+Zhang 28/28: 48
+HT-PAMDA mean precision >= 0.9: 75
+Zero calls in null controls: 17
+All three (Zhang 28/28, precision >= 0.9, zero null-control calls): 4
+Zhang 28/28, precision >= 0.9, null-control calls <= default (2): 10
+As the previous line, and no-signal calls <= default (3): 10
+Zhang 28/28, precision >= 0.9, zero null AND zero no-signal calls: 3
+Grid points with zero null and no-signal calls, any recall: 16
+
+== Range over the whole grid ==
+mean_recall: 0.8056 to 0.9615 (default 0.937)
+own_recall: 0.8413 to 1 (default 1)
+htpamda_recall: 0.5065 to 0.8119 (default 0.6921)
+htpamda_precision: 0.9024 to 0.9918 (default 0.9763)
+zhang_recall: 0.8929 to 1 (default 1)
+zhang_detected: 25 to 28 (default 28)
+nosignal_false_calls: 0 to 121 (default 3)
+null_false_calls: 0 to 1013 (default 2)
+
+== min_depletion: others at default ==
+ min_depletion  mean_recall  own_recall  htpamda_recall  htpamda_precision  zhang_detected  nosignal_false_calls  null_false_calls
+         0.000        0.956       1.000           0.787              0.928              28                    29                63
+         0.050        0.946       1.000           0.735              0.971              28                    10                10
+         0.100        0.937       1.000           0.692              0.976              28                     3                 2
+         0.200        0.918       0.984           0.611              0.987              28                     0                 0
+         0.300        0.854       0.841           0.521              0.988              27                     0                 0
+-- min_depletion: mean over all settings of the other two --
+ min_depletion  mean_recall  own_recall  htpamda_recall  htpamda_precision  zhang_detected  nosignal_false_calls  null_false_calls
+         0.000        0.942       0.971           0.783              0.931          27.600                32.200           193.467
+         0.050        0.931       0.971           0.731              0.966          27.600                16.600           103.400
+         0.100        0.922       0.971           0.683              0.976          27.600                 8.467            81.600
+         0.200        0.904       0.961           0.607              0.987          27.600                 2.000            56.133
+         0.300        0.842       0.841           0.520              0.989          26.467                 0.733            40.800
+
+== min_expected: others at default ==
+ min_expected  mean_recall  own_recall  htpamda_recall  htpamda_precision  zhang_detected  nosignal_false_calls  null_false_calls
+           10        0.937       1.000           0.692              0.976              28                    29               391
+           25        0.937       1.000           0.692              0.976              28                    14                12
+           50        0.937       1.000           0.692              0.976              28                     3                 2
+          100        0.937       1.000           0.692              0.976              28                     3                 3
+          200        0.869       0.857           0.692              0.976              26                     0                 1
+-- min_expected: mean over all settings of the other two --
+ min_expected  mean_recall  own_recall  htpamda_recall  htpamda_precision  zhang_detected  nosignal_false_calls  null_false_calls
+           10        0.920       0.966           0.665              0.970          27.733                28.200           392.467
+           25        0.920       0.966           0.665              0.970          27.733                17.000            32.800
+           50        0.920       0.966           0.665              0.970          27.733                 9.533            18.533
+          100        0.920       0.966           0.665              0.970          27.733                 4.867            17.267
+          200        0.861       0.852           0.665              0.970          25.933                 0.400            14.333
+
+== q: others at default ==
+    q  mean_recall  own_recall  htpamda_recall  htpamda_precision  zhang_detected  nosignal_false_calls  null_false_calls
+0.010        0.929       1.000           0.654              0.980              28                     1                 1
+0.050        0.937       1.000           0.692              0.976              28                     3                 2
+0.100        0.939       1.000           0.703              0.973              28                     8                 4
+-- q: mean over all settings of the other two --
+    q  mean_recall  own_recall  htpamda_recall  htpamda_precision  zhang_detected  nosignal_false_calls  null_false_calls
+0.010        0.900       0.942           0.639              0.979          27.240                 2.680            44.880
+0.050        0.910       0.942           0.669              0.970          27.440                11.360            90.680
+0.100        0.914       0.945           0.686              0.960          27.440                21.960           149.680
+
+== Direction in which each parameter fails (others at default) ==
+min_depletion (low: false calls; high: lost recall)
+  0: mean recall 0.956, Zhang 28/28, no-signal calls 29, null calls 63
+  0.1: mean recall 0.937, Zhang 28/28, no-signal calls 3, null calls 2
+  0.3: mean recall 0.854, Zhang 27/28, no-signal calls 0, null calls 0
+min_expected (low: false calls; high: lost recall (no effect on HT-PAMDA))
+  10: mean recall 0.937, Zhang 28/28, no-signal calls 29, null calls 391
+  50: mean recall 0.937, Zhang 28/28, no-signal calls 3, null calls 2
+  200: mean recall 0.869, Zhang 26/28, no-signal calls 0, null calls 1
+q (low: slightly lower recall; high: more false calls (smallest effect of the three))
+  0.01: mean recall 0.929, Zhang 28/28, no-signal calls 1, null calls 1
+  0.05: mean recall 0.937, Zhang 28/28, no-signal calls 3, null calls 2
+  0.1: mean recall 0.939, Zhang 28/28, no-signal calls 8, null calls 4
+
+== Leave one family out ==
+Rule (fixed before the grid was run): zero false calls in the null / no-signal data of the other three families,
+then highest mean recall over their truth sets; ties to the smallest L1 distance from the defaults on rank-scaled
+parameters, then the more conservative point. family_weighted averages the family means instead (sensitivity).
+
+[per_truth_set] held out: own (eligible points 16, tied at best 1)
+  chosen: min_depletion=0.2, min_expected=50, q=0.05, train_mean_recall=0.9053, train_zero_false_calls=True, own_recall=0.9841, own_recall_ascas12a_tttv_only=1, own_empty=0
+  default: min_depletion=0.1, min_expected=50, q=0.05, train_mean_recall=0.9251, train_zero_false_calls=False, own_recall=1, own_recall_ascas12a_tttv_only=1, own_empty=0
+
+[per_truth_set] held out: htpamda (eligible points 16, tied at best 3)
+  chosen: min_depletion=0.2, min_expected=50, q=0.05, train_mean_recall=0.9968, train_zero_false_calls=True, htpamda_recall=0.6109, htpamda_precision=0.9871, htpamda_empty=0
+  default: min_depletion=0.1, min_expected=50, q=0.05, train_mean_recall=1, train_zero_false_calls=False, htpamda_recall=0.6921, htpamda_precision=0.9763, htpamda_empty=0
+
+[per_truth_set] held out: zhang (eligible points 17, tied at best 2)
+  chosen: min_depletion=0.2, min_expected=50, q=0.05, train_mean_recall=0.7742, train_zero_false_calls=True, zhang_recall=1, zhang_detected=28, nosignal_false_calls=0, nosignal_runs_with_call=0, nosignal_runs=108
+  default: min_depletion=0.1, min_expected=50, q=0.05, train_mean_recall=0.8268, train_zero_false_calls=False, zhang_recall=1, zhang_detected=28, nosignal_false_calls=3, nosignal_runs_with_call=1, nosignal_runs=108
+
+[per_truth_set] held out: null (eligible points 26, tied at best 2)
+  chosen: min_depletion=0.2, min_expected=50, q=0.05, train_mean_recall=0.9179, train_zero_false_calls=True, null_false_calls=0, null_runs_with_call=0, null_runs=3018, null_real_false_calls=0, sim_amatnpb_depth_false_calls=0, sim_low_depth_false_calls=0
+  default: min_depletion=0.1, min_expected=50, q=0.05, train_mean_recall=0.937, train_zero_false_calls=False, null_false_calls=2, null_runs_with_call=2, null_runs=3018, null_real_false_calls=0, sim_amatnpb_depth_false_calls=0, sim_low_depth_false_calls=2
+
+[family_weighted] held out: own (eligible points 16, tied at best 1)
+  chosen: min_depletion=0.2, min_expected=50, q=0.05, train_mean_recall=0.8054, train_zero_false_calls=True, own_recall=0.9841, own_recall_ascas12a_tttv_only=1, own_empty=0
+  default: min_depletion=0.1, min_expected=50, q=0.05, train_mean_recall=0.846, train_zero_false_calls=False, own_recall=1, own_recall_ascas12a_tttv_only=1, own_empty=0
+
+[family_weighted] held out: htpamda (eligible points 16, tied at best 3)
+  chosen: min_depletion=0.2, min_expected=50, q=0.05, train_mean_recall=0.9921, train_zero_false_calls=True, htpamda_recall=0.6109, htpamda_precision=0.9871, htpamda_empty=0
+  default: min_depletion=0.1, min_expected=50, q=0.05, train_mean_recall=1, train_zero_false_calls=False, htpamda_recall=0.6921, htpamda_precision=0.9763, htpamda_empty=0
+
+[family_weighted] held out: zhang (eligible points 17, tied at best 2)
+  chosen: min_depletion=0.2, min_expected=50, q=0.05, train_mean_recall=0.7975, train_zero_false_calls=True, zhang_recall=1, zhang_detected=28, nosignal_false_calls=0, nosignal_runs_with_call=0, nosignal_runs=108
+  default: min_depletion=0.1, min_expected=50, q=0.05, train_mean_recall=0.846, train_zero_false_calls=False, zhang_recall=1, zhang_detected=28, nosignal_false_calls=3, nosignal_runs_with_call=1, nosignal_runs=108
+
+[family_weighted] held out: null (eligible points 26, tied at best 2)
+  chosen: min_depletion=0.2, min_expected=50, q=0.05, train_mean_recall=0.865, train_zero_false_calls=True, null_false_calls=0, null_runs_with_call=0, null_runs=3018, null_real_false_calls=0, sim_amatnpb_depth_false_calls=0, sim_low_depth_false_calls=0
+  default: min_depletion=0.1, min_expected=50, q=0.05, train_mean_recall=0.8974, train_zero_false_calls=False, null_false_calls=2, null_runs_with_call=2, null_runs=3018, null_real_false_calls=0, sim_amatnpb_depth_false_calls=0, sim_low_depth_false_calls=2
