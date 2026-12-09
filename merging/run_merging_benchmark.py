@@ -44,7 +44,7 @@ OUT = Path(__file__).resolve().parent / "results"
 KS = (3, 4, 5)
 VARIANTS = ("raw R1", "corrected R1")
 REF = "raw R1"
-# RTW554 control 2 (partly digested) must not be used as a control (see null_control/README.md). SpCas9 experiment 2 now
+# RTW554 control 2 (potentially contaminated) must not be used as a control (see null_control/README.md). SpCas9 experiment 2 now
 # uses RTW554 control 1, so nothing is skipped; this set is a guard in case the metadata is edited to use control 2 again.
 EXCLUDED_CONTROLS = {"LibraryRTW554_R1_002.fastq.gz"}
 DISPLAY_NAMES = {"SpyCas9": "SpCas9"}

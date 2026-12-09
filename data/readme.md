@@ -22,7 +22,7 @@ this mapping, so the file names in `data/fastq/` match what the scripts expect.
 
 Notes that affect results:
 
-- **Control library RTW554_2** (`LibraryRTW554_*_002`, `SRR34761010`) was partly digested and is not used as a control.
+- **Control library RTW554_2** (`LibraryRTW554_*_002`, `SRR34761010`) was potentially contaminated (about half of its NGG molecules are missing; see `null_control/README.md`) and is not used as a control.
   SpCas9 experiment 2 uses RTW554 control 1 (see `experiments.csv`). Because no experiment uses it, it is listed in
   [`metadata/extra_files.csv`](metadata/extra_files.csv); the download script fetches it too, since
   [`../null_control/`](../null_control/README.md) examines it.

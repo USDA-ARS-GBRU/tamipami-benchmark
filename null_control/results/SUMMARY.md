@@ -3,7 +3,7 @@
 ## Real null: independent lab control libraries, one as control and one as the cut library
 
 Selected = TAMIPAMI's default selection (depleted by more than 0.10 at BH q <= 0.05, 50-read detection limit). Plain BH = BH q <= 0.05 and z > 0. Auto = k-mers the automatic cutoff would select (not a significance test).
-RTW554 control 2 is excluded (partly digested; see README), leaving RTW554 with one control and no usable pair.
+RTW554 control 2 is excluded (potentially contaminated; see README), leaving RTW554 with one control and no usable pair.
 
 | Control (as control) vs. control (as cut) | reads | selected k=5 / 4 / 3 | plain BH k=5 / 4 / 3 | largest z k=5 / 4 / 3 | auto-selected k=5 / 4 / 3 |
 |---|---|---|---|---|---|

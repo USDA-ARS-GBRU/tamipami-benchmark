@@ -33,7 +33,7 @@ K = 5
 lab = json.loads((OUT / "lab_control_5mer.json").read_text())
 names = sorted(next(iter(lab.values()))["counts"])
 
-EXCLUDED = {"RTW554_2"}  # partly digested; see README. Set to () to see the excluded RTW554 pairs.
+EXCLUDED = {"RTW554_2"}  # potentially contaminated; see README. Set to () to see the excluded RTW554 pairs.
 panels = []
 for lib in ("RTW554", "RTW574"):
     keys = [k for k in lab if lab[k]["library"] == lib and k not in EXCLUDED]

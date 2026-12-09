@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-Does the partly digested RTW554 control 2 affect the reported SpCas9 replicates?
+Does the potentially contaminated RTW554 control 2 affect the reported SpCas9 replicates?
 
 RTW554 control 2 (LibraryRTW554_*_002) has about half the NGG (SpCas9 PAM) k-mer fraction of control 1 and no other change,
 the signature of a partly cut library. The two SpCas9 experiments (SpyCas9_*_001, _002) are paired with controls

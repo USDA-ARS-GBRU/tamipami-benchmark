@@ -48,7 +48,7 @@ from provenance import record  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
 SEED = 20260119
-# RTW554 control 2 (LibraryRTW554_*_002) is partly digested (see null_control/README.md) and must not be used as a control.
+# RTW554 control 2 (LibraryRTW554_*_002) is potentially contaminated (see null_control/README.md) and must not be used as a control.
 # SpCas9 experiment 2 now uses RTW554 control 1 (see data/metadata/experiments.csv), so no experiment is skipped; EXCLUDED_CONTROLS
 # is kept as a guard in case the metadata is edited to use control 2 again.
 # Truth sets that extend the published motif. AsCas12a also cleaves GTTV and, less well, GCTV (Acidaminococcus sp. Cas12a

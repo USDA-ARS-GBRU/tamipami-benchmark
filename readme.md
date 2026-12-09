@@ -18,6 +18,7 @@ The git history of the benchmark code from the tamipami repository and of the `a
 | [`degenerate_solver/`](degenerate_solver/README.md), [`degenerate_multi/`](degenerate_multi/README.md) | Is the degenerate (IUPAC) sequence solver exact, and how fast is it? | nothing external |
 | [`zhang_tnpb/`](zhang_tnpb/readme.md) | Does TAMIPAMI recover the TAMs of 28 published TnpB/IS200/IS605 systems, and what does it call for 36 with no signal? | download of 79 published runs |
 | [`ablation_null_se/`](ablation_null_se/readme.md) | What do the Hauck-Donner fix and the selection rule change? | the Zhang and HT-PAMDA counts (committed) |
+| [`parameter_grid/`](parameter_grid/readme.md) | How sensitive are the calls to the selection thresholds (parameter grid, leave one family out)? | the committed counts of the other analyses |
 | [`htpamda/`](htpamda/readme.md) | Do the PAMs TAMIPAMI selects agree with those HT-PAMDA calls cleaved (WT SpCas9, SpG, SpRY)? | counts (committed); raw FASTQs only to rebuild them |
 | [`data/`](data/readme.md) | Metadata, and how to download the exact FASTQs | SRA Toolkit |
 | [`archive/`](archive/readme.md) | Superseded code kept for reference (early simulation of count data); not maintained | - |

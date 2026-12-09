@@ -42,7 +42,7 @@ OUT = Path(__file__).resolve().parent / "results"
 SEED = 20260111  # fixed, so reruns are identical
 KS = (5, 4, 3)
 # Excluded from the null summary. RTW554 control 2 is about 50% depleted of NGG (SpCas9 PAM) k-mers relative to control 1 and
-# every other k-mer is unchanged, the signature of a partly digested library, not of an uncut control (see README and
+# every other k-mer is unchanged, the signature of SpCas9 cleavage, not of an uncut control (see README and
 # spcas9_replicates.py). Its counts stay in the cache and its pairs are written to results/null_excluded_pairs.csv.
 EXCLUDED_CONTROLS = {"RTW554_2"}
 LAB_CONTROLS = {  # library -> control FASTQ pairs (independent sequencing runs of the uncut library)
@@ -160,7 +160,7 @@ def write_summary(real, sim):
              "## Real null: independent lab control libraries, one as control and one as the cut library\n",
              "Selected = TAMIPAMI's default selection (depleted by more than 0.10 at BH q <= 0.05, 50-read detection limit). "
              "Plain BH = BH q <= 0.05 and z > 0. Auto = k-mers the automatic cutoff would select (not a significance test).",
-             "RTW554 control 2 is excluded (partly digested; see README), leaving RTW554 with one control and no usable pair.\n",
+             "RTW554 control 2 is excluded (potentially contaminated; see README), leaving RTW554 with one control and no usable pair.\n",
              "| Control (as control) vs. control (as cut) | reads | selected k=5 / 4 / 3 | plain BH k=5 / 4 / 3 | largest z k=5 / 4 / 3 | auto-selected k=5 / 4 / 3 |",
              "|---|---|---|---|---|---|"]
     for run, g in real.groupby("run", sort=False):
