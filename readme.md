@@ -11,7 +11,7 @@ The git history of the benchmark code from the tamipami repository and of the `a
 
 | Folder | Question it answers | Needs |
 |---|---|---|
-| [`performance/`](performance/readme.md) | How long does TAMIPAMI take, and how much memory does it use (CLI and web app), by release? | `data/fastq`, a tamipami checkout with release tags |
+| [`performance/`](performance/readme.md) | How long does TAMIPAMI take, and how much memory does it use (CLI and web app)? | `data/fastq`, a tamipami checkout with its release tag |
 | [`null_control/`](null_control/README.md) | What does TAMIPAMI call when there is no cutting (control vs. control, SpCas9 replicates)? | `data/fastq` |
 | [`downsampling/`](downsampling/README.md) | How does the result depend on sequencing depth? | `data/fastq` |
 | [`merging/`](merging/readme.md) | What does BBMerge's error correction change? | `data/fastq`, `bbmerge.sh` |
@@ -36,7 +36,7 @@ conda activate tamipami-benchmark
 pip install git+https://github.com/USDA-ARS-GBRU/tamipami.git@v0.5.0     # the release under test
 ```
 
-To benchmark a local checkout (a branch, a release tag in a worktree, or `performance/` across tags), clone tamipami next
+To benchmark a local checkout (a branch, or a release tag in a worktree), clone tamipami next
 to this repository, or point `TAMIPAMI_REPO` at it:
 
 ```bash

@@ -47,8 +47,8 @@ def latest_tag() -> str:
 
 
 def default_refs() -> list[str]:
-    """Most recent release tag, then the working tree."""
-    return [latest_tag(), WORKTREE]
+    """The most recent release tag."""
+    return [latest_tag()]
 
 
 @dataclass
