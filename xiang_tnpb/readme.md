@@ -1,6 +1,6 @@
-# Zhang-lab TnpB TAM screen
+# Xiang et al. TnpB TAM screen
 
-Benchmark of TAMIPAMI on the published TnpB/IS200/IS605 TAM screen (Zhang lab,
+Benchmark of TAMIPAMI on the published TnpB/IS200/IS605 TAM screen (Xiang et al.,
 [PRJNA937454](https://www.ncbi.nlm.nih.gov/bioproject/937454), *Nature Biotechnology*, [doi](https://doi.org/10.1038/s41587-023-01857-x); 79 runs): an E. coli plasmid
 interference assay with a 5' N5 TAM library and one shared control, `TAM_NC` (SRR23592606).
 
@@ -25,7 +25,7 @@ carries it in 24. The one no-signal run with a call is IS606 (3 5-mers, about 85
 ## Getting the exact files
 
 ```bash
-bash zhang_tnpb/download.sh      # SRR23592528..SRR23592606 with prefetch + fasterq-dump, into zhang_tnpb/tnpb_tam/ (about 2.4 GB)
+bash xiang_tnpb/download.sh      # SRR23592528..SRR23592606 with prefetch + fasterq-dump, into xiang_tnpb/tnpb_tam/ (about 2.4 GB)
 ```
 
 Not committed (see `.gitignore`): the FASTQs (`tnpb_tam/`), the SRA prefetch folders (`SRR*/`) and the publisher's
@@ -35,9 +35,9 @@ TAM for each system).
 ## Running
 
 ```bash
-python zhang_tnpb/run_zhang_tamipami.py --jobs 3                 # all 79 runs, writes results/
-python zhang_tnpb/run_zhang_tamipami.py --plot-only              # redraw the figures from results/
-python zhang_tnpb/run_zhang_tamipami.py --control pooled --out zhang_tnpb/results_pooled
+python xiang_tnpb/run_zhang_tamipami.py --jobs 3                 # all 79 runs, writes results/
+python xiang_tnpb/run_zhang_tamipami.py --plot-only              # redraw the figures from results/
+python xiang_tnpb/run_zhang_tamipami.py --control pooled --out xiang_tnpb/results_pooled
 ```
 
 `TAMIPAMI_REPO=/path/to/tamipami` runs a checkout instead of the installed package.

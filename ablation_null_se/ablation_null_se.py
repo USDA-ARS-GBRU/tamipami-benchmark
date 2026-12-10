@@ -13,7 +13,7 @@ Variants can be made from the working tree by exact string replacement (REVERT/R
 text it expects is not found), so no flags are added to the shipped code. REVERT is empty now.
 
 Inputs and what is measured (all use BH q <= 0.05 as the selection rule; the automatic cutoff is also reported for HT-PAMDA)
-  Zhang TnpB (zhang_tnpb/results/counts, control TAM_NC; 5prime, k = 4 and 5)
+  Xiang TnpB (xiang_tnpb/results/counts, control TAM_NC; 5prime, k = 4 and 5)
       recall   truth TAM called (BH) at its primary k, out of 28 active systems
       null     no-signal systems (36) with any BH call, and the number of calls, all and restricted to >= 100 reads/k-mer
       other    de novo systems with a call; z of ISEfa4 TTTAA (the Hauck-Donner case)
@@ -52,7 +52,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(BENCH))
 from provenance import record  # noqa: E402
 
-ZHANG = BENCH / "zhang_tnpb"
+ZHANG = BENCH / "xiang_tnpb"
 HTP_DEFAULT = BENCH / "htpamda" / "tamipami_comparison"
 CONTROL_RUN = "SRR23592606"
 ZHANG_ORIENTATION = "5prime"
