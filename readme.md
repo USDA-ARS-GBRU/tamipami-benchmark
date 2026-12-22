@@ -26,14 +26,14 @@ Each folder has its own readme with the commands, inputs and outputs. Results ar
 
 ## Installing TAMIPAMI
 
-The benchmarks run the version of TAMIPAMI under test, which is not bundled here. The current results are for **v0.5.0**.
+The benchmarks run the version of TAMIPAMI under test, which is not bundled here. The current results are for **v0.5.1**. v0.5.1 only changes how the histogram is coloured (its changelog: z-scores, p-values and the selection are unchanged from v0.5.0), so analyses run on v0.5.0 are still valid; each run's provenance file records the version it used (Figure 2 was rerun on v0.5.1 and gave identical tables).
 The version, commit, command-line arguments and date of each run are written to `<folder>/results/provenance/*.json`
 (`performance/results/*.meta.json` for the performance benchmarks).
 
 ```bash
 conda env create -f environment.yml
 conda activate tamipami-benchmark
-pip install git+https://github.com/USDA-ARS-GBRU/tamipami.git@v0.5.0     # the release under test
+pip install git+https://github.com/USDA-ARS-GBRU/tamipami.git@v0.5.1     # the release under test
 ```
 
 To benchmark a local checkout (a branch, or a release tag in a worktree), clone tamipami next
@@ -62,7 +62,7 @@ most of `htpamda/` can be rerun without any download.
 
 ## Conventions
 
-- "Default selection" means TAMIPAMI v0.5.0's default calls: depleted by more than 0.10 at Benjamini-Hochberg q <= 0.05,
+- "Default selection" means TAMIPAMI v0.5.0/v0.5.1's default calls: depleted by more than 0.10 at Benjamini-Hochberg q <= 0.05,
   tested only above a 50-read detection limit. It is the primary result; plain BH (q <= 0.05) is reported for comparison.
 - Scripts are run from the repository root (`python <folder>/<script>.py`) unless a folder readme says otherwise.
 - Everything with a random element (Dirichlet sampling, bootstraps, downsampling) is seeded.

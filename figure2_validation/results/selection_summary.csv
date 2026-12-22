@@ -1,0 +1,8 @@
+experiment,enzyme,orientation,library,k,shown_in_figure,published_motif,motif_at_k,n_motif_kmers,n_selected,n_kmers,motif_recall,motif_share_of_selected,degenerate_set,n_degenerate,proven_optimal,control_reads,experimental_reads
+3,AmaTnpB,5prime,RTW574,5,True,TTCAC,TTCAC,1,1,1024,1.0,1.0,TTCAC,1,True,149283,117140
+1,SpCas9,3prime,RTW554,3,True,NGG,NGG,4,4,64,1.0,1.0,NGG,1,True,540632,452441
+2,SpCas9,3prime,RTW554,3,True,NGG,NGG,4,6,64,1.0,0.6666666666666666,RAG NGG,2,True,540632,737784
+4,AsCas12a,5prime,RTW574,4,True,TTTV,TTTV,3,50,256,1.0,0.06,TGTA TCTT TTCT CCCC TCGC SATA TTRC TYCV WATV WGTC HTTT NYTV,12,True,585917,2005736
+5,BrCas12b,5prime,RTW574,3,True,TTN,TTN,4,11,64,1.0,0.36363636363636365,GTT TAW WTN,3,True,585917,631434
+6,Cas12i1,5prime,RTW574,3,True,TTN,TTN,4,8,64,1.0,0.5,ATC VTT TTN,3,True,1043337,1330380
+7,LbCas12a,5prime,RTW574,4,True,TTTV,TTTV,3,83,256,1.0,0.03614457831325301,ATCG CTGC ACGA RCYV RTCM RTTN SCGR VCRC TYGT TYRV YYYN,11,True,585917,1278375
