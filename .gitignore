@@ -4,7 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.log
 
-# Large raw data: fetch with data/download_fastq.py, zhang_tnpb/download.sh and see htpamda/readme.md
+# Large raw data: fetch with data/download_fastq.py, xiang_tnpb/download.sh and see htpamda/readme.md
 data/fastq/
 zhang_tnpb/SRR*/
 zhang_tnpb/tnpb_tam/

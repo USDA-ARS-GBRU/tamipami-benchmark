@@ -1,0 +1,13 @@
+{
+  "script": "figure2_validation/01_run_tamipami.py",
+  "arguments": [],
+  "date_utc": "2026-12-22T22:43:16+00:00",
+  "python": "3.13.18",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tamipami": {
+    "source": "checkout",
+    "version": "v0.5.1",
+    "commit": "7edcbe3cbc0ccbc0208d9539759a7883f16b9e11",
+    "dirty": false
+  }
+}

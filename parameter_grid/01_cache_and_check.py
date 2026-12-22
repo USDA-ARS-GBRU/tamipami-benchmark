@@ -20,7 +20,7 @@ from tamipami.pam import pamSeqExp
 
 from grid_lib import CACHE, COLS, DEFAULT, MIN_DEPLETION, MIN_EXPECTED, OUT, REPO, cap_mask, load_tables, save_tables, select
 
-for d in ("", "downsampling", "null_control", "zhang_tnpb", "htpamda/tamipami_comparison"):
+for d in ("", "downsampling", "null_control", "xiang_tnpb", "htpamda/tamipami_comparison"):
     sys.path.insert(0, str(REPO / d))
 from provenance import record  # noqa: E402
 import kt_lib  # noqa: E402
@@ -63,7 +63,7 @@ def htpamda_jobs():
 
 
 def zhang_jobs():
-    z = REPO / "zhang_tnpb"
+    z = REPO / "xiang_tnpb"
     runs = load_runs(z / "runs.tsv", z / "truth_tams.tsv")
     load = lambda r: json.loads((z / "results/counts" / f"{r}.json").read_text())["counts"]
     ctl = load(CONTROL_RUN)
@@ -130,9 +130,9 @@ def committed_checks(meta, n_default, selected):
         rows.append(dict(source=name, n_compared=len(expected), n_mismatch=int(sum(a != b for a, b in zip(expected, got)))))
 
     m = meta.assign(n=meta.id.map(n_default))
-    zs = pd.read_csv(REPO / "zhang_tnpb/results/summary.csv")
+    zs = pd.read_csv(REPO / "xiang_tnpb/results/summary.csv")
     j = m[m.family == "zhang"].merge(zs[["run", "k", "n_selected"]], on=["run", "k"])
-    add("zhang_tnpb/results/summary.csv", list(j.n_selected), list(j.n))
+    add("xiang_tnpb/results/summary.csv", list(j.n_selected), list(j.n))
     sr = pd.read_csv(REPO / "htpamda/tamipami_comparison/results/set_recovery.csv").query("reference == 'original'")
     sr = sr.assign(run=sr.enzyme + "_" + sr.timepoint_s.astype(str))
     j = m[m.family == "htpamda"].merge(sr[["run", "n_selected"]], on="run")

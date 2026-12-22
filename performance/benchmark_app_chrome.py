@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Benchmark the TamiPami Streamlit app by driving it with Chrome (Selenium).
 
-For each target ref (default: latest release tag and the working tree) this script starts its own
+For each target ref (default: the latest release tag) this script starts its own
 ``tamipami serve`` on a free port, submits every experiment N times through the real UI, and records
 wall time plus CPU/memory of the server process tree (where the work happens) and of the browser.
+The app keeps its default selection, and the clock stops when the page is complete: the "Data Export"
+heading comes after the degenerate sequences and logo of every k-mer length.
 Results go to ``results/app_<label>.csv`` with a ``.meta.json`` sidecar.
 
 Requires: selenium (with Chrome installed; Selenium Manager fetches the driver) and psutil.
@@ -156,7 +158,7 @@ def run_once(driver, url, server_pid, exp):
     submit.click()
     done = False
     while time.time() - start < RESULT_TIMEOUT_S:
-        if driver.find_elements(By.XPATH, "//*[contains(text(), 'Library information')]"):
+        if driver.find_elements(By.XPATH, "//*[contains(text(), 'Data Export')]"):
             done = True
             break
         time.sleep(0.1)
@@ -174,7 +176,7 @@ def main():
     ap.add_argument("--experiments", default=str(bc.DEFAULT_EXPERIMENTS))
     ap.add_argument("--data-dir", default=str(bc.DEFAULT_DATA_DIR))
     ap.add_argument("--ref", action="append",
-                    help=f"git tag/branch/commit or {bc.WORKTREE} (repeatable; default: latest tag and {bc.WORKTREE})")
+                    help=f"git tag/branch/commit or {bc.WORKTREE} (repeatable; default: latest release tag)")
     ap.add_argument("--outdir", default=str(bc.RESULTS_DIR))
     ap.add_argument("--headless", action="store_true", help="run Chrome headless")
     args = ap.parse_args()
@@ -218,7 +220,7 @@ def main():
                 w.writeheader()
                 w.writerows(rows)
             bc.write_meta(out.with_suffix(".meta.json"), target,
-                          {"num_runs": args.num_runs, "headless": args.headless, "cpu_delta": True,
+                          {"num_runs": args.num_runs, "headless": args.headless, "cpu_delta": True, "selection": "default", "timed_to": "complete page",
                            "experiments": bc.relative_to_repo(args.experiments)})
             print(f"Wrote {out}")
 

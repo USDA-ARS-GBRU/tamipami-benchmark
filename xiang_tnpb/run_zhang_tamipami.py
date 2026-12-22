@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-Run TAMIPAMI on the Zhang-lab TnpB TAM-depletion screen (PRJNA937454) and save the z-score histograms for inspection.
+Run TAMIPAMI on the Xiang et al. TnpB TAM-depletion screen (PRJNA937454) and save the z-score histograms for inspection.
 
 Data: 78 TnpB orthologs and one negative control (TAM_NC, SRR23592606) from an E. coli plasmid-interference screen
 (Nature Biotechnology, doi 10.1038/s41587-023-01857-x). Every read is CCAG + random 5-mer + the target
@@ -34,12 +34,12 @@ against it are not computed. Reported instead: the truth k-mer's rank and z-scor
 automatic cutoff, called by the paper-style test, and covered by the degenerate set of the selected k-mers.
 
 Usage (bbmerge.sh on PATH, e.g. the tamipami-benchmark environment):
-    python zhang_tnpb/run_zhang_tamipami.py [--fastq-dir zhang_tnpb/tnpb_tam] [--jobs 3]
-    python zhang_tnpb/run_zhang_tamipami.py --plot-only          # redraw figures from results/ without recomputing
-    python zhang_tnpb/run_zhang_tamipami.py --enzymes ISDge10 ISTfu1 --no-degenerate
-    python zhang_tnpb/run_zhang_tamipami.py --control pooled --out zhang_tnpb/results_pooled \\
-        --counts-dir zhang_tnpb/results/counts          # sensitivity run: pooled no-signal control, same counts
-Outputs in zhang_tnpb/results/: counts/, kmer_tables/<run>.csv.gz, summary.csv, report.txt, figures/.
+    python xiang_tnpb/run_zhang_tamipami.py [--fastq-dir xiang_tnpb/tnpb_tam] [--jobs 3]
+    python xiang_tnpb/run_zhang_tamipami.py --plot-only          # redraw figures from results/ without recomputing
+    python xiang_tnpb/run_zhang_tamipami.py --enzymes ISDge10 ISTfu1 --no-degenerate
+    python xiang_tnpb/run_zhang_tamipami.py --control pooled --out xiang_tnpb/results_pooled \\
+        --counts-dir xiang_tnpb/results/counts          # sensitivity run: pooled no-signal control, same counts
+Outputs in xiang_tnpb/results/: counts/, kmer_tables/<run>.csv.gz, summary.csv, report.txt, figures/.
 """
 import argparse
 import itertools

@@ -33,7 +33,7 @@ Notes that affect results:
 
 | Dataset | Where | How to get it |
 |---|---|---|
-| Zhang-lab TnpB TAM screen (79 runs) | [`zhang_tnpb/`](../zhang_tnpb/readme.md) | `bash zhang_tnpb/download.sh` (PRJNA937454) |
+| Xiang et al. TnpB TAM screen (79 runs) | [`xiang_tnpb/`](../xiang_tnpb/readme.md) | `bash xiang_tnpb/download.sh` (PRJNA937454) |
 | HT-PAMDA example data (WT SpCas9, SpG, SpRY) | [`htpamda/`](../htpamda/readme.md) | counts are committed; raw FASTQs from the HT-PAMDA fork at a pinned commit |
 
 ## Metadata files
@@ -44,8 +44,3 @@ Notes that affect results:
 - [`metadata/SRA_metadata.xlsx`](metadata/SRA_metadata.xlsx): SRA metadata uploaded for the deposition.
 - [`metadata/SRA-metadata-15476171-processed-ok.xlsx`](metadata/SRA-metadata-15476171-processed-ok.xlsx): the same, with the NCBI identifiers.
 - [`metadata/experiment_test.csv`](metadata/experiment_test.csv): a one-experiment table for testing the scripts.
-
-## Simulation
-
-[`../archive/simulation/sim_data.py`](../archive/simulation/sim_data.py) generates synthetic count data from a negative binomial
-distribution. It was used for early development and is archived.

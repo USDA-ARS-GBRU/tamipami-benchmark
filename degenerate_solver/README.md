@@ -110,14 +110,14 @@ cover matched the proven optimum at all three objective levels in all 2,354 sets
 In 2,353 of them, TAMIPAMI also proved optimality itself. In the remaining set (a
 random 90% selection of 3-mers), TAMIPAMI reached its budget but had already found
 the optimum. The candidate cap was never reached; the largest candidate pool had
-13,641 codes.
+13,468 codes.
 
 | Test sets | Sets | Sequences per set | Oracle proved optimum | TAMIPAMI = optimum |
 |---|---|---|---|---|
-| Synthetic ground truth, k=3, 4 patterns | 1,000 | 5–22 | 1,000 | 1,000 |
-| Synthetic ground truth, k=3, 8 patterns | 100 | 13–29 | 100 | 100 |
+| Synthetic ground truth, k=3, 4 patterns | 1,000 | 5–20 | 1,000 | 1,000 |
+| Synthetic ground truth, k=3, 8 patterns | 100 | 13–25 | 100 | 100 |
 | Synthetic ground truth, k=4, 4 patterns | 1,000 | 5–19 | 1,000 | 1,000 |
-| Synthetic ground truth, k=5, 4 patterns | 100 | 4–11 | 100 | 100 |
+| Synthetic ground truth, k=5, 4 patterns | 100 | 4–12 | 100 | 100 |
 | Random k=3 subsets, 5–90% | 120 | 3–58 | 120 | 120 |
 | Random k=4 subsets, 5–90% | 30 | 13–230 | 20 | 20 |
 | SpCas9 example, auto cutoff and top 5–50%, k=3–5 | 15 | 3–512 | 14 | 14 |

@@ -3,8 +3,8 @@ Parameter grid and leave-one-family-out analysis (Supplementary Table S7)
 The default parameters were chosen during development on these datasets. This is a robustness and sensitivity
 analysis, not an independent test.
 
-tamipami 0.5.0 (installed package), commit 080ce74d6724b8079b8190b13e44d0a070567032
-tamipami-benchmark HEAD cf48cf6c71a89e853b5fd4d4ec6ce0e6bfb70f55 plus uncommitted changes (including these scripts)
+tamipami v0.5.0-2-g659a7ff (checkout), commit 659a7ffc07373295e307d950094331bdbf648aa4
+tamipami-benchmark HEAD 979551009747af4fa55cc102784e14b387dc4e45 plus uncommitted changes (including these scripts)
 
 Grid: 75 points; min_depletion (0.0, 0.05, 0.1, 0.2, 0.3), min_expected (10, 25, 50, 100, 200), q (0.01, 0.05, 0.1); 50% cap kept.
 

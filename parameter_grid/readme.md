@@ -25,12 +25,12 @@ function reproduces the package's own selection and the committed results (`repr
 - **Own enzymes** (7 experiments of 6 enzymes; SpCas9 twice, both with RTW554 control 1), k = published motif length.
   AsCas12a truth is TTTV, GTTV and GCTV; TTTV alone is also recorded.
 - **HT-PAMDA** (WT SpCas9, SpG, SpRY at 60, 480, 1920 s), k = 4; truth is the cleaved set from the original rates.
-- **Zhang screen**: 28 active systems (recall at the length of the published TAM, one k-mer each) and 36 no-signal
+- **Xiang screen**: 28 active systems (recall at the length of the published TAM, one k-mer each) and 36 no-signal
   systems at k = 3, 4, 5. The 14 de novo systems are excluded.
 - **Null controls**: the 6 directed RTW574 control pairs, and 500 simulated replicates at each of two depths
   (171,537 / 130,279 and 20,000 / 10,000 reads), all at k = 3, 4, 5.
 - A **test** is one run at one k. The false-call rate is the share of tests with any call.
-- **Mean recall** is the mean over the 44 truth sets (7 + 9 + 28), so Zhang carries the most weight.
+- **Mean recall** is the mean over the 44 truth sets (7 + 9 + 28), so Xiang carries the most weight.
 
 ## Held-out rule (fixed before the grid was run)
 
@@ -41,7 +41,7 @@ of the individual truth sets is reported as a sensitivity check (`family_weighte
 
 ## Results
 
-At the defaults: Zhang 28/28, HT-PAMDA mean precision 0.976, own-enzyme recall 1.000. The defaults are **not** free of
+At the defaults: Xiang 28/28, HT-PAMDA mean precision 0.976, own-enzyme recall 1.000. The defaults are **not** free of
 false calls: 3 calls in 1 of 108 no-signal tests (IS606, k = 5) and 2 calls in 2 of 3,018 null tests (both low-depth
 simulation, k = 3).
 
@@ -49,7 +49,7 @@ simulation, k = 3).
 |---|---|---|---|
 | Own enzymes | 0.20, 50, 0.05 | recall 0.984 | recall 1.000 |
 | HT-PAMDA | 0.20, 50, 0.05 | recall 0.611, precision 0.987 | recall 0.692, precision 0.976 |
-| Zhang | 0.20, 50, 0.05 | 28/28, 0 no-signal calls | 28/28, 3 no-signal calls |
+| Xiang | 0.20, 50, 0.05 | 28/28, 0 no-signal calls | 28/28, 3 no-signal calls |
 | Null controls | 0.20, 50, 0.05 | 0 calls | 2 calls |
 
 Both ways of averaging recall choose the same point. It is stricter than the default in `min_depletion`: it removes the
@@ -57,6 +57,8 @@ few false calls and loses recall, mostly on HT-PAMDA. See `results/report.txt` f
 of each parameter.
 
 ## Outputs (`results/`)
+
+Column names and family labels in these files call the Xiang screen `zhang`.
 
 | File | Content |
 |---|---|

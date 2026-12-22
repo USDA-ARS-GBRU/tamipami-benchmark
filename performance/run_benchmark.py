@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Benchmark the TamiPami CLI (`process` then `predict`) on each experiment, N runs each.
 
-Versions come from git, never from this file. By default two targets are benchmarked: the most
-recent release tag and the current working tree. Use ``--ref`` (repeatable) for any other tag,
-branch or commit. Results go to ``results/cli_<label>.csv`` with a ``.meta.json`` sidecar.
+Versions come from git, never from this file. By default the most recent release tag is benchmarked.
+Use ``--ref`` (repeatable) for any other tag, branch or commit. ``predict`` runs with its default
+selection (no ``--cutoff``), so degenerate sequences are computed for the k-mers a user would get. Results go to ``results/cli_<label>.csv`` with a ``.meta.json`` sidecar.
 """
 import argparse
 import csv
 import gzip
-import json
 import shutil
 import subprocess
 import sys
@@ -21,7 +20,6 @@ import psutil
 
 import bench_common as bc
 
-CUTOFF_VALUE = 2
 FIELDS = ["Experiment", "Enzyme", "Run", "process_time", "predict_time", "process_max_mem",
           "predict_max_mem", "process_avg_cpu", "predict_avg_cpu", "Control_reads", "Exp_reads"]
 
@@ -30,15 +28,6 @@ FIELDS = ["Experiment", "Enzyme", "Run", "process_time", "predict_time", "proces
 def count_fastq_pairs(path: str) -> int:
     with gzip.open(path, "rt") as fh:
         return sum(1 for _ in fh) // 4
-
-
-def cutoff_for(h5_path) -> str:
-    """Fixed z-score cutoff for every k-mer length stored in the HDF5 file. Some releases require
-    --cutoff to name every available length, so read the lengths rather than hard coding them."""
-    import pandas as pd
-    with pd.HDFStore(str(h5_path), mode="r") as store:
-        lengths = sorted(int(k.strip("/").split("_")[1]) for k in store.keys())
-    return json.dumps({str(k): CUTOFF_VALUE for k in lengths})
 
 
 def run_measured(cmd, env):
@@ -87,7 +76,7 @@ def benchmark_target(target, experiments, num_runs):
                           "--exp1", exp["exp1"], "--exp2", exp["exp2"],
                           "--library", exp["library"], "--outfile", str(h5)], target.env)
                 qt, qm, qc = run_measured(
-                    py + ["predict", "--input", str(h5), "--cutoff", cutoff_for(h5),
+                    py + ["predict", "--input", str(h5),
                           "--predict_out", str(workdir / "predict")], target.env)
             finally:
                 shutil.rmtree(workdir, ignore_errors=True)
@@ -106,7 +95,7 @@ def main():
     ap.add_argument("--experiments", default=str(bc.DEFAULT_EXPERIMENTS))
     ap.add_argument("--data-dir", default=str(bc.DEFAULT_DATA_DIR))
     ap.add_argument("--ref", action="append",
-                    help=f"git tag/branch/commit or {bc.WORKTREE} (repeatable; default: latest tag and {bc.WORKTREE})")
+                    help=f"git tag/branch/commit or {bc.WORKTREE} (repeatable; default: latest release tag)")
     ap.add_argument("--outdir", default=str(bc.RESULTS_DIR))
     args = ap.parse_args()
 
@@ -124,7 +113,7 @@ def main():
                 w.writeheader()
                 w.writerows(rows)
             bc.write_meta(out.with_suffix(".meta.json"), target,
-                          {"num_runs": args.num_runs, "cutoff_value_all_lengths": CUTOFF_VALUE, "experiments": bc.relative_to_repo(args.experiments)})
+                          {"num_runs": args.num_runs, "selection": "default", "experiments": bc.relative_to_repo(args.experiments)})
             print(f"Wrote {out}")
 
 

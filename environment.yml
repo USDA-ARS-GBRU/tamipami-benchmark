@@ -13,7 +13,7 @@ channels:
 dependencies:
   - python=3.13
   - bbmap=39.52          # bbmerge.sh, called by TAMIPAMI and by the merging benchmarks
-  - sra-tools            # prefetch / fasterq-dump, for data/download_fastq.py and zhang_tnpb/download.sh
+  - sra-tools            # prefetch / fasterq-dump, for data/download_fastq.py and xiang_tnpb/download.sh
   - altair=5.5.0
   - pyyaml=6.0.2
   - biopython=1.88

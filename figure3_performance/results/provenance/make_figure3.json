@@ -1,0 +1,13 @@
+{
+  "script": "figure3_performance/make_figure3.py",
+  "arguments": [],
+  "date_utc": "2026-12-22T00:41:06+00:00",
+  "python": "3.13.18",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tamipami": {
+    "source": "checkout",
+    "version": "v0.5.0-2-g659a7ff",
+    "commit": "659a7ffc07373295e307d950094331bdbf648aa4",
+    "dirty": false
+  }
+}
