@@ -1,13 +1,13 @@
 {
   "script": "parameter_grid/02_grid_and_report.py",
   "arguments": [],
-  "date_utc": "2026-12-07T23:05:27+00:00",
+  "date_utc": "2026-12-21T23:14:32+00:00",
   "python": "3.13.18",
-  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
   "tamipami": {
-    "source": "installed package",
-    "version": "0.5.0",
-    "commit": "080ce74d6724b8079b8190b13e44d0a070567032",
+    "source": "checkout",
+    "version": "v0.5.0-2-g659a7ff",
+    "commit": "659a7ffc07373295e307d950094331bdbf648aa4",
     "dirty": false
   }
 }

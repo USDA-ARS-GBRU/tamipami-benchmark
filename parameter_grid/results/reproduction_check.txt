@@ -2,7 +2,7 @@ default parameters vs pamSeqExp.selected_mask: 3226 datasets, 0 mismatches
 min_depletion x min_expected at q = 0.05 vs pamSeqExp.selected_mask: 58 datasets, 1450 comparisons, 0 mismatches
 default selection vs committed results:
                                              source  n_compared  n_mismatch
-                     zhang_tnpb/results/summary.csv         192           0
+                     xiang_tnpb/results/summary.csv         192           0
                 htpamda set_recovery.csv (original)           9           0
 downsampling_runs.csv (full depth, selected k-mers)           7           0
                          null_real_lab_controls.csv          18           0
