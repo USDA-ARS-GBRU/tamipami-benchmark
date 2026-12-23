@@ -20,6 +20,9 @@ The git history of the benchmark code from the tamipami repository and of the `a
 | [`ablation_null_se/`](ablation_null_se/readme.md) | What do the Hauck-Donner fix and the selection rule change? | the Xiang and HT-PAMDA counts (committed) |
 | [`parameter_grid/`](parameter_grid/readme.md) | How sensitive are the calls to the selection thresholds (parameter grid, leave one family out)? | the committed counts of the other analyses |
 | [`htpamda/`](htpamda/readme.md) | Do the PAMs TAMIPAMI selects agree with those HT-PAMDA calls cleaved (WT SpCas9, SpG, SpRY)? | counts (committed); raw FASTQs only to rebuild them |
+| [`figure2_validation/`](figure2_validation/README.md) | Figure 2: what does TAMIPAMI select for the six nucleases of the lab's own libraries (SpCas9, AsCas12a, LbCas12a, BrCas12b, Cas12i1, AmaTnpB)? | `data/fastq` (or the cached counts in `downsampling/results`) |
+| [`figure3_performance/`](figure3_performance/README.md) | Figure 3: how well does the default selection perform (HT-PAMDA concordance, Xiang screen, negative controls, detection limit)? | the committed results of `htpamda/`, `xiang_tnpb/`, `null_control/` and `downsampling/` |
+| [`figure4_solver/`](figure4_solver/README.md) | Figure 4: is the degenerate-sequence solver exact and fast? | the committed results of `degenerate_solver/` and `degenerate_multi/` |
 | [`data/`](data/readme.md) | Metadata, and how to download the exact FASTQs | SRA Toolkit |
 
 Each folder has its own readme with the commands, inputs and outputs. Results are written to the folder's `results/` (`degenerate_multi/` writes to its `bench_*/` folders).
