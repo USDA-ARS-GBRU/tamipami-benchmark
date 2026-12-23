@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use these benchmarks or data, please cite the TAMIPAMI manuscript below."
+title: "tamipami-benchmark: benchmarks, validation analyses and data for TAMIPAMI"
+type: software
+abstract: >-
+  Benchmarks, validation analyses and data for TAMIPAMI, software that identifies the PAM/TAM recognition sequences of
+  Cas and TnpB nucleases from paired-end sequencing of an uncut control and a cut experimental plasmid library.
+authors:
+  - family-names: Rivers
+    given-names: Adam R.
+    email: adam.rivers@usda.gov
+repository-code: "https://github.com/USDA-ARS-GBRU/tamipami-benchmark"
+url: "https://github.com/USDA-ARS-GBRU/tamipami-benchmark"
+license: CC0-1.0
+keywords:
+  - PAM
+  - TAM
+  - CRISPR
+  - Cas
+  - TnpB
+  - benchmark
+references:
+  - type: software
+    title: "TAMIPAMI"
+    authors:
+      - family-names: Rivers
+        given-names: Adam R.
+    repository-code: "https://github.com/USDA-ARS-GBRU/tamipami"
+    doi: 10.5281/zenodo.19055843
+    license: CC0-1.0
+preferred-citation:
+  type: article
+  title: "TAMIPAMI: Software and methods for PAM/TAM identification in CRISPR and OMEGA gene editing systems"
+  authors:
+    - family-names: Orosco
+      given-names: Carlos
+      orcid: https://orcid.org/0009-0009-4865-2300
+    - family-names: Jain
+      given-names: Piyush K.
+      orcid: https://orcid.org/0000-0001-7153-442X
+    - family-names: Rivers
+      given-names: Adam R.
+      orcid: https://orcid.org/0000-0002-3703-834X
+  journal: "bioRxiv"
+  year: 2026
+  doi: 10.64898/2026.05.15.725432
+  notes: "Preprint, 2026.05.15.725432"
