@@ -15,7 +15,7 @@ this repository; nothing is recomputed here (rerun those analyses first if their
 
 Usage (from the repository root):
     python figure3_performance/make_figure3.py
-Writes figure3_performance/results/figure3_performance.{png,pdf,svg} (png at 300 dpi) and figure3_data.csv.
+Writes figure3_performance/results/figure3_performance.{png,pdf,svg} (png at 300 dpi) and figure3_panel_c_counts.csv.
 """
 import sys
 from pathlib import Path
@@ -96,10 +96,10 @@ def htpamda(ax_auc, ax_pr):
 
 def xiang(ax):
     s = pd.read_csv(REPO / "xiang_tnpb/results/summary.csv")
-    act = s[(s.group == "active_28") & (s.k == 5)]
+    act = s[(s.group == "active_28") & (s.k == s.truth_tam.str.len())]  # each system scored at the length of its own published TAM
     neg = s[s.group == "no_signal_36"]
     n_act, n_neg = len(act), neg.run.nunique()
-    rows = [("TAM called\n(28 systems,\nk = 5)", int(act.truth_any_selected.sum()), int(act.truth_any_bh.sum()), n_act)]
+    rows = [("Published TAM\ncalled (28\nsystems)", int(act.truth_any_selected.sum()), int(act.truth_any_bh.sum()), n_act)]
     for k in (3, 4, 5):
         g = neg[neg.k == k]
         rows.append((f"No-signal\nruns with\na call, k = {k}", int((g.n_selected > 0).sum()), int((g.n_bh > 0).sum()), n_neg))
