@@ -69,4 +69,4 @@ most of `htpamda/` can be rerun without any download.
   tested only above a 50-read detection limit. It is the primary result; plain BH (q <= 0.05) is reported for comparison.
 - Scripts are run from the repository root (`python <folder>/<script>.py`) unless a folder readme says otherwise.
 - Everything with a random element (Dirichlet sampling, bootstraps, downsampling) is seeded.
-- American English throughout.
+
